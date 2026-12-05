@@ -1,0 +1,12 @@
+# Troubleshooting
+
+| Problem | What to do |
+|---|---|
+| Windows warns that the publisher is unknown | The binaries are not code-signed. Check the archive against `SHA256SUMS.txt`, then choose **More info → Run anyway**. |
+| `no suitable GPU` or a backend error at start | Try the other backend: `--backend dx12` or `--backend vulkan`. Update the GPU driver. |
+| `SPIR-V compiler not found` / `DXIL compiler not found` | Install the Vulkan SDK or Windows SDK, or set `ZOVEX_DXC_SPIRV` / `ZOVEX_DXC_DXIL`. Only needed for `zovex shader`. |
+| `engine source not found` from `zovex build` | Game builds need the engine source; set `ZOVEX_ENGINE_SRC`. See [Game builds](../building/game-builds.md). |
+| An MCP call fails with `[permission_denied]` | The project does not grant that permission, or the command is dangerous. See [Permissions and safety](../mcp/permissions.md). |
+| A script stopped working in play mode | It hit a run-time error and was disabled. Check the Console or `script_errors`, fix the script, and save. |
+| Editor preferences were reset | The file was invalid and was kept as `editor_preferences.json.corrupt`. See [Preferences](../editor/preferences.md). |
+| The camera keeps moving or the cursor is hidden | Release the right mouse button, or switch to another window and back; focus loss always stops the camera. |

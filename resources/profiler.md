@@ -1,0 +1,35 @@
+# Profiler and benchmarks
+
+> **Available since:** 0.1.0 · **Platforms:** Windows x64
+
+## Profiler
+
+| Data | Source |
+|---|---|
+| CPU scopes | Nested engine scopes with call counts |
+| GPU time per pass | Timestamp queries on Direct3D 12 and Vulkan |
+| Counters | Entities, draw calls, triangles and more |
+| History | 600 frames, with average, minimum, maximum, p95, p99 and FPS |
+
+View it in the editor's **Profiler** tab, or read it with the `profiler_get` command.
+
+## Benchmark
+
+```powershell
+zovex bench --project C:\Games\MyGame --frames 600 --backend vulkan --width 1280 --height 720
+```
+
+`zovex bench` plays the scene offscreen (no window, no VSync) at a fixed time step and reports:
+
+- CPU frame time: average, p95, p99;
+- GPU time;
+- draw calls and triangles;
+- VRAM usage and budget, GPU allocations;
+- tracked heap memory;
+- the resource profile and build profile.
+
+Values the system cannot provide are reported as `"unavailable"`.
+
+{% hint style="info" %}
+`zovex bench` measures engine overhead on the scene you give it. The template scenes are tiny, so their numbers do not predict the cost of a real game.
+{% endhint %}

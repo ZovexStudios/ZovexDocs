@@ -1,0 +1,8 @@
+# Releases
+
+| Version | Name | Date | Status |
+|---|---|---|---|
+| [0.1.1](v0.1.1.md) | Viewport Navigation Update | 2026-12 | Internal pre-release |
+| [0.1.0](v0.1.0.md) | Foundation Milestone | 2026-12-05 | Internal pre-release |
+
+All releases so far are private pre-releases for ZOVEX Studios. None is publicly distributed. See [Versioning](versioning.md) for what version numbers mean.

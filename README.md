@@ -1,0 +1,38 @@
+# Zovex Engine Documentation
+
+Zovex Engine is a modular game engine written from scratch in Rust by ZOVEX Studios. It has its own editor, its own scripting language (ZovexScript), Direct3D 12 and Vulkan renderers, and a Model Context Protocol (MCP) server for AI-assisted development.
+
+{% hint style="warning" %}
+**Zovex Engine is in private development and is not publicly available.** There is no public download, and no license terms are published. This documentation describes the engine as it exists in the internal builds. Pages say when a feature is not available.
+{% endhint %}
+
+These pages document **Zovex Engine 0.1.1**. Every page states the version a feature first appeared in ("Available since"), the supported platforms, and the known limitations.
+
+## Where to start
+
+| If you want to… | Read |
+|---|---|
+| Check whether your machine can run the engine | [System requirements](getting-started/system-requirements.md) |
+| Create a project and press Play | [Your first project](getting-started/first-project.md) |
+| Learn the editor | [Editor overview](editor/overview.md) |
+| Write gameplay code | [ZovexScript](zovexscript/overview.md) |
+| Connect Claude Code or another MCP client | [MCP overview](mcp/overview.md) |
+| Ship a standalone game | [Game builds](building/game-builds.md) |
+| See what changed | [Releases](releases/README.md) |
+
+## Status at a glance
+
+| Area | Status |
+|---|---|
+| Platform | Windows x64 (tested on Windows 11) |
+| Graphics | Direct3D 12 and Vulkan 1.3 |
+| Projects | 2D and 3D |
+| Scripting | ZovexScript (statically typed, sandboxed) |
+| AI integration | MCP server with permissions and an audit log |
+| Not available | Ray-traced rendering, DLSS / FSR / XeSS, audio, animation, networking, macOS, Linux, consoles |
+
+## About this documentation
+
+The documentation is written in English and kept in the public [ZovexDocs](https://github.com/ZovexStudios/ZovexDocs) repository. Examples are checked against the engine's compiler, command-line tool and command registry before a release (see [About these docs](help/about-these-docs.md)).
+
+Copyright © 2026 ZOVEX Studios. All rights reserved.

@@ -1,0 +1,92 @@
+# Summary
+
+* [Welcome](README.md)
+
+## Getting Started
+
+* [System requirements](getting-started/system-requirements.md)
+* [Installation](getting-started/installation.md)
+* [Your first project](getting-started/first-project.md)
+* [Project structure](getting-started/project-structure.md)
+
+## Editor
+
+* [Editor overview](editor/overview.md)
+* [Viewport navigation](editor/viewport-navigation.md)
+* [Preferences](editor/preferences.md)
+* [Play mode](editor/play-mode.md)
+* [Hub start screen](editor/start-screen.md)
+
+## Core
+
+* [Architecture](core/architecture.md)
+* [Commands](core/commands.md)
+* [Entities, components and scenes](core/entities-and-scenes.md)
+* [Components reference](core/components.md)
+
+## Rendering
+
+* [Rendering overview](rendering/overview.md)
+* [Shaders](rendering/shaders.md)
+
+## Physics
+
+* [Physics](physics/overview.md)
+
+## ZovexScript
+
+* [ZovexScript overview](zovexscript/overview.md)
+* [Language reference](zovexscript/language.md)
+* [Engine API](zovexscript/engine-api.md)
+* [Limits and safety](zovexscript/limits.md)
+
+## Resources
+
+* [Resource profiles](resources/profiles.md)
+* [Profiler and benchmarks](resources/profiler.md)
+
+## MCP
+
+* [MCP overview](mcp/overview.md)
+* [Setting up Claude Code](mcp/claude-code.md)
+* [Permissions and safety](mcp/permissions.md)
+* [Live editor bridge](mcp/live-editor.md)
+
+## Plugins
+
+* [Plugins overview](plugins/overview.md)
+* [Native plugins](plugins/native.md)
+* [Script plugins](plugins/script.md)
+
+## CLI
+
+* [CLI reference](cli/reference.md)
+* [Test specs](cli/test-specs.md)
+
+## Building
+
+* [Game builds](building/game-builds.md)
+
+## Hub
+
+* [Hub, packages and versions](hub/overview.md)
+* [Licenses](hub/licenses.md)
+
+## Security
+
+* [Security model](security/model.md)
+* [Reporting a vulnerability](security/reporting.md)
+
+## Releases
+
+* [Releases](releases/README.md)
+  * [0.1.1 — Viewport Navigation Update](releases/v0.1.1.md)
+  * [0.1.0 — Foundation Milestone](releases/v0.1.0.md)
+* [Versioning](releases/versioning.md)
+
+## Help
+
+* [Troubleshooting](help/troubleshooting.md)
+* [Known limitations](help/known-limitations.md)
+* [FAQ](help/faq.md)
+* [About these docs](help/about-these-docs.md)

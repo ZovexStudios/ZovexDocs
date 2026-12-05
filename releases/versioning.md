@@ -1,0 +1,22 @@
+# Versioning
+
+Zovex Engine follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html): `MAJOR.MINOR.PATCH`.
+
+- While the version is `0.x`, a minor version may break compatibility. Every break is listed under **Compatibility** in the release notes.
+- Patch versions (`0.1.1`, `0.1.2`, …) add focused features and fixes without breaking project, scene, script, plugin or package formats.
+- Each release is tagged `vX.Y.Z`. Tags are never moved or deleted.
+
+## Versions in these docs
+
+Every page carries an **Available since** line: the first version that has the feature. The docs describe the version named on the [Welcome](../README.md) page; features of newer versions are not documented before they are released.
+
+## File format versions
+
+| Format | Version |
+|---|---|
+| Project file (`project.zxproject`) | 1 |
+| Scene (`.zxscene`) | JSON, since 0.1.0 |
+| Native plugin ABI | 1 |
+| Package (`.zxpkg`) | 1 |
+| Build manifest (`build.json`) | 1 |
+| Editor preferences | 1 (since 0.1.1) |
