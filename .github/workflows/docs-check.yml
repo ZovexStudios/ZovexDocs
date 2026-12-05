@@ -12,10 +12,8 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      # Static checks only. The engine is private, so engine-backed checks
-      # (tools/verify_engine.py) run locally before a release, never in CI.
-      - run: python tools/check_docs.py
+      # Pinned to a commit SHA: the repository requires SHA-pinned actions.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # Static checks only, with the runner's own Python 3. The engine is private, so
+      # engine-backed checks (tools/verify_engine.py) run locally before a release, never in CI.
+      - run: python3 tools/check_docs.py
