@@ -1,0 +1,12 @@
+$schema: https://api.gitbook.com/gitbook-docs.yaml
+
+site:
+  title: ZOVEX Studios Docs
+  structure:
+    - type: space
+      key: zovex-engine
+      title: Zovex Engine
+      path: zovex-engine
+      default: true
+      content:
+        directory: ./
