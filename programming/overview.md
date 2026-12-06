@@ -36,13 +36,13 @@ ZovexScript is the recommended default. Choose Rust when you need the speed or t
   zovex new C:\Games\MyMixedGame --template 2d --language mixed
   ```
 
-The Empty, 2D and 3D templates exist in every language and contain the same gameplay:
+The Empty, 2D and 3D templates exist in every language:
 
 | Template | ZovexScript | Rust | Mixed |
 |---|---|---|---|
 | 3D | `Rotator` script spins the cube | `Rotator` spins the cube; `Kicker` kicks the ball with Space | `Rotator` script and `Kicker` in Rust |
 | 2D | `Player` script: move with WASD or the arrow keys | `Player` and `CameraFollow` | `Player` script and `CameraFollow` in Rust |
-| Empty | none | `Spinner` | `Spinner` |
+| Empty | no scripts | a `Spinner` behaviour in `lib.rs`, not attached to any entity | the same as Rust |
 
 ## Mixed projects
 
