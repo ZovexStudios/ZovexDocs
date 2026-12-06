@@ -43,6 +43,17 @@ native\target\            build output (ignored by Git)
 
 The SDK copy belongs to the project. **Project → Native** shows the engine's SDK version next to the project's.
 
+## Versions
+
+| Version | In 0.1.2 | Meaning |
+|---|---|---|
+| Engine | 0.1.2 | The Zovex Engine release |
+| Rust SDK | 0.1.2 | The engine release the SDK came with |
+| Game module ABI | 1.0 | The binary interface between the engine and a native module. It changes only when that interface changes, not with every engine release. |
+
+- **Loading:** whether a built module loads depends only on the ABI version. The major versions must match, and the module's minor version must not be newer than the engine's.
+- **Projects:** a project keeps the SDK copy it was created with. The engine does not update it.
+
 ## A behaviour
 
 ```rust
