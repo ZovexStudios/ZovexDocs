@@ -33,6 +33,6 @@ These pages document **Zovex Engine 0.1.2**. Every page states the version a fea
 
 ## About this documentation
 
-The documentation is written in English and kept in the public [ZovexDocs](https://github.com/ZovexStudios/ZovexDocs) repository. Examples are checked against the engine's compiler, command-line tool and command registry before a release (see [About these docs](help/about-these-docs.md)).
+The documentation is published at [docs.zovexstudios.com](https://docs.zovexstudios.com), written in English and kept in the public [ZovexDocs](https://github.com/ZovexStudios/ZovexDocs) repository. Examples are checked against the engine's compiler, command-line tool and command registry before a release (see [About these docs](help/about-these-docs.md)).
 
 Copyright © 2026 ZOVEX Studios. All rights reserved.

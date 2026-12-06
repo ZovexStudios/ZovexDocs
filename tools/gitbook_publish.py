@@ -38,6 +38,7 @@ import os
 import pathlib
 import re
 import sys
+import time
 import urllib.error
 import urllib.request
 
@@ -179,11 +180,17 @@ def cmd_verify(docs, base):
         opener.open(f"{base}/?token={os.environ['PREVIEW_TOKEN']}", timeout=60).read()
 
     def get(url):
-        try:
-            with opener.open(url, timeout=60) as r:
-                return r.status, r.read().decode("utf-8", "replace")
-        except urllib.error.HTTPError as e:
-            return e.code, ""
+        for attempt in range(4):  # transient network errors (TLS resets) are retried; HTTP errors are not
+            try:
+                with opener.open(url, timeout=60) as r:
+                    return r.status, r.read().decode("utf-8", "replace")
+            except urllib.error.HTTPError as e:
+                return e.code, ""
+            except (urllib.error.URLError, OSError) as e:
+                if attempt == 3:
+                    print(f"network error on {url}: {e}", file=sys.stderr)
+                    return 0, ""
+                time.sleep(2 * (attempt + 1))
 
     tree = entries(docs)
     known = {"" if gb == "readme" else gb for _, gb, _, _, _ in tree}
