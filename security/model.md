@@ -6,7 +6,7 @@
 |---|---|
 | Commands | Every change goes through the command layer: permission check, schema validation, undo record, audit log entry |
 | MCP | Only the permissions the project grants; dangerous commands refused by default; every call audited ([Permissions and safety](../mcp/permissions.md)) |
-| Files | Paths stay inside the project; the project file and `.zovex\` cannot be written, deleted or read through asset commands, whatever the spelling or case of the path |
+| Files | Paths stay inside the project; the project file and `.zovex\` cannot be written or deleted through asset commands, and `.zovex\` (audit log, bridge token) cannot be read through them, whatever the spelling or case of the path |
 | Live editor bridge | Local connections only, random per-session token, at most 4 clients ([Live editor bridge](../mcp/live-editor.md)) |
 | ZovexScript | No file, network or process access; instruction budget per call ([Limits and safety](../zovexscript/limits.md)) |
 | Script plugins | Sandboxed: only `log`, 1M instructions per call, `read` permission |
