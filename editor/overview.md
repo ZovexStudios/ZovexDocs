@@ -16,7 +16,7 @@ Without a project, the editor opens the [Hub start screen](start-screen.md). The
 | Toolbar | Move / Rotate / Scale gizmo, snap, 2D/3D camera, ▶ Play / ⏸ Pause / ■ Stop, resource profile |
 | Hierarchy | Entity tree with drag-to-reparent, rename and a context menu |
 | Scene view | The scene with the editor camera ([Viewport navigation](viewport-navigation.md)), picking and gizmos |
-| Inspector | Every component of the selected entity, built from component reflection. Numbers and vectors are drag fields (double-click to type); one drag is one undo step |
+| Inspector | Every component of the selected entity, built from component reflection. Numbers and vectors are drag fields (double-click to type); one drag is one undo step. A `NativeBehaviour` shows a list of the module's behaviours and editors for the behaviour's fields |
 | Bottom tabs | Assets, Console, Script, Profiler, MCP, Project |
 
 ## Bottom tabs
@@ -28,7 +28,7 @@ Without a project, the editor opens the [Hub start screen](start-screen.md). The
 | Script | ZovexScript editor that checks the code while you type and highlights errors |
 | Profiler | Frame-time graph, GPU time, draw calls, GPU and upscaler status, resource report |
 | MCP | Live bridge port, connected clients, MCP permissions and the latest audit records |
-| Project | Settings, Modules, Plugins, Shaders and Build ([Game builds](../building/game-builds.md)) |
+| Project | Settings, Modules, Plugins, Native ([Rust native code](../programming/rust.md)), Shaders and Build ([Game builds](../building/game-builds.md)) |
 
 ## Gizmos and shortcuts
 

@@ -2,7 +2,7 @@
 
 > **Available since:** 0.1.0 · **Platforms:** Windows x64
 
-Script plugins add commands written in ZovexScript. They run in the sandboxed VM, so unlike native plugins they cannot reach files, the network or other programs. Like all plugins, they are loaded automatically when the project opens.
+Script plugins add commands written in ZovexScript. They run in the sandboxed VM, so unlike native plugins they cannot reach files, the network or other programs. They are loaded automatically when the project opens.
 
 ## Manifest
 

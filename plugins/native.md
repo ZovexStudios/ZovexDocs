@@ -3,7 +3,7 @@
 > **Available since:** 0.1.0 · **Platforms:** Windows x64 · plugin ABI version 1
 
 {% hint style="danger" %}
-**Native plugins are fully trusted code.** They run inside the engine process with all of its rights: they can read and write any file the user can, use the network and start programs. Manifest permissions only limit which engine commands a plugin may register; they are **not** an operating-system sandbox. Load only native plugins whose source you trust.
+**Native plugins are fully trusted code.** They run inside the engine process with all of its rights: they can read and write any file the user can, use the network and start programs. Manifest permissions only limit which engine commands a plugin may register; they are **not** an operating-system sandbox. Since 0.1.2 a native plugin loads only after you trust its exact DLL for the project ([Native code trust](../programming/native-trust.md)). Trust only native plugins whose source you trust.
 {% endhint %}
 
 ## Manifest
@@ -65,7 +65,13 @@ A command handler receives its arguments as JSON text and returns JSON text in a
 Release archives include `plugins\example_plugin`, written in Rust. It registers `example_text_stats`, which counts the characters, words and lines of a text.
 
 1. Copy `plugin.zxplugin` and `example_plugin.dll` to `<project>\plugins\zovex.example\`.
-2. Run:
+2. Trust the DLL for this project, after checking where it came from:
+
+   ```powershell
+   zovex native trust --plugin zovex.example --project C:\Games\MyGame
+   ```
+
+3. Run:
 
    ```powershell
    zovex call example_text_stats '{"text": "hello plugin world"}' --project C:\Games\MyGame
@@ -79,5 +85,5 @@ Once loaded, `example_text_stats` is also an MCP tool.
 
 ## Limitations
 
-- No sandboxing, signature check or code signing for native plugins.
+- No sandboxing or code signing for native plugins. The trust decision checks the file's SHA-256, not who made it.
 - Unloading frees the plugin's commands; the DLL must not keep threads running after `shutdown`.

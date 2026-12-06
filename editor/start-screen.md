@@ -5,7 +5,7 @@
 `zovex_editor.exe` without a project opens the start screen. It offers:
 
 - **Recent projects:** the same list as `zovex hub projects`.
-- **New project:** from the Empty, 2D or 3D template.
+- **New project:** from the Empty, 2D or 3D template, in ZovexScript, Rust (native) or Mixed: ZovexScript + Rust. The native choices show that a Rust toolchain is needed and that native code is not sandboxed ([Choosing a language](../programming/overview.md)).
 - **Open folder:** any folder that contains a `project.zxproject`.
 - **Installed packages:** what the Hub has installed.
 

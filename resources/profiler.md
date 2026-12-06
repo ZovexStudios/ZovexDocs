@@ -6,7 +6,7 @@
 
 | Data | Source |
 |---|---|
-| CPU scopes | Nested engine scopes with call counts |
+| CPU scopes | Nested engine scopes with call counts. Since 0.1.2, native code adds `native`, `native.fixed` and one `native:<Behaviour>` entry per behaviour |
 | GPU time per pass | Timestamp queries on Direct3D 12 and Vulkan |
 | Counters | Entities, draw calls, triangles and more |
 | History | 600 frames, with average, minimum, maximum, p95, p99 and FPS |
@@ -26,7 +26,8 @@ zovex bench --project C:\Games\MyGame --frames 600 --backend vulkan --width 1280
 - draw calls and triangles;
 - VRAM usage and budget, GPU allocations;
 - tracked heap memory;
-- the resource profile and build profile.
+- the resource profile and build profile;
+- since 0.1.2: the median time per profiler scope (`scopes`, for example `scripts` or `native`) and the number of script and native errors during the run.
 
 Values the system cannot provide are reported as `"unavailable"`.
 

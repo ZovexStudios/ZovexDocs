@@ -7,10 +7,11 @@ MyGame\
   project.zxproject     project settings (JSON)
   scenes\main.zxscene   scenes (JSON)
   scripts\*.zescript    ZovexScript files
+  native\               Rust crate of a Rust or mixed project (see Rust native code)
   assets\               textures (PNG) and meshes (OBJ)
   plugins\<id>\         plugins (see Plugins)
   tests\*.zxtest        game tests (see Test specs)
-  .zovex\               engine-managed: audit log, live-editor bridge file
+  .zovex\               engine-managed: audit log, live-editor bridge file, verified native libraries
 ```
 
 ## `project.zxproject`
@@ -21,6 +22,7 @@ MyGame\
   "version": 1,
   "name": "MyGame",
   "engine": "^0.1.0",
+  "language": "zovexscript",
   "main_scene": "scenes/main.zxscene",
   "modules": ["zovex.render", "zovex.script", "zovex.physics"],
   "window": { "title": "MyGame", "width": 1280, "height": 720 },
@@ -33,7 +35,8 @@ MyGame\
 |---|---|
 | `format`, `version` | File format marker; version 1 since 0.1.0 |
 | `engine` | Engine version requirement, e.g. `^0.1.0` |
-| `modules` | Optional engine modules: `zovex.render`, `zovex.script`, `zovex.physics`. A game build links only these. Unknown ids are reported by `zovex validate`. |
+| `language` | Since 0.1.2: `zovexscript` (default when missing), `rust` or `mixed` ([Choosing a language](../programming/overview.md)) |
+| `modules` | Optional engine modules: `zovex.render`, `zovex.script`, `zovex.physics`, `zovex.native` (Rust code, since 0.1.2). A game build links only these. Unknown ids are reported by `zovex validate`. |
 | `render.backend` | `auto`, `dx12` or `vulkan` |
 | `resources` | Optional: the [resource profile](../resources/profiles.md), e.g. `{"profile": "balanced"}` |
 | `mcp` | What MCP clients may do ([Permissions and safety](../mcp/permissions.md)) |
@@ -44,5 +47,6 @@ Change settings in the editor's **Project** tab or with the `project_set` comman
 
 - `.zovex\audit.log` records every engine command: caller, command, result.
 - `.zovex\editor.json` exists while the editor is open (see [Live editor bridge](../mcp/live-editor.md)).
+- `.zovex\native\` holds the verified copies of trusted native libraries, and `.zovex\native_build.log` the output of the last native build ([Native code trust](../programming/native-trust.md)).
 
 Asset commands cannot write or delete anything in `.zovex\` or the project file.

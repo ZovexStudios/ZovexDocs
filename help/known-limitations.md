@@ -1,6 +1,6 @@
 # Known limitations
 
-As of Zovex Engine 0.1.1:
+As of Zovex Engine 0.1.2:
 
 | Area | Limitation |
 |---|---|
@@ -15,5 +15,6 @@ As of Zovex Engine 0.1.1:
 | Editor | Single selection, no docking, no asset thumbnails, no undo inside the script editor, fixed camera bindings |
 | Builds | Need the engine source and a Rust toolchain; output not code-signed |
 | Hub | No distribution server; local repositories only |
-| Plugins | Native plugins are not sandboxed and load automatically with the project |
+| Plugins | Native plugins are not sandboxed; they load only after you trust them |
+| Native code | Rust code is not sandboxed; behaviours only (no native systems or custom components); no reload while playing; the SDK is not distributed separately |
 | Signing | Release binaries are not code-signed |

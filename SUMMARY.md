@@ -33,6 +33,12 @@
 
 * [Physics](physics/overview.md)
 
+## Programming
+
+* [Choosing a language](programming/overview.md)
+* [Rust native code](programming/rust.md)
+* [Native code trust](programming/native-trust.md)
+
 ## ZovexScript
 
 * [ZovexScript overview](zovexscript/overview.md)
@@ -80,6 +86,7 @@
 ## Releases
 
 * [Releases](releases/README.md)
+  * [0.1.2 — Native SDK & Rust Integration](releases/v0.1.2.md)
   * [0.1.1 — Viewport Navigation Update](releases/v0.1.1.md)
   * [0.1.0 — Foundation Milestone](releases/v0.1.0.md)
 * [Versioning](releases/versioning.md)

@@ -50,6 +50,10 @@ The table is generated from the engine (`component_types`). Types:
 | **Script** | `path` | asset |  |
 |  | `enabled` | bool |  |
 |  | `properties` | string |  |
+| **NativeBehaviour** | `module` | string |  |
+|  | `behaviour` | string |  |
+|  | `enabled` | bool |  |
+|  | `properties` | string |  |
 | **RigidBody** | `body` | enum | `Dynamic`, `Static`, `Kinematic` |
 |  | `mass` | float |  |
 |  | `velocity` | vec3 |  |

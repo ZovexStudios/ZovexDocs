@@ -6,7 +6,8 @@ The engine is private, so public CI cannot run these checks. Run them before a r
     python tools/verify_engine.py --zovex C:\\path\\to\\zovex.exe [--write]
 
 What it does:
-  1. Creates a throw-away 3D project in a temporary folder (never touches your projects).
+  1. Creates a throw-away 3D Mixed project (ZovexScript + Rust) in a temporary folder, so the
+     commands of every module are registered (never touches your projects; needs engine 0.1.2+).
   2. Generates the reference tables from the engine itself:
        - core/components.md      <- `zovex call component_types`
        - zovexscript/engine-api.md <- `zovex call script_api`
@@ -14,7 +15,10 @@ What it does:
      With --write the generated blocks are written; without it, a difference is an error.
   3. Compiles every ```zescript code block with `zovex script check`
      (blocks preceded by <!-- no-check --> are skipped, e.g. deliberate error examples).
-  4. Checks that every `zovex <command>` mentioned in the docs is a real CLI command,
+  4. Checks every ```rust block as the project's native/src/lib.rs with `cargo check --offline`
+     against the SDK copy in that project (blocks preceded by <!-- no-check --> are skipped).
+     Needs a Rust toolchain; without one the check fails and says so.
+  5. Checks that every `zovex <command>` mentioned in the docs is a real CLI command,
      and every backticked engine command name (snake_case) used as a tool is registered.
 
 Only the Python standard library is used.
@@ -22,6 +26,7 @@ Only the Python standard library is used.
 
 import argparse
 import json
+import os
 import pathlib
 import re
 import shutil
@@ -106,7 +111,7 @@ def main():
     tmp = pathlib.Path(tempfile.mkdtemp(prefix="zovexdocs_"))
     try:
         project = tmp / "DocsCheck"
-        code, out, err = run(a.zovex, "new", str(project), "--template", "3d")
+        code, out, err = run(a.zovex, "new", str(project), "--template", "3d", "--language", "mixed")
         if code != 0:
             sys.exit(f"cannot create a temporary project: {err or out}")
 
@@ -133,6 +138,28 @@ def main():
                     line = text[: m.start()].count("\n") + 1
                     errors.append(f"{page.relative_to(ROOT)}:{line}: zescript example does not compile:\n{out}{err}")
         print(f"compiled {blocks} ZovexScript examples")
+
+        # Rust examples must compile against the SDK copy of the project (nothing is run).
+        cargo = os.environ.get("CARGO") or shutil.which("cargo")
+        lib = project / "native" / "src" / "lib.rs"
+        env = dict(os.environ, CARGO_TARGET_DIR=str(tmp / "target"))
+        rust_blocks = 0
+        for page in md_pages():
+            text = page.read_text(encoding="utf-8")
+            for m in re.finditer(r"(<!-- no-check -->\s*)?```rust\n(.*?)```", text, re.S):
+                if m.group(1):
+                    continue
+                rust_blocks += 1
+                line = text[: m.start()].count("\n") + 1
+                if not cargo:
+                    errors.append(f"{page.relative_to(ROOT)}:{line}: cargo not found; the Rust example cannot be checked")
+                    continue
+                lib.write_text(m.group(2), encoding="utf-8")
+                p = subprocess.run([cargo, "check", "--quiet", "--offline"], cwd=project / "native", env=env,
+                                   capture_output=True, text=True, encoding="utf-8")
+                if p.returncode != 0:
+                    errors.append(f"{page.relative_to(ROOT)}:{line}: rust example does not compile:\n{p.stderr}")
+        print(f"checked {rust_blocks} Rust examples")
 
         # CLI commands mentioned in the docs must exist.
         _, help_text, help_err = run(a.zovex, "--help")

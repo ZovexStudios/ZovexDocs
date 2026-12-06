@@ -93,4 +93,7 @@ The table is generated from the engine's command registry (`zovex commands`).
 | `script_api` | read |  | Host functions and components available to scripts. |
 | `physics_info` | read |  | Gravity, step count and the contacts of the last physics step. |
 | `physics_set_gravity` | editor |  | Sets the gravity vector. |
+| `native_status` | read |  | Native Rust code: language, SDK and ABI versions, toolchain, module state (loaded, not_built, untrusted, no_native_code), artifact hash and trust, behaviours and their fields, instances, errors and callback timings. Native code is not sandboxed. |
+| `native_reload` | project.write | yes | Loads the project's built native module again (edit mode only). The library must be trusted on this machine; it loads code, so it is a dangerous command. On failure the loaded module stays. |
+| `native_build` | build | yes | Builds native/ with cargo (release) and, in edit mode, loads the result. Only for projects whose builds the user trusts on this machine (editor or `zovex native trust --builds`; MCP cannot grant it). Building runs the project's code, so it is a dangerous command. A failed build keeps the loaded module. |
 <!-- generated:commands:end -->

@@ -10,7 +10,7 @@ zovex <command> [options]
 
 | Command | What it does |
 |---|---|
-| `zovex new <dir> [--name N] [--template 3d\|2d\|empty]` | Creates a project |
+| `zovex new <dir> [--name N] [--template 3d\|2d\|empty] [--language zovexscript\|rust\|mixed]` | Creates a project ([Choosing a language](../programming/overview.md)) |
 | `zovex info` | Engine version, compiled and running modules, project, hardware |
 | `zovex validate` | Checks the project file, scenes and scripts; exits non-zero on problems |
 | `zovex commands` | Lists every engine command with its permission |
@@ -22,6 +22,10 @@ zovex <command> [options]
 | `zovex bench [--frames N] [--backend B] [--width W --height H]` | Offscreen benchmark ([Profiler and benchmarks](../resources/profiler.md)) |
 | `zovex run [--frames N] [--backend B] [--screenshot FRAME PATH]` | Plays the game in a window |
 | `zovex build [--out dir] [--profile release\|development\|dev]` | Standalone game build ([Game builds](../building/game-builds.md)) |
+| `zovex native status` | Native code state as JSON: SDK, toolchain, module, trust ([Rust native code](../programming/rust.md)) |
+| `zovex native build` | Builds the project's `native` folder with cargo (needs trusted builds) |
+| `zovex native trust [--builds \| --plugin ID]` | Trusts the built module, builds of this project, or a native plugin ([Native code trust](../programming/native-trust.md)) |
+| `zovex native untrust` | Removes every trust decision for this project |
 | `zovex hub <command>` | Projects, packages, versions, licenses ([Hub](../hub/overview.md)) |
 | `zovex audit [--source dir]` | Checks the engine source against the dependency policy (source builds only) |
 | `zovex mcp` | MCP server on stdio ([MCP overview](../mcp/overview.md)) |

@@ -13,6 +13,7 @@
 | Command | Needs |
 |---|---|
 | `zovex build` (standalone game builds) | The engine source tree and a Rust toolchain (rust-version 1.88 or newer; tested with 1.99.1). See [Game builds](../building/game-builds.md). |
+| Building Rust code in Rust and mixed projects | A Rust toolchain (rust-version 1.88 or newer; tested with 1.99.1). Not needed for ZovexScript projects. See [Rust native code](../programming/rust.md). |
 | `zovex shader` for DXIL | The Windows SDK (it contains the official `dxc` compiler) |
 | `zovex shader` for SPIR-V | The Vulkan SDK |
 

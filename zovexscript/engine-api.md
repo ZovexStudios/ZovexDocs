@@ -42,6 +42,7 @@ Components reachable through `self.<Component>.<field>`:
 | `SpriteRenderer` | `texture: string`, `color: vec4`, `size: vec2`, `pivot: vec2`, `layer: int`, `pixel_art: bool`, `visible: bool` |
 | `Light` | `kind: string`, `color: vec4`, `intensity: float`, `range: float`, `shadows: bool` |
 | `Script` | `path: string`, `enabled: bool`, `properties: string` |
+| `NativeBehaviour` | `module: string`, `behaviour: string`, `enabled: bool`, `properties: string` |
 | `RigidBody` | `body: string`, `mass: float`, `velocity: vec3`, `gravity_scale: float`, `restitution: float`, `friction: float`, `lock_z: bool` |
 | `Collider` | `shape: string`, `half_extents: vec3`, `radius: float`, `trigger: bool` |
 | `Environment` | `ambient_sky: vec4`, `ambient_ground: vec4`, `ambient_intensity: float`, `exposure: float` |
