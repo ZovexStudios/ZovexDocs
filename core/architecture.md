@@ -30,6 +30,7 @@ The engine is built from modules that start in dependency order and stop in reve
 | `zovex.render` | yes | Rendering, screenshots |
 | `zovex.script` | yes | ZovexScript |
 | `zovex.physics` | yes | Rigid bodies and colliders |
+| `zovex.native` | yes | Gameplay code in Rust (since 0.1.2; [Rust native code](../programming/rust.md)) |
 
 A project lists its optional modules in `modules`. `module_list` shows the compiled and running modules; `module_set_enabled` changes the list (applied when the project is reopened). A [game build](../building/game-builds.md) runs only the listed modules; its precompiled runtime contains all of them ([Precompiled runtimes](../building/runtimes.md#modules-in-a-runtime)).
 
