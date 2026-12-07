@@ -12,11 +12,13 @@ Zovex Engine is not publicly distributed. Internal builds are shared by ZOVEX St
 |---|---|
 | `bin\zovex.exe` | The command-line tool ([CLI reference](../cli/reference.md)) |
 | `bin\zovex_editor.exe` | The editor ([Editor overview](../editor/overview.md)) |
-| `bin\zovex_game.exe` | The game runtime |
-| `samples\` | A 2D and a 3D sample project |
+| `runtimes\windows-x64\` | Precompiled game runtimes: `debug`, `development`, `test`, `shipping` (since 0.1.3; [Precompiled runtimes](../building/runtimes.md)) |
+| `sdk\` | The Rust SDK and the game module ABI definitions, as source ([Rust native code](../programming/rust.md#versions)) |
+| `samples\` | ZovexScript 3D and 2D, Rust 3D and 2D, and Mixed 2D sample projects |
 | `plugins\example_plugin\` | An example native plugin (DLL, manifest and source) |
-| `docs\`, `RELEASE_NOTES.md`, `THIRD_PARTY_NOTICES.md` | Documentation and notices |
+| `docs\`, `RELEASE_NOTES.md`, `CHANGELOG.md`, `SECURITY.md`, `THIRD_PARTY_NOTICES.md` | Documentation and notices |
 | `README-FIRST.txt` | Quick start |
+| `SHA256SUMS.txt` | The SHA-256 of every other file in the folder |
 
 ## Steps
 
@@ -34,7 +36,9 @@ Zovex Engine is not publicly distributed. Internal builds are shared by ZOVEX St
    zovex info
    ```
 
-   It prints the engine version, the compiled modules and the detected hardware.
+   It prints the engine version, the compiled modules and the detected hardware. `zovex runtime list` checks the game runtimes.
+
+The Rust and Mixed samples include their built module, compiled from the sample's own source. Like any native code, it loads only after you trust it (`zovex native trust --project <sample>`).
 
 ## Uninstalling
 

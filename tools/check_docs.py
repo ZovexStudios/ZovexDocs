@@ -9,11 +9,16 @@ Checks:
   - versions: VERSION matches README.md, has a release page, and no page claims
     "Available since" a version newer than VERSION; reference pages carry that line;
   - sensitive content: local paths, keys, tokens, private e-mail addresses, internal
-    source paths, prices.
+    source paths, prices;
+  - files: no tracked Python bytecode (it records local paths), engine binaries, game packages
+    or Rust source files (the engine is private; examples live in the pages);
+  - platforms: Windows x64 is the only platform; a line naming another one must call it planned,
+    not supported or not available (or sit under such a heading).
 """
 
 import pathlib
 import re
+import subprocess
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -38,6 +43,18 @@ SENSITIVE = [
     (r"[$€£]\s?\d|\b\d+\s?(?:USD|EUR|TRY)\b", "price"),
 ]
 ALLOWED_EMAILS = {"contact@zovexstudios.com"}
+FORBIDDEN_FILES = re.compile(r"(^|/)__pycache__/|\.(pyc|pyo|exe|dll|pdb|lib|zxpak|rs)$", re.I)
+OTHER_PLATFORMS = re.compile(r"\b(linux|macos|mac os|android|ios|playstation|xbox|nintendo)\b", re.I)
+NOT_AVAILABLE = re.compile(r"planned|not supported|unsupported|not available", re.I)
+
+
+def tracked_files():
+    """The repository's tracked files; without Git (an exported copy), every file."""
+    try:
+        out = subprocess.run(["git", "ls-files", "-z"], cwd=ROOT, capture_output=True, check=True).stdout
+        return [f for f in out.decode("utf-8").split("\0") if f]
+    except (OSError, subprocess.CalledProcessError):
+        return [x.relative_to(ROOT).as_posix() for x in ROOT.rglob("*") if x.is_file() and ".git" not in x.parts]
 
 
 def pages():
@@ -132,6 +149,22 @@ def main():
             if m.group(0).lower() not in ALLOWED_EMAILS:
                 line = text[: m.start()].count("\n") + 1
                 errors.append(f"{p}:{line}: e-mail address '{m.group(0)}' is not an official contact")
+
+    # Files that must not be in a public repository.
+    for f in tracked_files():
+        if FORBIDDEN_FILES.search(f):
+            errors.append(f"{f}: compiled, binary or source file in the public repository")
+
+    # Other platforms are planned or unsupported, never available.
+    for p, text in texts.items():
+        section = ""
+        for n, line in enumerate(text.splitlines(), 1):
+            heading = re.match(r"^#{1,6}\s+(.+)", line)
+            if heading:
+                section = heading.group(1)
+            elif OTHER_PLATFORMS.search(line) and not NOT_AVAILABLE.search(line + " " + section):
+                errors.append(f"{p}:{n}: names another platform without 'Planned' or 'not supported': "
+                              f"'{line.strip()[:80]}'")
 
     for e in errors:
         print("ERROR", e)

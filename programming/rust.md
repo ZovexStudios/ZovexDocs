@@ -1,6 +1,6 @@
 # Rust native code
 
-> **Available since:** 0.1.2 · **Platforms:** Windows x64 · game module ABI 1.0 · Rust SDK 0.1.2
+> **Available since:** 0.1.2 · **Platforms:** Windows x64 · game module ABI 1.1 · Rust SDK 0.1.3
 
 Rust and mixed projects contain a Rust crate in `native\`. It is built into a DLL (a *native module*) that the engine loads, after you trust it. Its gameplay code is written as **behaviours**: Rust types attached to entities with a `NativeBehaviour` component.
 
@@ -31,6 +31,14 @@ Rust and mixed projects contain a Rust crate in `native\`. It is built into a DL
 4. Build: **Project → Native → Build Native Code**, or `zovex native build --project C:\Games\MyRustGame`. The editor builds in the background and loads the module when the build succeeds.
 5. Press Play. In the 3D template, `Rotator` spins the cube and `Kicker` kicks the ball when you press Space.
 
+To add Rust to an existing ZovexScript project, use **Project → Native → Add Rust code to this project**, or:
+
+```powershell
+zovex native add --project C:\Games\MyGame
+```
+
+It creates `native\` with the engine's SDK copy and makes the project mixed. Existing scripts and modules stay as they are.
+
 ## The `native` folder
 
 ```
@@ -38,6 +46,7 @@ native\Cargo.toml         the crate: a cdylib named <project>_native
 native\src\lib.rs         your behaviours
 native\sdk\zovex_sdk\     the Rust SDK (a copy made when the project was created)
 native\sdk\zovex_sys\     the ABI definitions the SDK uses
+native\.cargo\config.toml static C runtime (projects created since 0.1.3)
 native\target\            build output (ignored by Git)
 ```
 
@@ -45,14 +54,38 @@ The SDK copy belongs to the project. **Project → Native** shows the engine's S
 
 ## Versions
 
-| Version | In 0.1.2 | Meaning |
+| Version | In 0.1.3 | Meaning |
 |---|---|---|
-| Engine | 0.1.2 | The Zovex Engine release |
-| Rust SDK | 0.1.2 | The engine release the SDK came with |
-| Game module ABI | 1.0 | The binary interface between the engine and a native module. It changes only when that interface changes, not with every engine release. |
+| Engine | 0.1.3 | The Zovex Engine release |
+| Rust SDK | 0.1.3 | The engine release the SDK came with |
+| Game module ABI | 1.1 | The binary interface between the engine and a native module. It changes only when that interface changes, not with every engine release. |
 
-- **Loading:** whether a built module loads depends only on the ABI version. The major versions must match, and the module's minor version must not be newer than the engine's.
-- **Projects:** a project keeps the SDK copy it was created with. The engine does not update it.
+- **Loading:** whether a built module loads depends only on the ABI version. The major versions must match, and the module's minor version must not be newer than the engine's. Engine 0.1.3 (ABI 1.1) loads modules built for ABI 1.0 and 1.1.
+- **Projects:** a project keeps the SDK copy it was created with. The engine does not update it. To move a project to a newer SDK, replace `native\sdk\` with the `sdk\` folder of the release.
+- **Checking:** `zovex native compat` compares the project's SDK copy with the engine:
+
+```powershell
+zovex native compat --project C:\Games\MyRustGame
+```
+
+```json
+{
+  "engine": "0.1.3",
+  "engine_sdk": "0.1.3",
+  "engine_abi": "1.1",
+  "project_sdk": "0.1.2",
+  "project_abi": "1.0",
+  "verdict": "compatible_older_sdk",
+  "loads": true,
+  "note": "SDK 0.1.2 is older than this engine's 0.1.3: modules load; newer SDK API needs an updated copy"
+}
+```
+
+| Verdict | Meaning |
+|---|---|
+| `compatible` | The project has this engine's SDK. |
+| `compatible_older_sdk` | An older SDK: its modules load, but API added later is missing until you update the copy. |
+| `incompatible` | The copy builds a newer ABI than the engine implements: such modules are refused. |
 
 ## A behaviour
 
@@ -111,6 +144,8 @@ Unknown keys and values of the wrong type are reported, and the default is used.
 | `on_stop(ctx, entity)` | Once, when play stops or the component is disabled, removed or changed. Not called when the entity itself was destroyed. |
 
 The instance is dropped after `on_stop`. Pause stops all callbacks. Stop restores the scene as it was before Play, as for ZovexScript.
+
+Only `create` must be written. With SDK 0.1.3 (ABI 1.1), a callback you leave out answers "not implemented", and the engine stops calling it for that behaviour, so unused callbacks cost nothing. Modules built with an older SDK (ABI 1.0) get every callback, as before.
 
 ## Errors and panics
 
@@ -199,9 +234,26 @@ export_module!(behaviours = [Mover]);
 
 The build runs `cargo build --release` in `native\`, without a shell, and writes the whole output to `.zovex\native_build.log`.
 
+## Static C runtime
+
+Projects created since 0.1.3 have `native\.cargo\config.toml`, which builds the module with the static C runtime, like the engine's own executables. A game's module then imports only Windows libraries, and players need no Visual C++ Redistributable. Each side has its own C runtime, which is safe because memory never changes hands between the module and the engine.
+
+For a project created before 0.1.3, create the file yourself:
+
+```toml
+# Static C runtime: players need no Visual C++ Redistributable (the game runtime is built
+# the same way). Memory never changes hands between this module and the engine (instances
+# are freed by the module that created them, strings are copied), so each side having its
+# own C runtime is safe.
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]
+```
+
+Without it, `zovex build` warns that the module imports `VCRUNTIME140.dll`.
+
 ## In game builds
 
-`zovex build` builds the native code too (only with trusted builds) and ships the module next to the game. See [Game builds](../building/game-builds.md).
+`zovex build` builds the native code too (only with trusted builds), checks its ABI and that it is a Windows x64 DLL, and ships it as `native\<module>.dll` with its SHA-256 in `build.json`. A Rust toolchain is needed only on the computer that builds the game. See [Building a game](../building/game-builds.md#a-rust-or-mixed-game).
 
 ## Profiling
 
@@ -212,6 +264,6 @@ The profiler shows native time as `native` (frame update) and `native.fixed` (fi
 - Not sandboxed; see [Native code trust](native-trust.md).
 - Behaviours only: no native systems, resources or custom components.
 - No reload during play.
-- The engine calls `on_fixed_update` even when a behaviour does not define it, and its per-entity overhead is larger than the time spent in simple callbacks.
+- Modules built with an SDK older than 0.1.3 get every callback, including those they do not define. For simple callbacks, the engine's per-entity work is still larger than the time spent in your code.
 - Native modules are not code-signed.
 - The SDK is available only inside Rust and mixed projects; it is not distributed separately.

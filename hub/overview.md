@@ -14,6 +14,7 @@ Hub state is stored in `%LOCALAPPDATA%\ZovexHub`. Use `--hub-root <dir>` (CLI) o
 
 ```
 zovex hub projects | add-project <dir> | remove-project <dir>
+zovex hub runtimes                         # engine version, game runtimes, missing configurations, SDK
 zovex hub keygen --out <name>              # local TEST key pair
 zovex hub trust <key.public.hex>
 zovex hub pack <dir> --name N --version V --kind engine|template|plugin|game --key <private.hex> --out <file.zxpkg>
@@ -24,6 +25,17 @@ zovex hub installed
 zovex hub use <name> <version> | rollback <name> | uninstall <name> <version>
 zovex hub license [--file <license.json>]
 ```
+
+## Runtimes and SDK of the installation
+
+`zovex hub runtimes` (since 0.1.3) reports what the installed engine can build with:
+
+- the engine version and platform (`windows-x64`);
+- each configuration's precompiled runtime: where it was found, whether it passed verification, and its backends, modules, features, native ABI and size;
+- missing configurations;
+- the Rust SDK version that new Rust and mixed projects get, and the release's `sdk\` copy.
+
+Runtimes and the SDK come with the release. There is no download server, so nothing is downloaded or updated online. See [Precompiled runtimes](../building/runtimes.md).
 
 ## Packages (`.zxpkg`)
 

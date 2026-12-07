@@ -28,7 +28,21 @@ Without a project, the editor opens the [Hub start screen](start-screen.md). The
 | Script | ZovexScript editor that checks the code while you type and highlights errors |
 | Profiler | Frame-time graph, GPU time, draw calls, GPU and upscaler status, resource report |
 | MCP | Live bridge port, connected clients, MCP permissions and the latest audit records |
-| Project | Settings, Modules, Plugins, Native ([Rust native code](../programming/rust.md)), Shaders and Build ([Game builds](../building/game-builds.md)) |
+| Project | Settings, Modules, Plugins, Native ([Rust native code](../programming/rust.md)), Shaders and Build (below) |
+
+## Project → Build
+
+Since 0.1.3 the Build section makes standalone games from the release's precompiled runtimes ([Building a game](../building/game-builds.md)):
+
+- configuration (Debug, Development, Test, Shipping), graphics backend and output folder;
+- **Use the build cache** and **Also pack script sources**;
+- the selected runtime with its verification (backends, size, modules), the enabled modules, the target platform, the startup scene and the native code status;
+- **Build**, **Build and Run**, **Clean Build**, **Run built game**, **Cancel build** and **Check runtimes**;
+- the stages of the last build, with status, time and messages.
+
+The build runs as a separate process, so the editor stays responsive. **Cancel build** stops it and keeps the previous build.
+
+The Native section has **Add Rust code to this project** for ZovexScript projects ([Rust native code](../programming/rust.md#getting-started)).
 
 ## Gizmos and shortcuts
 

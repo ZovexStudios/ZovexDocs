@@ -69,9 +69,16 @@
 * [CLI reference](cli/reference.md)
 * [Test specs](cli/test-specs.md)
 
-## Building
+## Build & Distribution
 
-* [Game builds](building/game-builds.md)
+* [Build & Distribution overview](building/overview.md)
+* [Precompiled runtimes](building/runtimes.md)
+* [Build configurations](building/configurations.md)
+* [Building a game](building/game-builds.md)
+* [Assets and the build cache](building/assets-and-cache.md)
+* [Packages and build.json](building/packages.md)
+* [Standalone distribution](building/distribution.md)
+* [Build troubleshooting](building/troubleshooting.md)
 
 ## Hub
 
@@ -86,6 +93,7 @@
 ## Releases
 
 * [Releases](releases/README.md)
+  * [0.1.3 — Build & Distribution Foundation](releases/v0.1.3.md)
   * [0.1.2 — Native SDK & Rust Integration](releases/v0.1.2.md)
   * [0.1.1 — Viewport Navigation Update](releases/v0.1.1.md)
   * [0.1.0 — Foundation Milestone](releases/v0.1.0.md)

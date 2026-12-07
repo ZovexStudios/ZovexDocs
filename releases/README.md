@@ -2,6 +2,7 @@
 
 | Version | Name | Date | Status |
 |---|---|---|---|
+| [0.1.3](v0.1.3.md) | Build & Distribution Foundation | 2026-12 | Internal pre-release |
 | [0.1.2](v0.1.2.md) | Native SDK & Rust Integration | 2026-12 | Internal pre-release |
 | [0.1.1](v0.1.1.md) | Viewport Navigation Update | 2026-12 | Internal pre-release |
 | [0.1.0](v0.1.0.md) | Foundation Milestone | 2026-12-05 | Internal pre-release |

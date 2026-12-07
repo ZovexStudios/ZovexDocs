@@ -21,8 +21,17 @@ zovex <command> [options]
 | `zovex test [--frames N]` | Plays a few frames, checks scripts, then runs every `tests\*.zxtest` ([Test specs](test-specs.md)) |
 | `zovex bench [--frames N] [--backend B] [--width W --height H]` | Offscreen benchmark ([Profiler and benchmarks](../resources/profiler.md)) |
 | `zovex run [--frames N] [--backend B] [--screenshot FRAME PATH]` | Plays the game in a window |
-| `zovex build [--out dir] [--profile release\|development\|dev]` | Standalone game build ([Game builds](../building/game-builds.md)) |
+| `zovex build [--configuration debug\|development\|test\|shipping] [--out dir] [--backend auto\|dx12\|vulkan] [--runtimes dir] [--from-source dir] [--include-script-sources] [--no-cache\|--clean]` | Standalone game from a precompiled runtime, without the engine source ([Building a game](../building/game-builds.md)). `--profile dev\|development\|release` still works. |
+| `zovex build report` | The report of the last build: stages, times, messages |
+| `zovex build plan` | What a build would pack, unused files and problems; builds nothing |
+| `zovex runtime list` | The precompiled runtimes and their verification ([Precompiled runtimes](../building/runtimes.md)) |
+| `zovex runtime verify <dir>` | Verifies one runtime folder |
+| `zovex package inspect <build\|game.zxpak>` | Lists the files of a game package ([Packages and build.json](../building/packages.md)) |
+| `zovex package verify <build dir>` | Checks a build folder against its `build.json` and package |
+| `zovex cache info\|validate\|clear` | The project's build cache ([Assets and the build cache](../building/assets-and-cache.md)) |
 | `zovex native status` | Native code state as JSON: SDK, toolchain, module, trust ([Rust native code](../programming/rust.md)) |
+| `zovex native add` | Adds Rust code (`native\`) to a project; the project becomes mixed |
+| `zovex native compat` | Whether the project's SDK copy fits this engine (SDK and ABI versions) |
 | `zovex native build` | Builds the project's `native` folder with cargo (needs trusted builds) |
 | `zovex native trust [--builds \| --plugin ID]` | Trusts the built module, builds of this project, or a native plugin ([Native code trust](../programming/native-trust.md)) |
 | `zovex native untrust` | Removes every trust decision for this project |
@@ -43,4 +52,4 @@ zovex <command> [options]
 | Executable | Options |
 |---|---|
 | `zovex_editor.exe [project]` | `--backend`, `--prefs`; see [Editor overview](../editor/overview.md) |
-| `zovex_game.exe [project_dir]` | `--frames N`, `--backend B`, `--screenshot FRAME PATH`, `--zovex-build-info`. Without a folder it runs `data\` next to the executable, which is the layout of a game build. |
+| A game's executable (a renamed `zovex_game.exe`) | Every configuration: `--zovex-build-info`. Debug, Development and Test also accept `--frames N`, `--backend B`, `--screenshot FRAME PATH` and a project folder. Without a folder it runs the build next to the executable ([Build configurations](../building/configurations.md)). |

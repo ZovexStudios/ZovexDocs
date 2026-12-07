@@ -18,6 +18,8 @@ When a project opens (editor, CLI, `zovex mcp`, game builds), the engine loads t
 - **script plugins** load automatically;
 - **native plugins** load only if you trusted that exact DLL for this project (since 0.1.2). Before 0.1.2 they loaded automatically.
 
+A game build packs only the native plugins you trust, and the game loads only those listed in its `build.json` with a matching SHA-256 ([Building a game](../building/game-builds.md#native-plugins)). Script plugins are not packed.
+
 `plugin_load` loads a plugin again after `plugin_unload`.
 
 {% hint style="danger" %}

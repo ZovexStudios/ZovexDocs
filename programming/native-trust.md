@@ -26,9 +26,11 @@ ZovexScript and script plugins are sandboxed and need no trust.
 An MCP client such as Claude Code **cannot grant trust**: no command does that.
 
 - `native_status` (permission `read`) shows the state.
-- `native_build` and `native_reload` are dangerous commands: they need `allow_dangerous` in the project's MCP settings **and** your trust decisions. See [Permissions and safety](../mcp/permissions.md).
+- `native_build`, `native_reload` and `game_build` are dangerous commands: they need `allow_dangerous` in the project's MCP settings **and** your trust decisions. See [Permissions and safety](../mcp/permissions.md).
 
 ## Game builds
+
+`zovex build` (and the editor's Build section, and `game_build`) uses the same decisions: it builds a project's Rust code only if you trust builds of the project, and packs a native plugin only if you trust that plugin's library. Otherwise the build stops, or leaves the plugin out, and says why.
 
 A game build contains its native module and lists it, with its SHA-256, in `build.json`. At start, the game loads only native libraries whose hash matches that list. If its native module is missing or was changed, the game does not start; it shows the reason.
 

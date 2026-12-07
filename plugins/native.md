@@ -83,6 +83,10 @@ Release archives include `plugins\example_plugin`, written in Rust. It registers
 
 Once loaded, `example_text_stats` is also an MCP tool.
 
+## In game builds
+
+A game build packs a native plugin of the project only if you trust its library on the building computer; otherwise the build leaves it out and says so. The plugin is copied to `plugins\<id>\` in the build, listed in `build.json` with its SHA-256 and plugin ABI, and the game loads it only if the hash matches. See [Building a game](../building/game-builds.md#native-plugins).
+
 ## Limitations
 
 - No sandboxing or code signing for native plugins. The trust decision checks the file's SHA-256, not who made it.

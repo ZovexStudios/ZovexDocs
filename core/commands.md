@@ -23,7 +23,7 @@ Everything the engine can do from outside is a **command**: a name, a JSON schem
 | `scene.write` | Changing the open scene, undo and redo |
 | `project.write` | Writing files in the project: scenes, assets, scripts, settings |
 | `editor` | Editor actions: selection, play mode, game tests |
-| `build` | Compiling scripts and shaders |
+| `build` | Compiling scripts and shaders, building native code and games |
 
 The editor and the CLI are trusted callers. MCP callers get only the permissions the project grants ([Permissions and safety](../mcp/permissions.md)).
 
@@ -44,7 +44,8 @@ The table is generated from the engine's command registry (`zovex commands`).
 | `project_info` | read |  | The open project's settings and validation problems. |
 | `project_create` | project.write | yes | Creates a new project directory from a template (writes outside the open project, so it is a dangerous command). |
 | `project_validate` | read |  | Checks the project file, main scene and scripts; returns problems. |
-| `project_set` | project.write |  | Changes a project setting: name, main_scene, backend (auto\|dx12\|vulkan), vsync, window_title, window_width, window_height. |
+| `project_set` | project.write |  | Changes a project setting: name, main_scene, backend (auto\|dx12\|vulkan), vsync, window_title, window_width, window_height, language (zovexscript\|rust\|mixed; also enables the modules it needs, takes effect when the project is reopened). |
+| `native_add` | project.write |  | Adds native Rust code to the open project: creates native/ (Cargo project, an example behaviour, the SDK copy), sets the language to mixed (ZovexScript projects) and enables zovex.native. Scenes and scripts are kept; an existing native/ folder is never overwritten. Nothing is built or loaded: building needs the user's trust decision, and native code is not sandboxed. |
 | `module_list` | read |  | All registered modules with state, dependencies and whether the project enables them. |
 | `module_set_enabled` | project.write |  | Enables or disables an optional module in the project (takes effect when the project is reopened). |
 | `scene_info` | read |  | Open scene: name, path, unsaved changes and the entity list. |
@@ -96,4 +97,11 @@ The table is generated from the engine's command registry (`zovex commands`).
 | `native_status` | read |  | Native Rust code: language, SDK and ABI versions, toolchain, module state (loaded, not_built, untrusted, no_native_code), artifact hash and trust, behaviours and their fields, instances, errors and callback timings. Native code is not sandboxed. |
 | `native_reload` | project.write | yes | Loads the project's built native module again (edit mode only). The library must be trusted on this machine; it loads code, so it is a dangerous command. On failure the loaded module stays. |
 | `native_build` | build | yes | Builds native/ with cargo (release) and, in edit mode, loads the result. Only for projects whose builds the user trusts on this machine (editor or `zovex native trust --builds`; MCP cannot grant it). Building runs the project's code, so it is a dangerous command. A failed build keeps the loaded module. |
+| `build_runtimes` | read |  | Lists the precompiled game runtimes the build can use (catalog folders, configurations, verification status). |
+| `build_report` | read |  | The report of the project's last game build: stages with status, time and messages, output, cache statistics. |
+| `build_plan` | read |  | What a game build would pack: assets reached from the startup scene and build.include, native modules, unused files, problems. |
+| `build_inspect` | read |  | A game build inside the project: its build.json and the result of checking every file against it and its package (what `zovex package verify` does). Builds outside the project can be checked with the CLI only. |
+| `build_cache_info` | read |  | Size and entry count of the project's build cache (.zovex/build-cache). |
+| `build_cache_clear` | project.write |  | Deletes the project's build cache (.zovex/build-cache) and nothing else. |
+| `game_build` | build | yes | Builds the standalone game from a precompiled runtime (no engine source needed). Native code is built only when the user trusts the project's builds. |
 <!-- generated:commands:end -->

@@ -12,12 +12,17 @@
 
 | Command | Needs |
 |---|---|
-| `zovex build` (standalone game builds) | The engine source tree and a Rust toolchain (rust-version 1.88 or newer; tested with 1.99.1). See [Game builds](../building/game-builds.md). |
-| Building Rust code in Rust and mixed projects | A Rust toolchain (rust-version 1.88 or newer; tested with 1.99.1). Not needed for ZovexScript projects. See [Rust native code](../programming/rust.md). |
+| `zovex build` of a ZovexScript game | Nothing besides the release: it uses a precompiled runtime (since 0.1.3). See [Build & Distribution overview](../building/overview.md). |
+| Building Rust code in Rust and mixed projects, and their game builds | A Rust toolchain (`stable-x86_64-pc-windows-msvc`, rust-version 1.88 or newer; tested with 1.99.1). Not needed for ZovexScript projects. See [Rust native code](../programming/rust.md). |
+| `zovex build --from-source` | The engine source tree and a Rust toolchain (engine developers only) |
 | `zovex shader` for DXIL | The Windows SDK (it contains the official `dxc` compiler) |
 | `zovex shader` for SPIR-V | The Vulkan SDK |
 
 The engine's built-in shaders are precompiled, so running the editor, the CLI or a game needs neither SDK.
+
+## Players of your games
+
+A game built with Zovex Engine needs Windows 10 or 11 (x64) and a graphics driver with Direct3D 12 (feature level 11_0 or higher) or Vulkan 1.3. It needs no Visual C++ Redistributable, no engine installation and no internet connection ([Standalone distribution](../building/distribution.md)).
 
 ## Not supported
 

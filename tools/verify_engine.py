@@ -3,7 +3,7 @@
 
 The engine is private, so public CI cannot run these checks. Run them before a release:
 
-    python tools/verify_engine.py --zovex C:\\path\\to\\zovex.exe [--write]
+    python tools/verify_engine.py --zovex C:\\path\\to\\release\\bin\\zovex.exe [--write] [--runtimes DIR]
 
 What it does:
   1. Creates a throw-away 3D Mixed project (ZovexScript + Rust) in a temporary folder, so the
@@ -18,8 +18,14 @@ What it does:
   4. Checks every ```rust block as the project's native/src/lib.rs with `cargo check --offline`
      against the SDK copy in that project (blocks preceded by <!-- no-check --> are skipped).
      Needs a Rust toolchain; without one the check fails and says so.
-  5. Checks that every `zovex <command>` mentioned in the docs is a real CLI command,
+  5. Checks that every `zovex <command>` mentioned in the docs is a real CLI command, that every
+     `zovex <command> <subcommand>` in code is listed in `zovex --help` (or `zovex hub help`),
      and every backticked engine command name (snake_case) used as a tool is registered.
+  6. Builds a throw-away ZovexScript game the way the docs describe (engine 0.1.3+): `zovex build`
+     with the release's precompiled runtimes (or --runtimes), then `zovex package verify`. The keys
+     of the real build.json must be the ones building/packages.md documents, the twelve stages of
+     `zovex build report` must be the bold names listed in building/game-builds.md, and
+     `zovex runtime list` must verify the four configurations of building/configurations.md.
 
 Only the Python standard library is used.
 """
@@ -102,10 +108,60 @@ def commands_table(text):
     return "\n".join(out), names
 
 
+def build_checks(a, tmp, errors):
+    """A real ZovexScript game build, as building/game-builds.md describes it."""
+    project = tmp / "BuildCheck"
+    code, out, err = run(a.zovex, "new", str(project), "--template", "3d")
+    if code != 0:
+        errors.append(f"cannot create the build check project: {err or out}")
+        return
+    game = tmp / "BuildCheckGame"
+    extra = ["--runtimes", a.runtimes] if a.runtimes else []
+    code, out, err = run(a.zovex, "build", "--out", str(game), *extra, project=project)
+    if code != 0:
+        errors.append("game build failed (pass a release's bin\\zovex.exe or --runtimes):\n" + (out + err)[-3000:])
+        return
+    code, out, err = run(a.zovex, "package", "verify", str(game))
+    if code != 0:
+        errors.append(f"package verify refused the build:\n{out}{err}")
+
+    manifest = json.loads((game / "build.json").read_text(encoding="utf-8"))
+    text = (ROOT / "building/packages.md").read_text(encoding="utf-8")
+    section = text.split("\n## build.json", 1)[1].split("\n## ", 1)[0]
+    documented = set()
+    for cell in re.findall(r"^\| ([^|]+) \|", section, re.M):
+        documented |= set(re.findall(r"`([a-z_]+)`", cell))
+    if set(manifest) - documented:
+        errors.append(f"building/packages.md: build.json keys not documented: {sorted(set(manifest) - documented)}")
+    if documented - set(manifest):
+        errors.append(f"building/packages.md: documented build.json keys a build does not write: "
+                      f"{sorted(documented - set(manifest))}")
+
+    code, out, err = run(a.zovex, "build", "report", project=project)
+    stages = [x["name"] for x in json.loads(out)["stages"]]
+    text = (ROOT / "building/game-builds.md").read_text(encoding="utf-8")
+    section = text.split("\n## The stages of a build", 1)[1].split("\n## ", 1)[0]
+    listed = re.findall(r"^\d+\. \*\*([^*]+)\*\*", section, re.M)
+    if listed != stages:
+        errors.append(f"building/game-builds.md: stages {listed} differ from the engine's {stages}")
+
+    code, out, err = run(a.zovex, "runtime", "list", *extra)
+    runtimes = {r["configuration"]: r["status"] for r in json.loads(out)} if code == 0 else {}
+    text = (ROOT / "building/configurations.md").read_text(encoding="utf-8")
+    for configuration in ("debug", "development", "test", "shipping"):
+        if runtimes.get(configuration) != "ok":
+            errors.append(f"runtime list: the {configuration} runtime is {runtimes.get(configuration, 'missing')}")
+        if configuration.capitalize() not in text:
+            errors.append(f"building/configurations.md: does not describe {configuration.capitalize()}")
+    print(f"built a game ({manifest['configuration']}, {len(manifest['files'])} files, {len(stages)} stages), "
+          f"package verified, runtimes: {', '.join(f'{k} {v}' for k, v in runtimes.items())}")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--zovex", required=True, help="path to zovex.exe")
     ap.add_argument("--write", action="store_true", help="update generated blocks")
+    ap.add_argument("--runtimes", help="runtime catalog, if --zovex is not a release's bin\\zovex.exe")
     a = ap.parse_args()
     errors = []
     tmp = pathlib.Path(tempfile.mkdtemp(prefix="zovexdocs_"))
@@ -181,6 +237,27 @@ def main():
                 if m.group(1) not in known:
                     errors.append(f"{page.relative_to(ROOT)}: `{m.group(1)}` is not a registered command")
         print(f"{len(registered)} registered engine commands, {len(cli)} CLI commands")
+
+        # Subcommands written in code (`zovex runtime list`, `zovex.exe cache info`) must exist.
+        subs = {}
+        for m in re.finditer(r"^\s{2}([a-z][a-z-]+) ([a-z][a-z-]+(?: \| [a-z][a-z-]+)*)", help_text, re.M):
+            subs.setdefault(m.group(1), set()).update(x.strip() for x in m.group(2).split("|"))
+        _, hub_text, hub_err = run(a.zovex, "hub", "help")
+        subs["hub"] = {"help"}
+        for line in (hub_text + hub_err).splitlines():
+            if re.match(r"^\s{2}[a-z]", line):
+                for alternative in line.strip().split(" | "):
+                    subs["hub"].add(re.match(r"[a-z][a-z-]*", alternative).group(0))
+        for page in md_pages():
+            text = page.read_text(encoding="utf-8")
+            for code in re.finditer(r"```.*?```|`[^`\n]+`", text, re.S):
+                for m in re.finditer(r"\bzovex(?:\.exe)? ([a-z][a-z-]+) ([a-z][a-z-]+)\b", code.group(0)):
+                    cmd, sub = m.groups()
+                    if cmd in subs and sub not in subs[cmd]:
+                        errors.append(f"{page.relative_to(ROOT)}: unknown subcommand 'zovex {cmd} {sub}'")
+        print(f"subcommands known for: {', '.join(sorted(subs))}")
+
+        build_checks(a, tmp, errors)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     for e in errors:

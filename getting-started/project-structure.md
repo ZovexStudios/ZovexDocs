@@ -36,8 +36,9 @@ MyGame\
 | `format`, `version` | File format marker; version 1 since 0.1.0 |
 | `engine` | Engine version requirement, e.g. `^0.1.0` |
 | `language` | Since 0.1.2: `zovexscript` (default when missing), `rust` or `mixed` ([Choosing a language](../programming/overview.md)) |
-| `modules` | Optional engine modules: `zovex.render`, `zovex.script`, `zovex.physics`, `zovex.native` (Rust code, since 0.1.2). A game build links only these. Unknown ids are reported by `zovex validate`. |
+| `modules` | Optional engine modules: `zovex.render`, `zovex.script`, `zovex.physics`, `zovex.native` (Rust code, since 0.1.2). A game runs only these; the precompiled runtime contains all of them ([Precompiled runtimes](../building/runtimes.md#modules-in-a-runtime)). Unknown ids are reported by `zovex validate`. |
 | `render.backend` | `auto`, `dx12` or `vulkan` |
+| `build` | Since 0.1.3, optional: product name, version, publisher, `include` and `exclude` patterns for game builds ([Building a game](../building/game-builds.md#project-settings-for-builds)) |
 | `resources` | Optional: the [resource profile](../resources/profiles.md), e.g. `{"profile": "balanced"}` |
 | `mcp` | What MCP clients may do ([Permissions and safety](../mcp/permissions.md)) |
 

@@ -40,4 +40,4 @@ fn on_fixed_update(dt: float) {
 - No joints, mesh colliders or sleeping.
 - Bodies are simulated as root entities, even when they have a parent.
 
-A project without `zovex.physics` in `modules` (the 2D template, for example) does not include physics in its game build.
+A project without `zovex.physics` in `modules` (the 2D template, for example) does not run physics, in the editor or in its game. The game executable still contains the physics code, because precompiled runtimes contain every module ([Precompiled runtimes](../building/runtimes.md#modules-in-a-runtime)).
