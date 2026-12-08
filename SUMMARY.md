@@ -69,7 +69,7 @@
 * [CLI reference](cli/reference.md)
 * [Test specs](cli/test-specs.md)
 
-## Build & Distribution
+## Build & Distribution <a href="#building" id="building"></a>
 
 * [Build & Distribution overview](building/overview.md)
 * [Precompiled runtimes](building/runtimes.md)
@@ -93,10 +93,10 @@
 ## Releases
 
 * [Releases](releases/README.md)
-  * [0.1.3 — Build & Distribution Foundation](releases/v0.1.3.md)
-  * [0.1.2 — Native SDK & Rust Integration](releases/v0.1.2.md)
-  * [0.1.1 — Viewport Navigation Update](releases/v0.1.1.md)
-  * [0.1.0 — Foundation Milestone](releases/v0.1.0.md)
+* [0.1.3 — Build & Distribution Foundation](releases/v0.1.3.md)
+* [0.1.2 — Native SDK & Rust Integration](releases/v0.1.2.md)
+* [0.1.1 — Viewport Navigation Update](releases/v0.1.1.md)
+* [0.1.0 — Foundation Milestone](releases/v0.1.0.md)
 * [Versioning](releases/versioning.md)
 
 ## Help

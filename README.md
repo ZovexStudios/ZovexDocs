@@ -1,4 +1,4 @@
-# Zovex Engine Documentation
+# Welcome
 
 Zovex Engine is a modular game engine written from scratch in Rust by ZOVEX Studios. It has its own editor, its own scripting language (ZovexScript), native gameplay code in Rust, Direct3D 12 and Vulkan renderers, and a Model Context Protocol (MCP) server for AI-assisted development.
 

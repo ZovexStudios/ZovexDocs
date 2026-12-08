@@ -4,7 +4,9 @@
     python tools/check_docs.py
 
 Checks:
-  - navigation: every SUMMARY.md link exists, appears once, and every page is listed;
+  - navigation: every SUMMARY.md link exists, appears once, and every page is listed; each
+    SUMMARY.md title equals its page's first heading, and each group's id (the URL segment of its
+    pages) is the folder of its pages;
   - links: relative links and #anchors point at existing files and headings;
   - versions: VERSION matches README.md, has a release page, and no page claims
     "Available since" a version newer than VERSION; reference pages carry that line;
@@ -99,6 +101,28 @@ def main():
     for p in all_pages:
         if p != "SUMMARY.md" and p not in seen:
             errors.append(f"{p}: not listed in SUMMARY.md")
+    # GitBook's Git Sync builds the site from SUMMARY.md: a page's title is its SUMMARY.md title (the
+    # file's first heading is dropped), and a group's id is the URL segment of its pages.
+    groups = []
+    for line in summary.splitlines():
+        m = re.match(r'^## (.+?)(?:\s*<a href="#([\w-]+)" id="\2"></a>)?\s*$', line)
+        if m:
+            groups.append((m.group(1), m.group(2), set()))
+            continue
+        m = re.match(r"^\s*[*-] \[([^\]]+)\]\(([^)\s]+)", line)
+        if not m or m.group(2).startswith("http"):
+            continue
+        h1 = re.search(r"^# (.+?)\s*$", texts.get(m.group(2), ""), re.M)
+        if m.group(2) in texts and (not h1 or h1.group(1) != m.group(1)):
+            errors.append(f"SUMMARY.md: title '{m.group(1)}' differs from the first heading of {m.group(2)}")
+        if groups:
+            groups[-1][2].add(m.group(2).split("/")[0])
+    for title, gid, folders in groups:
+        if gid is None and not re.fullmatch(r"[A-Za-z0-9 -]+", title):
+            errors.append(f'SUMMARY.md: group \'{title}\' needs an id: ## {title} <a href="#id" id="id"></a>')
+        elif folders != {gid or title.lower().replace(" ", "-")}:
+            errors.append(f"SUMMARY.md: group '{title}' has the id '{gid or title.lower().replace(' ', '-')}' "
+                          f"(its URL segment), but its pages are in {sorted(folders)}")
 
     # Links and anchors.
     for p, text in texts.items():

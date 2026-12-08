@@ -1,20 +1,22 @@
 #!/usr/bin/env python3
-"""Publishes this repository to GitBook through the GitBook API (standard library only, no secrets).
+"""Checks the published GitBook site against this repository; can also transfer it through the API.
 
-GitBook's Git Sync and Git import cannot read this repository: it uses Git's SHA-256 object format,
-which GitBook does not support (imports never apply, sync operations fail). The pages are therefore
-transferred through a GitBook change request, and the result is checked against this repository.
-This is an API transfer, not Git Sync: GitBook does not follow pushes automatically.
+Since 2026-12-08 the site's space is built by GitBook's site-level Git Sync (gitbook-docs.yaml):
+every push to main is imported. Until then every Git Sync operation failed, and pages were
+transferred through change requests with the commands below (an API transfer, not Git Sync). After
+each push, run `verify` against the published site.
 
-The page tree follows SUMMARY.md:
+The page tree follows SUMMARY.md, as Git Sync builds it:
   - README.md is the root page (slug "readme");
-  - every "## Group" becomes a section page at <dir>, the first path segment of its items; its body is
-    <dir>/README.md when that file exists, otherwise a generated list of the group's pages
-    (GitBook's API cannot create page groups);
+  - every "## Group" is a page group at its id: the `<a href="#id" id="id"></a>` anchor of the heading,
+    otherwise the heading's title in lower case with spaces as hyphens; it must equal the folder of its
+    pages (tools/check_docs.py checks). Its page lists the group's pages. Through the API, which
+    cannot create page groups, it is a page with that list;
   - every other entry is a page at <parent>/<stem> (a README.md entry is named after its folder),
-    nested like SUMMARY.md.
+    nested like SUMMARY.md;
+  - a page's title is its SUMMARY.md title, which must equal the file's first heading.
 
-Workflow (the GitBook calls go through the GitBook MCP server or API by someone with access):
+API workflow, for a space without Git Sync (the GitBook calls go through the GitBook MCP server or API):
   1. Create a change request in the space; save the space's page list (list_pages) as pages.json.
   2. python3 tools/gitbook_publish.py inserts . pages.json  -> {"changes": [...]} with the missing pages
      whose parent exists; apply it, refresh pages.json, repeat until it prints no changes.
@@ -47,9 +49,9 @@ def summary_tree(docs):
     """Root title/path and the groups of SUMMARY.md with nested items."""
     root, groups, stack = None, [], []
     for line in (docs / "SUMMARY.md").read_text(encoding="utf-8").splitlines():
-        m = re.match(r"^## (.+)$", line)
+        m = re.match(r'^## (.+?)(?:\s*<a href="#([\w-]+)" id="\2"></a>)?\s*$', line)
         if m:
-            groups.append({"group": m.group(1).strip(), "items": []})
+            groups.append({"group": m.group(1).strip(), "id": m.group(2), "items": []})
             stack = []
             continue
         m = re.match(r"^(\s*)\* \[(.+?)\]\((.+?)\)\s*$", line)
@@ -78,25 +80,17 @@ def entries(docs):
         parts = path.split("/")
         return parts[-2] if parts[-1] == "README.md" and len(parts) > 1 else parts[-1][:-3]
 
-    def walk(items, parent, section_readme):
+    def walk(items, parent):
         for it in items:
-            if it["path"] == section_readme:  # the section page itself; its children hang under it
-                walk(it["children"], parent, None)
-                continue
             gb = f"{parent}/{stem(it['path'])}"
             out.append((it["path"], gb, parent, it["title"], (docs / it["path"]).read_text(encoding="utf-8")))
-            walk(it["children"], gb, None)
+            walk(it["children"], gb)
 
     for g in groups:
         d = g["items"][0]["path"].split("/")[0]
-        readme = docs / d / "README.md"
-        if readme.is_file():
-            body, src = readme.read_text(encoding="utf-8"), f"{d}/README.md"
-        else:
-            lines = [f"# {g['group']}", ""] + [f"* [{it['title']}]({it['path'][len(d) + 1:]})" for it in g["items"]]
-            body, src = "\n".join(lines) + "\n", None
-        out.append((src, d, None, g["group"], body))
-        walk(g["items"], d, f"{d}/README.md")
+        lines = [f"# {g['group']}", ""] + [f"* [{it['title']}]({it['path'][len(d) + 1:]})" for it in g["items"]]
+        out.append((None, d, None, g["group"], "\n".join(lines) + "\n"))
+        walk(g["items"], d)
     return out
 
 
