@@ -8,7 +8,7 @@ A runtime is the game executable without a game: `zovex_game.exe`, compiled by Z
 
 A release archive contains one runtime per configuration:
 
-```text
+```
 runtimes\windows-x64\
   debug\         zovex_game.exe   runtime.json   THIRD_PARTY_NOTICES.md
   development\   ...

@@ -6,7 +6,7 @@
 
 The whole build folder, unchanged:
 
-```text
+```
 MyGame.exe
 game.zxpak
 build.json
