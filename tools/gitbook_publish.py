@@ -10,8 +10,9 @@ The page tree follows SUMMARY.md, as Git Sync builds it:
   - README.md is the root page (slug "readme");
   - every "## Group" is a page group at its id: the `<a href="#id" id="id"></a>` anchor of the heading,
     otherwise the heading's title in lower case with spaces as hyphens; it must equal the folder of its
-    pages (tools/check_docs.py checks). Its page lists the group's pages. Through the API, which
-    cannot create page groups, it is a page with that list;
+    pages (tools/check_docs.py checks). With Git Sync it has no page of its own: its URL redirects to
+    the group's first page. Through the API, which cannot create page groups, it is a page that lists
+    the group's pages;
   - every other entry is a page at <parent>/<stem> (a README.md entry is named after its folder),
     nested like SUMMARY.md;
   - a page's title is its SUMMARY.md title, which must equal the file's first heading.
@@ -26,8 +27,9 @@ API workflow, for a space without Git Sync (the GitBook calls go through the Git
   5. Merge the change request, then verify the rendered site:
      python3 tools/gitbook_publish.py verify . https://<published site URL>
      (for an unpublished site: PREVIEW_TOKEN=<token> ... verify . https://sites.gitbook.com/preview/<site>)
-     It checks that every page loads with a heading, that internal links point at known pages, and that
-     each page's Markdown export has the same words as its source file.
+     It checks that every page loads with a heading, that internal links point at known pages, that
+     each page's Markdown export has the same words as its source file, and that each group's URL
+     leads to the group's first page (Git Sync) or to its list page (API).
 
     python3 tools/gitbook_publish.py structure .        # print the page tree this tool derives
 """
@@ -177,28 +179,35 @@ def cmd_verify(docs, base):
         for attempt in range(4):  # transient network errors (TLS resets) are retried; HTTP errors are not
             try:
                 with opener.open(url, timeout=60) as r:
-                    return r.status, r.read().decode("utf-8", "replace")
+                    return r.status, r.read().decode("utf-8", "replace"), r.geturl().rstrip("/")
             except urllib.error.HTTPError as e:
-                return e.code, ""
+                return e.code, "", url
             except (urllib.error.URLError, OSError) as e:
                 if attempt == 3:
                     print(f"network error on {url}: {e}", file=sys.stderr)
-                    return 0, ""
+                    return 0, "", url
                 time.sleep(2 * (attempt + 1))
 
     tree = entries(docs)
     known = {"" if gb == "readme" else gb for _, gb, _, _, _ in tree}
-    failures, targets, differing, compared = [], set(), [], 0
+    failures, targets, differing, compared, groups = [], set(), [], 0, 0
     for src, gb, _, _, body in tree:
         url_path = "" if gb == "readme" else gb
-        status, page = get(f"{base}/{url_path}".rstrip("/"))
+        status, page, final = get(f"{base}/{url_path}".rstrip("/"))
+        if src is None and final != f"{base}/{gb}":
+            # Git Sync: a page group has no page of its own, its URL redirects to the group's first page.
+            groups += 1
+            first = next(e[1] for e in tree if e[2] == gb)
+            if status != 200 or final != f"{base}/{first}":
+                failures.append((gb, status, final))
+            continue
         m = re.search(r"<h1[^>]*>(.*?)</h1>", page, re.S)
         if status != 200 or not m:
             failures.append((gb, status))
         for link in re.findall(r'href="' + re.escape(base) + r'/?([^"?#]*)', page):
             if not link.startswith("~gitbook") and not link.endswith((".md", ".txt", ".xml")):
                 targets.add(link.rstrip("/"))
-        md_status, md = get(f"{base}/{gb}.md")
+        md_status, md, _ = get(f"{base}/{gb}.md")
         if md_status != 200:
             failures.append((gb + ".md", md_status))
             continue
@@ -207,8 +216,9 @@ def cmd_verify(docs, base):
         if a != b:
             differing.append((gb, a, b))
     unknown = sorted(targets - known)
-    print(f"pages: {len(tree)}  load failures: {len(failures)}  internal link targets: {len(targets)}  "
-          f"unknown: {unknown}  compared: {compared}  differing from source: {len(differing)}")
+    print(f"pages: {len(tree)} ({groups} groups redirect to their first page)  load failures: {len(failures)}  "
+          f"internal link targets: {len(targets)}  unknown: {unknown}  compared: {compared}  "
+          f"differing from source: {len(differing)}")
     for f in failures:
         print("FAIL", f)
     for gb, a, b in differing:
