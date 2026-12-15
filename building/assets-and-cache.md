@@ -27,7 +27,7 @@ Every asset is checked before it is packed:
 - the project file parses;
 - scripts compile to verified bytecode ([Packages and build.json](packages.md#script-bytecode)).
 
-A file that fails a check stops the build, and the message names the file. Files are packed unchanged: there is no format conversion in 0.1.3. Importing FBX and glTF, texture compression, audio and animation are planned for the Content Pipeline update (0.1.5).
+A file that fails a check stops the build, and the message names the file. Files are packed unchanged: there is no format conversion. Importing FBX and glTF, texture compression, audio and animation are planned for later versions.
 
 ## The build cache
 
@@ -52,7 +52,7 @@ zovex build --clean --project C:\Games\MyGame    # empties the cache, then build
 zovex build --no-cache --project C:\Games\MyGame # neither reads nor writes it
 ```
 
-The cache has no size limit in 0.1.3; `cache info` shows its size and `cache clear` empties it. Clearing the cache never touches your assets, scenes, scripts or builds.
+The cache has no size limit; `cache info` shows its size and `cache clear` empties it. Clearing the cache never touches your assets, scenes, scripts or builds.
 
 ## Incremental builds
 

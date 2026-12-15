@@ -46,7 +46,7 @@ zovex build report --project C:\Games\MyGame        # the stages of the last bui
 ## Three ways to build
 
 - **CLI:** `zovex build` ([Building a game](game-builds.md)).
-- **Editor:** Project → Build, with Build, Build and Run, Clean Build and Cancel ([Editor overview](../editor/overview.md)).
+- **Editor:** Project → Build, with Build the game, Build and run, Clean build and Cancel build ([Editor overview](../editor/overview.md)).
 - **Engine command** `game_build`, from `zovex call` or an MCP client. For MCP it is a dangerous command, blocked unless the project allows dangerous commands ([Permissions and safety](../mcp/permissions.md)).
 
 ## What a build does

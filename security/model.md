@@ -14,6 +14,7 @@
 | Rust native code | **Not sandboxed.** Built and loaded only after your decision per project and per file (SHA-256), stored in your user profile, never in the project; MCP cannot grant it ([Native code trust](../programming/native-trust.md)) |
 | Game builds | Use a precompiled runtime only after checking its hashes, engine version, architecture and imports; build Rust code and pack native plugins only after your trust decision; replace an output folder only when it holds a previous build ([Building a game](../building/game-builds.md#the-output-folder)) |
 | Shipped games | Load the package only if it matches `build.json`, check every file's SHA-256 when reading it, load only native libraries listed with a matching SHA-256; scripts run as verified bytecode ([Standalone distribution](../building/distribution.md#security-of-a-shipped-game)) |
+| Other engine versions | The Hub starts the editor of a release folder that you added yourself, with your rights and without verifying it ([Hub start screen](../editor/start-screen.md#engine-versions)) |
 | Packages | ECDSA P-256 signatures and per-file SHA-256, verified before an atomic install |
 | Cryptography | Windows CNG only; the engine implements no cryptography itself |
 | Licenses | Verified offline; no production issuer key exists |

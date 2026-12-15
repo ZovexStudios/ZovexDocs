@@ -1,67 +1,116 @@
 # Editor overview
 
-> **Available since:** 0.1.0 · **Platforms:** Windows x64 · D3D12 and Vulkan
+> **Available since:** 0.1.0 (this interface since 0.1.4) · **Platforms:** Windows x64 · D3D12 and Vulkan
 
 ```powershell
 zovex_editor.exe [project_dir] [--backend auto|dx12|vulkan] [--prefs <file>]
 ```
 
-Without a project, the editor opens the [Hub start screen](start-screen.md). The editor UI is drawn by the engine itself, on Direct3D 12 or Vulkan.
+Without a project, the editor opens the [Hub start screen](start-screen.md). The interface is drawn by the engine itself, on Direct3D 12 or Vulkan, in English or Turkish ([Preferences](preferences.md)).
 
-## Layout
+## The window
 
-| Area | What it does |
+| Part | What it does |
 |---|---|
-| Menu bar | **File** (new scene, save, reload, open folder, exit), **Edit** (undo/redo, duplicate, delete, snap, [Preferences](preferences.md)), **Entity** (create empty, cube, sphere, plane, cylinder, sprite, point light, camera), **View** (focus, 2D/3D, reset camera), **Window** |
-| Toolbar | Move / Rotate / Scale gizmo, snap, 2D/3D camera, ▶ Play / ⏸ Pause / ■ Stop, resource profile |
-| Hierarchy | Entity tree with drag-to-reparent, rename and a context menu |
-| Scene view | The scene with the editor camera ([Viewport navigation](viewport-navigation.md)), picking and gizmos |
-| Inspector | Every component of the selected entity, built from component reflection. Numbers and vectors are drag fields (double-click to type); one drag is one undo step. A `NativeBehaviour` shows a list of the module's behaviours and editors for the behaviour's fields |
-| Bottom tabs | Assets, Console, Script, Profiler, MCP, Project |
+| Title bar | The menus, the project and its scene (`*`: unsaved changes) and the window buttons |
+| Toolbar | New, open and save scene; undo and redo; the tools; the axes (**Global** or **Local**); snapping and its step; **Play**, **Pause** and **Stop**; the game's graphics backend; the [resource profile](../resources/profiles.md); the frame rate |
+| [Scene view and Game view](#scene-view-and-game-view) | Two tabs in the middle: the scene through the editor's camera, and the game through its own |
+| [Panels](#panels) | Hierarchy, Inspector, Assets, Console, Script, Profiler, MCP and Project, as tabs around the view |
+| Status bar | Edit or play mode and the last message; entities, assets, video memory, memory and MCP clients |
 
-## Bottom tabs
+Menu items and tooltips show their shortcuts. On a screen that is too small for 1600 × 900, the window starts maximized.
 
-| Tab | What it does |
+## Scene view and Game view
+
+The **Scene view** shows the scene through the editor's camera ([Viewport navigation](viewport-navigation.md)).
+
+- **Tools:** Select (Q), Move (W), Rotate (E) and Scale (R). Every tool selects; the last three show handles at the selection. Handles follow the axes of the world (**Global**) or of the entity (**Local**).
+- **Snapping** uses the step chosen in the toolbar for movements, 15° for rotations and 0.25 for sizes.
+- The selection has an outline. Cameras and lights have icons that can be clicked.
+- **Buttons over the view:** 3D or 2D camera, markers of cameras and lights, hidden entities, **Lit** or **Unlit**, grid, handles, and the axes as the camera sees them. A click on an end of the axes looks along that axis.
+
+The **Game view** shows what the scene's active camera shows, as in a built game, in the free size or as 16:9, 16:10, 21:9, 4:3, 1:1 or 9:16. **Play** opens it ([Play mode](play-mode.md)).
+
+**F11** gives the view in front the room of all panels, and brings them back.
+
+## Panels
+
+| Panel | What it does |
 |---|---|
-| Assets | Project files with a filter; New Script / Scene / Folder; double-click opens scenes and text files |
+| Hierarchy | The entities of the scene as a tree: rename with a double-click, drag rows to change parents, right-click for a menu. The search finds names or, with `t:Type`, components. The **eye** of a row leaves the entity and everything below it out of the Scene view; this is not saved and does not affect the game |
+| Inspector | A card for each component of the selection. Numbers and vectors are drag fields (double-click to type), colors have a swatch and a hex field, asset fields have a picker and a preview. The **…** of a component has Reset, Copy values, Paste values and Remove. A `NativeBehaviour` shows a list of the module's behaviours and editors for the behaviour's fields |
+| Assets | The folders as a tree and the files as previews or as a list ([Assets](#assets)) |
 | Console | Engine log with a level filter, and a command line that runs any engine command, e.g. `entity_find {"name": "Player"}` |
-| Script | ZovexScript editor that checks the code while you type and highlights errors |
+| Script | ZovexScript editor with a tab for each open file. It checks the code while you type, and has undo and redo of its own |
 | Profiler | Frame-time graph, GPU time, draw calls, GPU and upscaler status, resource report |
 | MCP | Live bridge port, connected clients, MCP permissions and the latest audit records |
-| Project | Settings, Modules, Plugins, Native ([Rust native code](../programming/rust.md)), Shaders and Build (below) |
+| Project | Settings, Modules, Plugins, Native ([Rust native code](../programming/rust.md)), Shaders and Build ([Game builds](#game-builds)) |
 
-## Project → Build
+### Moving panels
 
-Since 0.1.3 the Build section makes standalone games from the release's precompiled runtimes ([Building a game](../building/game-builds.md)):
+- **Drag a tab** to one of the five areas around the view: the two parts of the left and of the right column, and the bottom. Guides and a preview show where it goes. Its menu (right-click) moves it too.
+- **Close** a panel with the × on its tab. The **Window** menu brings it back.
+- **Drag the gaps** between the panels to change their sizes.
+- **Window → Save layout…** keeps the arrangement under a name; **Reset layout** brings back the default.
 
+## Selecting and editing
+
+- **Click** selects one entity; **Ctrl+click** adds it or takes it out; **Shift+click** in the hierarchy selects a range; **Ctrl+A** selects everything. Dragging on empty space in the Scene view selects what is inside the box.
+- With **several entities** selected, the handles, Duplicate, Delete and dragging act on all of them. The inspector shows the components they share, shows "—" for values that differ, and changes all of them.
+- Every action is **one undo step**, named in the Edit menu (**Undo Move**).
+- **Unsaved changes** are never dropped without a question: a new scene, another scene, closing a script and closing the editor ask first.
+
+## Assets
+
+- **Select** a file to see its preview, kind and size; double-click opens scenes, text files and folders. The search goes over every folder.
+- The **+** and the **Assets** menu create a script, a scene file or a folder. An existing file is never replaced.
+- **Drag** an image or a mesh onto an asset field of the inspector, a mesh into the Scene view (a new entity on the ground), or a script onto an entity in the hierarchy.
+- Previews exist for PNG images and OBJ meshes.
+
+## Game builds
+
+**Project → Build** makes standalone games from the release's precompiled runtimes ([Building a game](../building/game-builds.md)):
+
+- **Build the game**, **Build and run**, **Clean build** and **Cancel build**; **Run the built game** and **Check runtimes**;
 - configuration (Debug, Development, Test, Shipping), graphics backend and output folder;
-- **Use the build cache** and **Also pack script sources**;
-- the selected runtime with its verification (backends, size, modules), the enabled modules, the target platform, the startup scene and the native code status;
-- **Build**, **Build and Run**, **Clean Build**, **Run built game**, **Cancel build** and **Check runtimes**;
+- **Use the build cache** and **Also pack the script sources**;
+- the selected runtime with its verification, the enabled modules, the target platform, the startup scene and the native code status;
 - the stages of the last build, with status, time and messages.
 
-The build runs as a separate process, so the editor stays responsive. **Cancel build** stops it and keeps the previous build.
+The build runs as a separate process, so the editor stays responsive, and a notification says when it is done. **Cancel build** stops it and keeps the previous build.
 
 The Native section has **Add Rust code to this project** for ZovexScript projects ([Rust native code](../programming/rust.md#getting-started)).
 
-## Gizmos and shortcuts
+## Shortcuts
+
+These are the defaults; they can be changed in the [Preferences](preferences.md#shortcuts).
 
 | Key | Action |
 |---|---|
-| W / E / R | Move / Rotate / Scale gizmo (not while the right mouse button is held) |
+| Ctrl+Shift+P | Command palette: every command, the saved layouts and the project's scenes and text files, narrowed while typing |
+| Ctrl+P | Play / stop |
+| F11 | Maximize the view |
+| Q / W / E / R | Select, move, rotate, scale (mouse over the Scene view) |
 | F | Focus the selection |
-| Ctrl+S | Save the scene and the open script |
-| Ctrl+Z / Ctrl+Y | Undo / redo |
+| Ctrl+S | Save the scene and the open scripts |
+| Ctrl+Z / Ctrl+Y | Undo / redo (in the Script panel: of its text) |
 | Ctrl+D | Duplicate |
+| Ctrl+A | Select every entity |
 | Del | Delete the selection |
+| Ctrl+W | Close the script in front |
+| F10 | Menu bar |
 
-Snap uses 0.5-unit, 15° and 0.25× steps.
+Menus, lists, fields and dialogs work without the mouse: Tab and the arrow keys move, Enter or Space presses, Escape closes.
 
 ## How edits are recorded
 
-Every change made in the editor is an engine command, just like a CLI or MCP call. It is validated, can be undone (64 levels) and is written to the project's audit log.
+Every change made in the editor is an engine command, just like a CLI or MCP call. It is validated, can be undone and is written to the project's audit log. The history keeps at most 256 steps. Undo gives entities back the ids they had.
 
 ## Limitations
 
-- Single selection only, no docking, no asset thumbnails.
-- No undo inside the script editor text.
+- The Scene view and the Game view are tabs; they are not shown side by side.
+- Panels stay in the main window; they cannot float.
+- Files cannot be moved or renamed in the Assets panel.
+- The settings over the Scene view, the tool and the hidden entities are not kept when the editor closes.
+- The script editor has no text selection and no search.
+- There is no support for screen readers.

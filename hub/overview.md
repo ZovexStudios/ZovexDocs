@@ -37,6 +37,12 @@ zovex hub license [--file <license.json>]
 
 Runtimes and the SDK come with the release. There is no download server, so nothing is downloaded or updated online. See [Precompiled runtimes](../building/runtimes.md).
 
+## Engine versions
+
+Since 0.1.4 the start screen lists other releases on your computer ([Hub start screen](../editor/start-screen.md#engine-versions)). You add the folder of an unpacked release, and the Hub remembers it in `engines.json` in its state folder. **Launch** starts the editor of that release with your rights. Nothing is verified first, because releases are not code-signed: add only releases you trust.
+
+Taking a release off the list does not delete its files.
+
 ## Packages (`.zxpkg`)
 
 A package contains a manifest and the files. The manifest lists every file with its SHA-256 and is signed with ECDSA P-256 through Windows CNG.

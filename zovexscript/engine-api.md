@@ -48,6 +48,8 @@ Components reachable through `self.<Component>.<field>`:
 | `Environment` | `ambient_sky: vec4`, `ambient_ground: vec4`, `ambient_intensity: float`, `exposure: float` |
 <!-- generated:script-api:end -->
 
+In the editor, the mouse position counts from the corner of the Game view (since 0.1.4; [Play mode](../editor/play-mode.md#where-the-game-plays)).
+
 ## Built-in functions
 
 | Group | Functions |

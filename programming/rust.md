@@ -1,6 +1,6 @@
 # Rust native code
 
-> **Available since:** 0.1.2 · **Platforms:** Windows x64 · game module ABI 1.1 · Rust SDK 0.1.3
+> **Available since:** 0.1.2 · **Platforms:** Windows x64 · game module ABI 1.1 · Rust SDK 0.1.4
 
 Rust and mixed projects contain a Rust crate in `native\`. It is built into a DLL (a *native module*) that the engine loads, after you trust it. Its gameplay code is written as **behaviours**: Rust types attached to entities with a `NativeBehaviour` component.
 
@@ -28,7 +28,7 @@ Rust and mixed projects contain a Rust crate in `native\`. It is built into a DL
    zovex native trust --builds --project C:\Games\MyRustGame
    ```
 
-4. Build: **Project → Native → Build Native Code**, or `zovex native build --project C:\Games\MyRustGame`. The editor builds in the background and loads the module when the build succeeds.
+4. Build: **Project → Native → Build native code**, or `zovex native build --project C:\Games\MyRustGame`. The editor builds in the background and loads the module when the build succeeds.
 5. Press Play. In the 3D template, `Rotator` spins the cube and `Kicker` kicks the ball when you press Space.
 
 To add Rust to an existing ZovexScript project, use **Project → Native → Add Rust code to this project**, or:
@@ -54,13 +54,13 @@ The SDK copy belongs to the project. **Project → Native** shows the engine's S
 
 ## Versions
 
-| Version | In 0.1.3 | Meaning |
+| Version | In 0.1.4 | Meaning |
 |---|---|---|
-| Engine | 0.1.3 | The Zovex Engine release |
-| Rust SDK | 0.1.3 | The engine release the SDK came with |
+| Engine | 0.1.4 | The Zovex Engine release |
+| Rust SDK | 0.1.4 | The engine release the SDK came with. Its interface is that of 0.1.3 |
 | Game module ABI | 1.1 | The binary interface between the engine and a native module. It changes only when that interface changes, not with every engine release. |
 
-- **Loading:** whether a built module loads depends only on the ABI version. The major versions must match, and the module's minor version must not be newer than the engine's. Engine 0.1.3 (ABI 1.1) loads modules built for ABI 1.0 and 1.1.
+- **Loading:** whether a built module loads depends only on the ABI version. The major versions must match, and the module's minor version must not be newer than the engine's. Engine 0.1.4 (ABI 1.1) loads modules built for ABI 1.0 and 1.1.
 - **Projects:** a project keeps the SDK copy it was created with. The engine does not update it. To move a project to a newer SDK, replace `native\sdk\` with the `sdk\` folder of the release.
 - **Checking:** `zovex native compat` compares the project's SDK copy with the engine:
 
@@ -70,14 +70,14 @@ zovex native compat --project C:\Games\MyRustGame
 
 ```json
 {
-  "engine": "0.1.3",
-  "engine_sdk": "0.1.3",
+  "engine": "0.1.4",
+  "engine_sdk": "0.1.4",
   "engine_abi": "1.1",
   "project_sdk": "0.1.2",
   "project_abi": "1.0",
   "verdict": "compatible_older_sdk",
   "loads": true,
-  "note": "SDK 0.1.2 is older than this engine's 0.1.3: modules load; newer SDK API needs an updated copy"
+  "note": "SDK 0.1.2 is older than this engine's 0.1.4: modules load; newer SDK API needs an updated copy"
 }
 ```
 
@@ -145,7 +145,7 @@ Unknown keys and values of the wrong type are reported, and the default is used.
 
 The instance is dropped after `on_stop`. Pause stops all callbacks. Stop restores the scene as it was before Play, as for ZovexScript.
 
-Only `create` must be written. With SDK 0.1.3 (ABI 1.1), a callback you leave out answers "not implemented", and the engine stops calling it for that behaviour, so unused callbacks cost nothing. Modules built with an older SDK (ABI 1.0) get every callback, as before.
+Only `create` must be written. Since SDK 0.1.3 (ABI 1.1), a callback you leave out answers "not implemented", and the engine stops calling it for that behaviour, so unused callbacks cost nothing. Modules built with an older SDK (ABI 1.0) get every callback, as before.
 
 ## Errors and panics
 
@@ -225,7 +225,7 @@ export_module!(behaviours = [Mover]);
 
 ## Building and reloading
 
-- **Editor:** **Project → Native → Build Native Code** runs cargo in the background, so you can keep working. The section shows the result, the build time and the end of the build log.
+- **Editor:** **Project → Native → Build native code** runs cargo in the background, so you can keep working. The section shows the result, the build time and the end of the build log.
   - In edit mode, the new module is loaded at once.
   - While playing, it is loaded when play stops: there is no reload during play.
   - If the build fails, the module that is loaded stays loaded.

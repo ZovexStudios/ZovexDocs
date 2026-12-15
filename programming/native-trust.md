@@ -10,7 +10,7 @@ Native code (a project's Rust module and native plugins) runs with your user rig
 |---|---|---|
 | Building a project's Rust code | "Trust builds of this project": building runs the project's own Rust code (build scripts, macros) | **Project → Native**, or `zovex native trust --builds` |
 | Loading a project's module | The exact library file, by its SHA-256 | Recorded automatically when you build with trusted builds; or **Project → Native → Trust current library**, or `zovex native trust` |
-| Loading a native plugin | The plugin's exact DLL, by its SHA-256 | **Project → Plugins → Trust & Load**, or `zovex native trust --plugin <id>` |
+| Loading a native plugin | The plugin's exact DLL, by its SHA-256 | **Project → Plugins → Trust and load**, or `zovex native trust --plugin <id>` |
 
 ZovexScript and script plugins are sandboxed and need no trust.
 

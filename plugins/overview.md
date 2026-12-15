@@ -23,7 +23,7 @@ A game build packs only the native plugins you trust, and the game loads only th
 `plugin_load` loads a plugin again after `plugin_unload`.
 
 {% hint style="danger" %}
-Trusting a native plugin lets it run with your user rights. Trust plugins only from sources you trust, in **Project → Plugins → Trust & Load** or with `zovex native trust --plugin <id>`; see [Native code trust](../programming/native-trust.md). MCP clients cannot add a DLL to a project (asset commands write only text files) and cannot grant trust.
+Trusting a native plugin lets it run with your user rights. Trust plugins only from sources you trust, in **Project → Plugins → Trust and load** or with `zovex native trust --plugin <id>`; see [Native code trust](../programming/native-trust.md). MCP clients cannot add a DLL to a project (asset commands write only text files) and cannot grant trust.
 {% endhint %}
 
 | Command | Permission | Notes |
@@ -32,7 +32,7 @@ Trusting a native plugin lets it run with your user rights. Trust plugins only f
 | `plugin_load` | project.write, **dangerous** | Refused for MCP unless `allow_dangerous`; a native plugin must also be trusted |
 | `plugin_unload` | project.write | Removes the plugin and its commands |
 
-The editor's **Project → Plugins** section shows the same information, whether each plugin is sandboxed, Load and Unload buttons, and **Trust & Load** for an untrusted native plugin.
+The editor's **Project → Plugins** section shows the same information, whether each plugin is sandboxed, Load and Unload buttons, and **Trust and load** for an untrusted native plugin.
 
 ## Manifest checks
 

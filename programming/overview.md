@@ -28,7 +28,7 @@ ZovexScript is the recommended default. Choose Rust when you need the speed or t
 
 ## Creating a project
 
-- **Editor:** the start screen's New project form has a **Language** choice: ZovexScript, Rust (native) or Mixed: ZovexScript + Rust. The native choices show that a Rust toolchain is needed and that native code is not sandboxed.
+- **Editor:** the Templates page of the [start screen](../editor/start-screen.md#templates) has the choice of language: ZovexScript, Rust (native) or Mixed: ZovexScript + Rust. The native choices show that a Rust toolchain is needed and that native code is not sandboxed.
 - **CLI:**
 
   ```powershell

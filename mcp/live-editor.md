@@ -7,8 +7,10 @@ While a project is open in the editor, the editor listens on `127.0.0.1` on a ra
 `zovex mcp` finds this file and forwards tool calls to the editor:
 
 - changes appear in the editor at once;
-- they become part of the editor's undo history;
+- they become part of the editor's undo history (`undo_history` lists its steps, since 0.1.4);
 - they are audited with the caller `mcp`, under the same project permissions.
+
+Calls that arrive while the user drags a value or a handle wait until the drag ends. Undo, redo and stopping play mode keep entity ids (since 0.1.4), so ids that a client holds stay valid.
 
 ## Safety
 

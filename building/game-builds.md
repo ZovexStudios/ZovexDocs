@@ -111,4 +111,4 @@ zovex build plan --project C:\Games\MyGame     # what a build would pack, unused
 
 ## In the editor
 
-Project → Build has the configuration, backend and output folder, the cache options, the selected runtime with its verification, the modules, the startup scene and the native code status. **Build**, **Build and Run**, **Clean Build**, **Run built game**, **Cancel build** and **Check runtimes** act on it, and the stages of the last build are listed. The editor runs `zovex build` as a separate process, so it stays responsive. A cargo process that a cancelled build started may still finish on its own.
+Project → Build has the configuration, backend and output folder, the cache options, the selected runtime with its verification, the modules, the startup scene and the native code status. **Build the game**, **Build and run**, **Clean build**, **Run the built game**, **Cancel build** and **Check runtimes** act on it, and the stages of the last build are listed. The editor runs `zovex build` as a separate process, so it stays responsive. A cargo process that a cancelled build started may still finish on its own.

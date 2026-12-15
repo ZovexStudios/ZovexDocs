@@ -31,7 +31,7 @@ The editor and the CLI are trusted callers. MCP callers get only the permissions
 
 ## Entity ids
 
-Entity ids in JSON are 64-bit integers that contain an index and a generation. A deleted entity's id is never valid again.
+Entity ids in JSON are 64-bit integers that contain an index and a generation. A deleted entity's id is never given to another entity; undoing the deletion brings the entity back with its id.
 
 ## Built-in commands
 
@@ -65,6 +65,7 @@ The table is generated from the engine's command registry (`zovex commands`).
 | `component_set` | scene.write |  | Sets fields of a component, e.g. {"id": 3, "component": "Transform", "fields": {"position": [0, 2, 0]}}. |
 | `undo` | scene.write |  | Undoes the last scene edit. |
 | `redo` | scene.write |  | Redoes the last undone scene edit. |
+| `undo_history` | read |  | The undo and redo steps (oldest undo step first, next redo step last): label, caller and how many entities each changed. |
 | `selection_set` | editor |  | Sets the editor selection. |
 | `selection_get` | read |  | The editor selection. |
 | `play_start` | editor |  | Enters play mode (scripts and physics run; the scene is restored on stop). |

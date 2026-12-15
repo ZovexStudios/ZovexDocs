@@ -27,7 +27,7 @@ zovex_editor.exe C:\Games\MyGame --backend vulkan   # force a renderer: auto, dx
 
 ## 3. Press Play
 
-Click **▶** in the toolbar. Scripts and physics start; **■** stops and restores the scene exactly as it was before Play. See [Play mode](../editor/play-mode.md).
+Click **▶** in the toolbar. The Game view opens, and scripts and physics start; **■** stops and restores the scene exactly as it was before Play. See [Play mode](../editor/play-mode.md).
 
 ## 4. Check the project from the command line
 
@@ -40,5 +40,5 @@ zovex run --project C:\Games\MyGame         # play in a window
 ## Next steps
 
 - [Project structure](project-structure.md)
-- [Viewport navigation](../editor/viewport-navigation.md)
+- [Editor overview](../editor/overview.md) and [Viewport navigation](../editor/viewport-navigation.md)
 - [ZovexScript](../zovexscript/overview.md)

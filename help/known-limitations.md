@@ -1,6 +1,6 @@
 # Known limitations
 
-As of Zovex Engine 0.1.3:
+As of Zovex Engine 0.1.4:
 
 | Area | Limitation |
 |---|---|
@@ -12,9 +12,9 @@ As of Zovex Engine 0.1.3:
 | Systems | No audio, animation or networking |
 | Assets | PNG textures and OBJ meshes only |
 | Scripting | Scripts can change only their own entity's components |
-| Editor | Single selection, no docking, no asset thumbnails, no undo inside the script editor, fixed camera bindings |
+| Editor | One view at a time (Scene or Game); panels stay in the main window; files cannot be moved or renamed; no text selection or search in the script editor; fixed camera bindings; no screen reader support |
 | Builds | Windows x64 only; precompiled runtimes contain every module (switching one off does not shrink the executable); no asset conversion, package compression or encryption; no executable icon or version resource; output not code-signed ([Build troubleshooting](../building/troubleshooting.md#current-limitations)) |
-| Hub | No distribution server; local repositories only |
+| Hub | No distribution server, updates, accounts or marketplace; local repositories only; other engine versions are started without verification |
 | Plugins | Native plugins are not sandboxed; they load only after you trust them |
 | Native code | Rust code is not sandboxed; behaviours only (no native systems or custom components); no reload while playing; the SDK comes only with the release (`sdk\` and the copy in each project) |
 | Signing | Release binaries are not code-signed |

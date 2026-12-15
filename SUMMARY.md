@@ -93,6 +93,7 @@
 ## Releases
 
 * [Releases](releases/README.md)
+* [0.1.4 — Studio Experience](releases/v0.1.4.md)
 * [0.1.3 — Build & Distribution Foundation](releases/v0.1.3.md)
 * [0.1.2 — Native SDK & Rust Integration](releases/v0.1.2.md)
 * [0.1.1 — Viewport Navigation Update](releases/v0.1.1.md)

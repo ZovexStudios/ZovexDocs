@@ -44,7 +44,7 @@ The Rust and Mixed samples include their built module, compiled from the sample'
 
 Delete the folder. Per-user data lives in two places under `%LOCALAPPDATA%`:
 
-- `ZovexHub\`: the recent-projects list and Hub packages;
-- `ZovexEngine\`: editor preferences.
+- `ZovexHub\`: the lists of recent projects and engine versions, and Hub packages;
+- `ZovexEngine\`: editor preferences and your trust decisions for native code.
 
 Delete them too if you want to remove everything.
