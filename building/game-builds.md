@@ -71,7 +71,7 @@ The project file can have an optional `build` section:
 |---|---|
 | `product_name` | Names the executable and the default output folder. Default: the project name. |
 | `version`, `publisher` | Recorded in `build.json`. |
-| `include` | Files no scene names, for data your game loads by name. A pattern that matches nothing is an error. |
+| `include` | Files that nothing names: paths put together while the game runs, or named only in Rust code ([What is packed](assets-and-cache.md#what-is-packed)). A pattern that matches nothing is an error. |
 | `exclude` | Removes files that only `include` brought in. Excluding a file a scene needs is an error. |
 
 Patterns: `*` and `?` inside one path segment, `**` across segments, a trailing `/` for a whole folder; letter case is ignored.

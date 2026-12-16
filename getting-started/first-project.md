@@ -15,7 +15,7 @@ Or start `zovex_editor.exe` without arguments. The [Hub start screen](../editor/
 | Template | What you get |
 |---|---|
 | `3d` | A camera, a sun light, a ground plane, a spinning cube (ZovexScript), a bouncing ball (physics) and a point light |
-| `2d` | An orthographic camera, ground tiles and a player sprite that moves with the arrow keys or WASD in play mode (and patrols without input) |
+| `2d` | An orthographic camera, ground tiles and a player sprite that moves with the arrow keys, WASD or a gamepad in play mode (and patrols without input) |
 | `empty` | A camera and a light |
 
 ## 2. Open it in the editor
@@ -42,3 +42,4 @@ zovex run --project C:\Games\MyGame         # play in a window
 - [Project structure](project-structure.md)
 - [Editor overview](../editor/overview.md) and [Viewport navigation](../editor/viewport-navigation.md)
 - [ZovexScript](../zovexscript/overview.md)
+- [Gameplay overview](../gameplay/overview.md)

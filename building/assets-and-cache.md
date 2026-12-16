@@ -9,9 +9,13 @@ A build packs what the game needs, not the whole project folder. It starts at th
 - `MeshRenderer.mesh` and `MeshRenderer.texture`;
 - `SpriteRenderer.texture`;
 - `Script.path`, with every file the script imports;
+- prefabs, with everything their entities use (since 0.1.5);
+- scenes, prefabs, textures and meshes that a script names by their whole path, as in `scene.load("scenes/level2.zxscene")` (since 0.1.5);
 - the native module that `NativeBehaviour` components use.
 
 Files reached this way, plus what the project's `build.include` adds ([Building a game](game-builds.md#project-settings-for-builds)), go into the package. Every other project file is listed as unused and not packed. A file a scene names that does not exist stops the build, with the scene that names it.
+
+A path that a script puts together while the game runs, or that only Rust code names, is not found this way: list such files in `build.include`.
 
 ```powershell
 zovex build plan --project C:\Games\MyGame   # packed files by kind, unused files, problems
@@ -21,7 +25,7 @@ zovex build plan --project C:\Games\MyGame   # packed files by kind, unused file
 
 Every asset is checked before it is packed:
 
-- scenes load into a world with the engine's components;
+- scenes and prefabs load into a world with the engine's components;
 - PNG textures decode;
 - OBJ meshes parse;
 - the project file parses;
@@ -61,7 +65,7 @@ The cache has no size limit; `cache info` shows its size and `cache clear` empti
 | Nothing | Every asset comes from the cache |
 | One script | That script |
 | A script that others import | It and every script that imports it |
-| One texture or mesh | That file |
+| One texture, mesh or prefab | That file |
 | A material or a component value | The scene that holds it |
 | A scene that references a new file | The scene and the new file |
 | Rust code in `native/` | cargo rebuilds the module; no packed file changes |

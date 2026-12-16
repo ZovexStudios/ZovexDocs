@@ -34,8 +34,9 @@ Attach it to an entity with a `Script` component: `path` = `scripts/rotator.zesc
 |---|---|
 | `on_start()` | When play mode starts, or when the script is attached while playing |
 | `on_update(dt: float)` | Every frame while playing |
+| `on_message(name: string, value: float, from: entity)` | For every [message](../gameplay/messages.md) sent to the entity, after the updates of the frame (since 0.1.5) |
 | `on_fixed_update(dt: float)` | Every fixed physics step |
-| `on_stop()` | When play mode stops, or when the entity is destroyed |
+| `on_stop()` | When play mode stops, when the game goes on in another scene, or when the script is switched off or taken off the entity. Not when the entity itself is destroyed |
 
 ## Tools
 
@@ -50,4 +51,5 @@ Attach it to an entity with a `Script` component: `path` = `scripts/rotator.zesc
 
 - [Language reference](language.md)
 - [Engine API](engine-api.md)
+- [Gameplay overview](../gameplay/overview.md): scenes, prefabs, messages, input, saved games
 - [Limits and safety](limits.md)

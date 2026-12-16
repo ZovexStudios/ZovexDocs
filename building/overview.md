@@ -31,7 +31,7 @@ The game is written to `C:\Games\MyGame\build\MyGame\`:
 
 ```
 MyGame.exe               the precompiled runtime, renamed after the game
-game.zxpak               scenes, compiled scripts, textures, meshes, project settings
+game.zxpak               scenes, prefabs, compiled scripts, textures, meshes, project settings
 build.json               the build manifest: every file with its SHA-256
 THIRD_PARTY_NOTICES.md   licences of code inside the executable
 ```

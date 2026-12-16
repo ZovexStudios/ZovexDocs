@@ -1,6 +1,6 @@
 # Rust native code
 
-> **Available since:** 0.1.2 · **Platforms:** Windows x64 · game module ABI 1.1 · Rust SDK 0.1.4
+> **Available since:** 0.1.2 · **Platforms:** Windows x64 · game module ABI 1.2 · Rust SDK 0.1.5
 
 Rust and mixed projects contain a Rust crate in `native\`. It is built into a DLL (a *native module*) that the engine loads, after you trust it. Its gameplay code is written as **behaviours**: Rust types attached to entities with a `NativeBehaviour` component.
 
@@ -54,14 +54,14 @@ The SDK copy belongs to the project. **Project → Native** shows the engine's S
 
 ## Versions
 
-| Version | In 0.1.4 | Meaning |
+| Version | In 0.1.5 | Meaning |
 |---|---|---|
-| Engine | 0.1.4 | The Zovex Engine release |
-| Rust SDK | 0.1.4 | The engine release the SDK came with. Its interface is that of 0.1.3 |
-| Game module ABI | 1.1 | The binary interface between the engine and a native module. It changes only when that interface changes, not with every engine release. |
+| Engine | 0.1.5 | The Zovex Engine release |
+| Rust SDK | 0.1.5 | The engine release the SDK came with |
+| Game module ABI | 1.2 | The binary interface between the engine and a native module. It changes only when that interface changes, not with every engine release. |
 
-- **Loading:** whether a built module loads depends only on the ABI version. The major versions must match, and the module's minor version must not be newer than the engine's. Engine 0.1.4 (ABI 1.1) loads modules built for ABI 1.0 and 1.1.
-- **Projects:** a project keeps the SDK copy it was created with. The engine does not update it. To move a project to a newer SDK, replace `native\sdk\` with the `sdk\` folder of the release.
+- **Loading:** whether a built module loads depends only on the ABI version. The major versions must match, and the module's minor version must not be newer than the engine's. Engine 0.1.5 (ABI 1.2) loads modules built for ABI 1.0, 1.1 and 1.2. Engines 0.1.2 to 0.1.4 refuse modules built for ABI 1.2.
+- **Projects:** a project keeps the SDK copy it was created with. The engine does not update it. To move a project to a newer SDK, replace `native\sdk\` with the `sdk\` folder of the release and build again. What 0.1.5 added needs its SDK: component fields, scenes, prefabs, messages, input actions, gamepads and saved games.
 - **Checking:** `zovex native compat` compares the project's SDK copy with the engine:
 
 ```powershell
@@ -70,14 +70,14 @@ zovex native compat --project C:\Games\MyRustGame
 
 ```json
 {
-  "engine": "0.1.4",
-  "engine_sdk": "0.1.4",
-  "engine_abi": "1.1",
+  "engine": "0.1.5",
+  "engine_sdk": "0.1.5",
+  "engine_abi": "1.2",
   "project_sdk": "0.1.2",
   "project_abi": "1.0",
   "verdict": "compatible_older_sdk",
   "loads": true,
-  "note": "SDK 0.1.2 is older than this engine's 0.1.4: modules load; newer SDK API needs an updated copy"
+  "note": "SDK 0.1.2 is older than this engine's 0.1.5: modules load; newer SDK API needs an updated copy"
 }
 ```
 
@@ -140,8 +140,9 @@ Unknown keys and values of the wrong type are reported, and the default is used.
 | `create(config)` | When play starts, or when the component is added or changed during play |
 | `on_start(ctx, entity)` | Once, in the first frame of the instance |
 | `on_update(ctx, entity, dt)` | Every frame while playing |
+| `on_message(ctx, entity, message)` | For every [message](../gameplay/messages.md) sent to the entity, after the updates of the frame (since 0.1.5) |
 | `on_fixed_update(ctx, entity, dt)` | Every fixed step while playing (before physics) |
-| `on_stop(ctx, entity)` | Once, when play stops or the component is disabled, removed or changed. Not called when the entity itself was destroyed. |
+| `on_stop(ctx, entity)` | Once, when play stops, the game goes on in another scene, or the component is disabled, removed or changed. Not called when the entity itself was destroyed. |
 
 The instance is dropped after `on_stop`. Pause stops all callbacks. Stop restores the scene as it was before Play, as for ZovexScript.
 
@@ -167,12 +168,69 @@ Every callback receives a `Context`. It is valid only during that callback; the 
 | Time and engine | `time` (`delta`, `fixed_delta`, `elapsed`, `frame`), `engine_version`, `abi_version`, `has(capability)` |
 | Entities | `create_entity`, `find_entity`, `is_alive`, `destroy`, `name`, `entity_count`, `query(component)` |
 | Transform | `transform`, `set_transform`, `position`, `set_position`, `translate`, `rotation`, `set_rotation`, `rotate`, `scale`, `set_scale` |
+| Components (since 0.1.5) | `get`, `set`, `has_component`, `add_component`, `remove_component` ([below](#component-fields)) |
+| Hierarchy (since 0.1.5) | `parent`, `set_parent`, `child` |
 | Input | `key_down`, `key_pressed`, `mouse_down`, `mouse_position` |
+| [Input actions](../gameplay/input.md) (since 0.1.5) | `action`, `action_down`, `action_pressed`, `action_released` |
+| [Gamepads](../gameplay/input.md#gamepads) (since 0.1.5) | `pad_connected`, `pad_down`, `pad_pressed`, `pad_axis`, `pad_rumble` |
+| [Scenes](../gameplay/scenes.md) and [prefabs](../gameplay/prefabs.md) (since 0.1.5) | `load_scene`, `current_scene`, `quit`, `spawn_prefab` |
+| [Messages](../gameplay/messages.md) (since 0.1.5) | `send`, `send_all` |
+| [Saved games](../gameplay/saved-games.md) (since 0.1.5) | `save_set`, `save_get`, `save_has`, `save_remove`, `save_clear`, `save_write`, `save_read`, `save_exists`, `save_delete` |
 | Physics (with the physics module) | `velocity`, `set_velocity`, `apply_impulse`, `is_colliding`, `gravity`, `set_gravity` |
 
 Entities are handles that can go stale: once an entity is destroyed, calls with its handle return `NotFound`, never another entity's data. Positions, rotations and scales must be finite numbers.
 
 Math types: `Vec2`, `Vec3` (with `+`, `-`, `*` and `/` by a number, `dot`, `cross`, `length`, `normalize_or_zero`), `Quat` (`from_rotation_x/y/z`, `from_axis_angle`, `*`, `rotate`) and `Transform`. Keys are `Key::A`…`Key::Z`, `Key::Num0`…`Key::Num9`, `Key::F1`…`Key::F12`, arrows, `Key::Space`, `Key::Shift` and the other names in `Key::ALL`, the same names ZovexScript uses.
+
+## Component fields
+
+Since 0.1.5 a behaviour reads and writes the fields of every [component](../core/components.md), on every entity, by their names:
+
+```rust
+use zovex_sdk::*;
+
+/// Makes the light of its entity flicker.
+pub struct Flicker {
+    base: f32,
+}
+
+impl Behaviour for Flicker {
+    const NAME: &'static str = "Flicker";
+    const FIELDS: &'static [Field] = &[];
+
+    fn create(_config: &Config) -> Result<Self> {
+        Ok(Flicker { base: 1.0 })
+    }
+
+    fn on_start(&mut self, ctx: &mut Context, entity: Entity) -> Result<()> {
+        if !ctx.has_component(entity, "Light")? {
+            ctx.add_component(entity, "Light")?;
+            ctx.set(entity, "Light", "color", [1.0, 0.7, 0.4, 1.0])?;
+        }
+        self.base = ctx.get(entity, "Light", "intensity")?;
+        Ok(())
+    }
+
+    fn on_update(&mut self, ctx: &mut Context, entity: Entity, _dt: f32) -> Result<()> {
+        let seconds = ctx.time().elapsed as f32;
+        ctx.set(entity, "Light", "intensity", self.base * (1.0 + 0.2 * (seconds * 9.0).sin()))
+    }
+}
+
+export_module!(behaviours = [Flicker]);
+```
+
+| Field type | Rust type |
+|---|---|
+| whole number | `i64`, `i32` or `u32` |
+| other number | `f32` or `f64` |
+| text, asset path, enum value | `String` |
+| `vec2`, `vec3` | `Vec2`, `Vec3` |
+| `color` | `[f32; 4]` |
+| `quat` | `Quat` |
+| `entity` | `Entity` |
+
+`FieldValue` takes all of them. A component or a field that does not exist, and a value of another type, are errors.
 
 ## A second example: input and physics
 

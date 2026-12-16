@@ -18,6 +18,7 @@
 | `warning: … imports ["VCRUNTIME140.dll"] …` | The native module uses the dynamic C runtime (projects created before 0.1.3). See [Rust native code](../programming/rust.md#static-c-runtime). |
 | `warning: … contains paths of this computer` | A file of the game holds a path such as your user profile, usually from a dependency outside the remapped folders. Find which file the warning names. |
 | `… (referenced by …) does not exist` | A scene names a file that is missing. Restore it or change the scene. |
+| `… is not in the game package`, from a game whose project finds the file | The path is put together while the game runs, or only Rust code names it. Add the file to `build.include`; `zovex build plan` lists what is packed ([What is packed](assets-and-cache.md#what-is-packed)). |
 | `build.include pattern "…" matches no file` | Correct or remove the pattern in the project's `build` section. |
 
 ## Current limitations

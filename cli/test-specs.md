@@ -14,7 +14,7 @@ A test spec is a JSON file in `tests\*.zxtest`. `zovex test` runs every spec. Th
 }
 ```
 
-The scene plays for `frames` frames at a fixed time step. Then the assertions are checked, and the scene is restored.
+The scene plays for `frames` frames at a fixed time step. Then the assertions are checked, and the scene is restored. A game that [ends itself](../gameplay/scenes.md) stops the test early; its assertions are checked then (since 0.1.5).
 
 | `op` | Works on | Passes when |
 |---|---|---|

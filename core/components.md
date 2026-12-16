@@ -69,10 +69,15 @@ The table is generated from the engine (`component_types`). Types:
 |  | `ambient_ground` | color |  |
 |  | `ambient_intensity` | float |  |
 |  | `exposure` | float |  |
+| **PrefabInstance** | `prefab` | asset |  |
+|  | `saved_changes` | string |  |
+| **PrefabPart** | `root` | entity |  |
+|  | `part` | int |  |
 <!-- generated:components:end -->
 
 ## Notes
 
 - **MeshRenderer** meshes: the built-in `builtin:cube`, `builtin:sphere`, `builtin:plane` and `builtin:cylinder`, or an OBJ file in the project. Textures are PNG files.
 - **Collider** box shapes ignore rotation (axis-aligned). See [Physics](../physics/overview.md).
+- **PrefabInstance** and **PrefabPart** link entities to their [prefab](../gameplay/prefabs.md). The editor and the commands write them; do not edit them by hand.
 - **Script** `properties` is a JSON object, as text, that overrides the script's `component` fields for this entity. See [ZovexScript](../zovexscript/overview.md).

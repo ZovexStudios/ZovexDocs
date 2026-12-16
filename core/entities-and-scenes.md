@@ -30,6 +30,12 @@ Scenes are JSON files (`.zxscene`) in the project.
 
 When a scene is loaded, references between entities are remapped to the new ids. A broken or invalid scene file is refused, and the scene that was open stays unchanged.
 
+A running game can go on in another scene ([Changing scenes](../gameplay/scenes.md)).
+
+## Prefabs
+
+Since 0.1.5 an entity with everything below it can be kept in a file and placed many times. The copies follow the file and keep their own changes ([Prefabs](../gameplay/prefabs.md)).
+
 ## Example: create an entity
 
 In the editor's Console tab (or as MCP tool calls):

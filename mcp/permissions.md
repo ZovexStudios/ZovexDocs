@@ -15,6 +15,7 @@ The project's `mcp` section decides what MCP clients may do:
 - **Dangerous commands** are refused unless `allow_dangerous` is `true`:
   - `project_create` writes outside the project;
   - `asset_delete` deletes files;
+  - `save_delete` deletes a saved game of the project (since 0.1.5);
   - `plugin_load` loads native code;
   - `native_reload` loads the project's Rust module, and `native_build` builds and loads it (since 0.1.2);
   - `game_build` writes a game build, possibly outside the project, and builds the project's Rust code when it has some (since 0.1.3).

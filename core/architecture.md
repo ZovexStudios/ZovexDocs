@@ -34,6 +34,8 @@ The engine is built from modules that start in dependency order and stop in reve
 
 A project lists its optional modules in `modules`. `module_list` shows the compiled and running modules; `module_set_enabled` changes the list (applied when the project is reopened). A [game build](../building/game-builds.md) runs only the listed modules; its precompiled runtime contains all of them ([Precompiled runtimes](../building/runtimes.md#modules-in-a-runtime)).
 
+The order in which gameplay code, messages and physics run in a frame is in the [Gameplay overview](../gameplay/overview.md#the-order-of-a-frame).
+
 ## One path for every change
 
 The editor, the CLI, the MCP server and plugins all change the engine through the same [command layer](commands.md). Each command call is:

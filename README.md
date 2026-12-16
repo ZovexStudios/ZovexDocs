@@ -6,7 +6,7 @@ Zovex Engine is a modular game engine written from scratch in Rust by ZOVEX Stud
 **Zovex Engine is in private development and is not publicly available.** There is no public download, and no license terms are published. This documentation describes the engine as it exists in the internal builds. Pages say when a feature is not available.
 {% endhint %}
 
-These pages document **Zovex Engine 0.1.4**. Every page states the version a feature first appeared in ("Available since"), the supported platforms, and the known limitations.
+These pages document **Zovex Engine 0.1.5**. Every page states the version a feature first appeared in ("Available since"), the supported platforms, and the known limitations.
 
 ## Where to start
 
@@ -16,6 +16,7 @@ These pages document **Zovex Engine 0.1.4**. Every page states the version a fea
 | Create a project and press Play | [Your first project](getting-started/first-project.md) |
 | Learn the editor | [Editor overview](editor/overview.md) |
 | Write gameplay code | [Choosing a language](programming/overview.md): [ZovexScript](zovexscript/overview.md) or [Rust](programming/rust.md) |
+| Use several scenes, prefabs, messages, gamepads and saved games | [Gameplay overview](gameplay/overview.md) |
 | Connect Claude Code or another MCP client | [MCP overview](mcp/overview.md) |
 | Ship a standalone game | [Build & Distribution overview](building/overview.md) |
 | See what changed | [Releases](releases/README.md) |
@@ -28,6 +29,7 @@ These pages document **Zovex Engine 0.1.4**. Every page states the version a fea
 | Graphics | Direct3D 12 and Vulkan 1.3 |
 | Projects | 2D and 3D |
 | Gameplay code | ZovexScript (statically typed, sandboxed); Rust native code (not sandboxed, loads only after you trust it) |
+| Gameplay | Several scenes, prefabs, messages between entities, input actions, gamepads, saved games; the same from both languages |
 | Editor | Scene and Game view, movable panels, asset previews, command palette; English and Turkish; dark, light and high contrast themes |
 | Game builds | Standalone games from precompiled runtimes, without the engine source; Debug, Development, Test and Shipping |
 | AI integration | MCP server with permissions and an audit log |

@@ -86,7 +86,7 @@ def script_api_table(data):
     for f in data["functions"]:
         doc = f["doc"].replace("|", "\\|")
         out.append(f"| `{f['signature']}` | {doc} |")
-    out += ["", "Components reachable through `self.<Component>.<field>`:", "",
+    out += ["", "Components, reached through `self.<Component>.<field>` and in the same way through any other entity:", "",
             "| Component | Fields |", "|---|---|"]
     for c in data["components"]:
         out.append(f"| `{c['name']}` | {', '.join('`' + x + '`' for x in c['fields'])} |")

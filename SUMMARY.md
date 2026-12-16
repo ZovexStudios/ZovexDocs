@@ -46,6 +46,15 @@
 * [Engine API](zovexscript/engine-api.md)
 * [Limits and safety](zovexscript/limits.md)
 
+## Gameplay
+
+* [Gameplay overview](gameplay/overview.md)
+* [Changing scenes](gameplay/scenes.md)
+* [Prefabs](gameplay/prefabs.md)
+* [Messages](gameplay/messages.md)
+* [Input actions and gamepads](gameplay/input.md)
+* [Saved games](gameplay/saved-games.md)
+
 ## Resources
 
 * [Resource profiles](resources/profiles.md)
@@ -93,6 +102,7 @@
 ## Releases
 
 * [Releases](releases/README.md)
+* [0.1.5 — Gameplay Foundation](releases/v0.1.5.md)
 * [0.1.4 — Studio Experience](releases/v0.1.4.md)
 * [0.1.3 — Build & Distribution Foundation](releases/v0.1.3.md)
 * [0.1.2 — Native SDK & Rust Integration](releases/v0.1.2.md)

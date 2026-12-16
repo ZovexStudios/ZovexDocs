@@ -16,8 +16,10 @@ Every page carries an **Available since** line: the first version that has the f
 |---|---|
 | Project file (`project.zxproject`) | 1 |
 | Scene (`.zxscene`) | JSON, since 0.1.0 |
+| Prefab (`.zxprefab`) | 1 (since 0.1.5) |
+| Saved game (`.zxsave`) | 1 (since 0.1.5) |
 | Native plugin ABI | 1 |
-| Game module ABI (Rust native code) | 1.1 (since 0.1.3; 1.0 in 0.1.2, still loaded) |
+| Game module ABI (Rust native code) | 1.2 (since 0.1.5); modules of 1.1 (0.1.3, 0.1.4) and 1.0 (0.1.2) still load |
 | Package (`.zxpkg`) | 1 |
 | Build manifest (`build.json`) | 2 (since 0.1.3; 0.1.2 wrote 1) |
 | Game package (`game.zxpak`) | 2 (since 0.1.3) |

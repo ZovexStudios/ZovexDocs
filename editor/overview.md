@@ -38,13 +38,13 @@ The **Game view** shows what the scene's active camera shows, as in a built game
 | Panel | What it does |
 |---|---|
 | Hierarchy | The entities of the scene as a tree: rename with a double-click, drag rows to change parents, right-click for a menu. The search finds names or, with `t:Type`, components. The **eye** of a row leaves the entity and everything below it out of the Scene view; this is not saved and does not affect the game |
-| Inspector | A card for each component of the selection. Numbers and vectors are drag fields (double-click to type), colors have a swatch and a hex field, asset fields have a picker and a preview. The **…** of a component has Reset, Copy values, Paste values and Remove. A `NativeBehaviour` shows a list of the module's behaviours and editors for the behaviour's fields |
+| Inspector | A card for each component of the selection. Numbers and vectors are drag fields (double-click to type), colors have a swatch and a hex field, asset fields have a picker and a preview. The **…** of a component has Reset, Copy values, Paste values and Remove. A `NativeBehaviour` shows a list of the module's behaviours and editors for the behaviour's fields. An instance of a [prefab](../gameplay/prefabs.md#in-the-editor) has the card **Prefab** with its changes |
 | Assets | The folders as a tree and the files as previews or as a list ([Assets](#assets)) |
 | Console | Engine log with a level filter, and a command line that runs any engine command, e.g. `entity_find {"name": "Player"}` |
 | Script | ZovexScript editor with a tab for each open file. It checks the code while you type, and has undo and redo of its own |
 | Profiler | Frame-time graph, GPU time, draw calls, GPU and upscaler status, resource report |
 | MCP | Live bridge port, connected clients, MCP permissions and the latest audit records |
-| Project | Settings, Modules, Plugins, Native ([Rust native code](../programming/rust.md)), Shaders and Build ([Game builds](#game-builds)) |
+| Project | Settings, Input ([Input actions](../gameplay/input.md#setting-up-actions)), Modules, Plugins, Native ([Rust native code](../programming/rust.md)), Shaders and Build ([Game builds](#game-builds)) |
 
 ### Moving panels
 
@@ -64,7 +64,7 @@ The **Game view** shows what the scene's active camera shows, as in a built game
 
 - **Select** a file to see its preview, kind and size; double-click opens scenes, text files and folders. The search goes over every folder.
 - The **+** and the **Assets** menu create a script, a scene file or a folder. An existing file is never replaced.
-- **Drag** an image or a mesh onto an asset field of the inspector, a mesh into the Scene view (a new entity on the ground), or a script onto an entity in the hierarchy.
+- **Drag** an image or a mesh onto an asset field of the inspector, a mesh into the Scene view (a new entity on the ground), or a script onto an entity in the hierarchy. A [prefab](../gameplay/prefabs.md) goes into the Scene view or the hierarchy, and an entity dragged from the hierarchy onto the Assets panel becomes one.
 - Previews exist for PNG images and OBJ meshes.
 
 ## Game builds

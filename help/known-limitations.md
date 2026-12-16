@@ -1,6 +1,6 @@
 # Known limitations
 
-As of Zovex Engine 0.1.4:
+As of Zovex Engine 0.1.5:
 
 | Area | Limitation |
 |---|---|
@@ -11,7 +11,7 @@ As of Zovex Engine 0.1.4:
 | Physics | Axis-aligned boxes and spheres only; no continuous collision detection, joints or mesh colliders |
 | Systems | No audio, animation or networking |
 | Assets | PNG textures and OBJ meshes only |
-| Scripting | Scripts can change only their own entity's components |
+| Gameplay | Prefabs do not contain other prefabs; a message carries a name and one number; a scene loads in one go; gamepads through XInput only; saved games are neither encrypted nor signed ([Gameplay overview](../gameplay/overview.md)) |
 | Editor | One view at a time (Scene or Game); panels stay in the main window; files cannot be moved or renamed; no text selection or search in the script editor; fixed camera bindings; no screen reader support |
 | Builds | Windows x64 only; precompiled runtimes contain every module (switching one off does not shrink the executable); no asset conversion, package compression or encryption; no executable icon or version resource; output not code-signed ([Build troubleshooting](../building/troubleshooting.md#current-limitations)) |
 | Hub | No distribution server, updates, accounts or marketplace; local repositories only; other engine versions are started without verification |

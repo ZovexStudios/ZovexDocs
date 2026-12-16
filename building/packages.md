@@ -15,7 +15,7 @@ The build compiles every ZovexScript file the game uses to bytecode, then decode
 
 ## game.zxpak
 
-`game.zxpak` holds the game's content: the project settings, scenes, script bytecode, textures and meshes. Its manifest lists every file with its path, kind, position, size and SHA-256.
+`game.zxpak` holds the game's content: the project settings, scenes, prefabs, script bytecode, textures and meshes. Its manifest lists every file with its path, kind, position, size and SHA-256.
 
 - The game checks each file's SHA-256 every time it reads it.
 - Before reading anything, it checks the whole table: positions inside the file, no overlapping files, no duplicate names, no absolute paths or `..`, and size limits. A package that fails a check is refused.
@@ -52,7 +52,7 @@ A Rust or mixed game records its module like this:
 
 ```json
 "native": { "module": "mygame_native", "path": "native/mygame_native.dll", "size": 146944,
-            "sha256": "…", "abi": "1.1", "sdk_version": "0.1.4", "signed": false }
+            "sha256": "…", "abi": "1.2", "sdk_version": "0.1.5", "signed": false }
 ```
 
 At start the game compares the package manifest with the hash in `build.json`, loads only native libraries listed there with a matching SHA-256, and does not start if anything is missing or different. A Shipping game shows the reason in a message box.
@@ -61,10 +61,10 @@ At start the game compares the package manifest with the hash in `build.json`, l
 zovex package verify C:\Games\MyGame\build\MyGame
 ```
 
-`package verify` runs the build's own integrity checks on any build folder: every file against `build.json` (and nothing unlisted), the package table and every packed file's hash, and every scene and bytecode file loaded from the package.
+`package verify` runs the build's own integrity checks on any build folder: every file against `build.json` (and nothing unlisted), the package table and every packed file's hash, and every scene, prefab and bytecode file loaded from the package.
 
 {% hint style="info" %}
-**A SHA-256 is not a signature.** It detects a damaged or replaced file. Anyone who can change a game's files can also change its `build.json`, so the hashes prove nothing about who made a build. Nothing is signed in 0.1.3.
+**A SHA-256 is not a signature.** It detects a damaged or replaced file. Anyone who can change a game's files can also change its `build.json`, so the hashes prove nothing about who made a build. Nothing is signed yet.
 {% endhint %}
 
 Games built by 0.1.2 (`build.json` version 1, with a `data\` folder) keep working with the executable they shipped with; `package verify` checks their file list.

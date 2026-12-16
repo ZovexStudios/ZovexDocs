@@ -26,6 +26,10 @@ They do **not** need the Visual C++ Redistributable, an engine installation, a R
 
 Zip the folder, or use an installer of your choice: the engine does not make installers. There is no distribution server, store or marketplace connection in Zovex Engine.
 
+## Saved games
+
+A game that uses [saved games](../gameplay/saved-games.md) writes them to `%LOCALAPPDATA%\ZovexGames\<game>\saves\` in the player's profile, not into its own folder. They stay when the player deletes the game's folder or replaces it with a newer build.
+
 ## Security of a shipped game
 
 - **Integrity checks at start.** The game loads its package only if the package manifest matches `build.json`, checks each file's SHA-256 when it reads it, and loads only native libraries listed in `build.json` with a matching SHA-256. If something does not match, it does not start.

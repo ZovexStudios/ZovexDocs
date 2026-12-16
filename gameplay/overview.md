@@ -1,0 +1,41 @@
+# Gameplay overview
+
+> **Available since:** 0.1.5 · **Platforms:** Windows x64
+
+Games of several scenes, prefabs, messages between entities, input actions, gamepads and saved games. All of it works from [ZovexScript](../zovexscript/overview.md) and from [Rust](../programming/rust.md), in the editor, through [commands](../core/commands.md) and in [game builds](../building/game-builds.md).
+
+| What | ZovexScript | Rust (`Context`) |
+|---|---|---|
+| [Go on in another scene, end the game](scenes.md) | `scene.load`, `scene.current`, `game.quit` | `load_scene`, `current_scene`, `quit` |
+| [Place a prefab](prefabs.md) | `scene.spawn_prefab` | `spawn_prefab` |
+| [Send a message](messages.md) | `entity.send`, `scene.send_all` | `send`, `send_all` |
+| [Get a message](messages.md) | `on_message` | `Behaviour::on_message` |
+| [Input actions](input.md) | `input.action`, `input.action_down`, `input.action_pressed`, `input.action_released` | `action`, `action_down`, `action_pressed`, `action_released` |
+| [Gamepads](input.md#gamepads) | `input.pad_connected`, `input.pad_down`, `input.pad_pressed`, `input.pad_axis`, `input.pad_rumble` | the same names without `input.` |
+| [Saved games](saved-games.md) | `save.set_int`, `save.get_int`, `save.write`, `save.read`, … | `save_set`, `save_get`, `save_write`, `save_read`, … |
+| Components of any entity | `target.Light.range`, `entity.has`, `entity.add`, `entity.remove` | `get`, `set`, `has_component`, `add_component`, `remove_component` |
+| Hierarchy | `entity.parent`, `entity.child` | `parent`, `set_parent`, `child` |
+
+The [Engine API](../zovexscript/engine-api.md) lists every ZovexScript function with its arguments.
+
+## The order of a frame
+
+While a game runs, each frame goes through these steps:
+
+1. A scene that gameplay code asked for in the last frame replaces the running one.
+2. The input actions are read from the keyboard, the mouse and the gamepads.
+3. ZovexScript `on_update`, then Rust `on_update`.
+4. The messages sent until now: ZovexScript `on_message`, then Rust `on_message`.
+5. For each fixed step: ZovexScript `on_fixed_update`, Rust `on_fixed_update`, then physics.
+6. The game ends here when gameplay code asked for it.
+
+Both languages work on the same entities, so a value that one of them writes is what the other reads in its next callback.
+
+## Limitations
+
+- Prefabs do not contain other prefabs.
+- A message carries a name and one number.
+- A scene loads in one go, so a large one can cause a short pause.
+- Saved games are neither encrypted nor signed.
+
+The pages of this section name the limits of each feature.

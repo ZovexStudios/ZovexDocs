@@ -16,21 +16,53 @@ The list below is generated from the engine (`zovex call script_api`, or the `sc
 | `input.mouse_down(int) -> bool` | Mouse button held (0 left, 1 right, 2 middle). |
 | `input.mouse_x() -> float` | Cursor x in window pixels. |
 | `input.mouse_y() -> float` | Cursor y in window pixels. |
+| `input.action(string) -> float` | Value of an input action of the project (Project > Input), from -1 to 1. |
+| `input.action_down(string) -> bool` | The action is held (half of its way or more). |
+| `input.action_pressed(string) -> bool` | The action went down this frame. |
+| `input.action_released(string) -> bool` | The action was let go this frame. |
+| `input.pad_connected(int) -> bool` | Gamepad 0 to 3 is there. |
+| `input.pad_down(int, string) -> bool` | Gamepad button held (names: A, B, X, Y, LeftShoulder, RightShoulder, Back, Start, LeftStick, RightStick, DPadUp, DPadDown, DPadLeft, DPadRight). |
+| `input.pad_pressed(int, string) -> bool` | Gamepad button went down this frame. |
+| `input.pad_axis(int, string) -> float` | Stick from -1 to 1 (LeftX, LeftY, RightX, RightY) or trigger from 0 to 1 (LeftTrigger, RightTrigger). |
+| `input.pad_rumble(int, float, float) -> ()` | Speed of the low and the high motor, from 0 to 1. They run until they are set to 0. |
 | `scene.find(string) -> entity` | First entity with this name, or an invalid entity. |
 | `scene.spawn(string) -> entity` | Creates an entity with a Name and a Transform. |
+| `scene.spawn_prefab(string, vec3) -> entity` | Places a prefab (its .zxprefab file) at a position; returns its root. |
 | `scene.destroy(entity) -> ()` | Destroys the entity and its children. |
 | `scene.count() -> int` | Number of live entities. |
+| `scene.load(string) -> ()` | Goes on in another scene (its .zxscene file) from the next frame. |
+| `scene.current() -> string` | File of the running scene; loading it starts it again. |
+| `scene.send_all(string, float) -> ()` | Sends a message (name, value) to every entity. |
+| `game.quit() -> ()` | Ends the game after this frame (in the editor: play mode). |
 | `entity.valid(entity) -> bool` | True if the entity is alive. |
 | `entity.name(entity) -> string` | Display name. |
 | `entity.has(entity, string) -> bool` | True if the entity has the named component. |
 | `entity.add(entity, string) -> ()` | Adds the named component with default values. |
+| `entity.remove(entity, string) -> bool` | Removes the named component; true if the entity had it. |
 | `entity.parent(entity) -> entity` | Parent entity or an invalid entity. |
+| `entity.child(entity, string) -> entity` | First entity with this name below this one, or an invalid entity. |
+| `entity.send(entity, string, float) -> ()` | Sends a message: the scripts and behaviours of the entity get it in on_message(name, value, from). |
 | `physics.colliding(entity) -> bool` | True if the entity touched anything in the last physics step. |
 | `physics.apply_impulse(entity, vec3) -> ()` | Adds impulse / mass to a RigidBody's velocity. |
 | `random.float() -> float` | Uniform random number in [0, 1). |
 | `random.range(float, float) -> float` | Uniform random number in [a, b). |
+| `save.set_bool(string, bool) -> ()` | Keeps a value for the saved game. |
+| `save.set_int(string, int) -> ()` | Keeps a whole number. |
+| `save.set_float(string, float) -> ()` | Keeps a number. |
+| `save.set_string(string, string) -> ()` | Keeps a text. |
+| `save.get_bool(string, bool) -> bool` | A kept value, or the second argument when there is none of this type. |
+| `save.get_int(string, int) -> int` | A kept whole number, or the second argument. |
+| `save.get_float(string, float) -> float` | A kept number, or the second argument. |
+| `save.get_string(string, string) -> string` | A kept text, or the second argument. |
+| `save.has(string) -> bool` | True if a value with this name is kept. |
+| `save.remove(string) -> ()` | Forgets one value. |
+| `save.clear() -> ()` | Forgets all values. Files stay. |
+| `save.write(string) -> ()` | Writes the values to a slot (A-Z, a-z, 0-9, - and _). |
+| `save.read(string) -> bool` | Replaces the values with those of a slot; false if the slot does not exist. |
+| `save.exists(string) -> bool` | True if the slot exists. |
+| `save.delete(string) -> bool` | Removes a slot; false if it did not exist. |
 
-Components reachable through `self.<Component>.<field>`:
+Components, reached through `self.<Component>.<field>` and in the same way through any other entity:
 
 | Component | Fields |
 |---|---|
@@ -46,9 +78,13 @@ Components reachable through `self.<Component>.<field>`:
 | `RigidBody` | `body: string`, `mass: float`, `velocity: vec3`, `gravity_scale: float`, `restitution: float`, `friction: float`, `lock_z: bool` |
 | `Collider` | `shape: string`, `half_extents: vec3`, `radius: float`, `trigger: bool` |
 | `Environment` | `ambient_sky: vec4`, `ambient_ground: vec4`, `ambient_intensity: float`, `exposure: float` |
+| `PrefabInstance` | `prefab: string`, `saved_changes: string` |
+| `PrefabPart` | `root: entity`, `part: int` |
 <!-- generated:script-api:end -->
 
 In the editor, the mouse position counts from the corner of the Game view (since 0.1.4; [Play mode](../editor/play-mode.md#where-the-game-plays)).
+
+Scenes, prefabs, messages, input actions, gamepads and saved games have pages of their own, with examples: [Gameplay overview](../gameplay/overview.md).
 
 ## Built-in functions
 
@@ -78,4 +114,18 @@ fn on_update(dt: float) {
 }
 ```
 
-Scripts change their own entity through `self.<Component>.<field>`. Other entities can be found, spawned, destroyed and given components, but their fields cannot be read or written from a script yet.
+## Example: another entity
+
+The components of every entity are reached in the same way as those of `self`:
+
+```zescript
+fn on_update(dt: float) {
+    let lamp = scene.find("Lamp");
+    if entity.valid(lamp) && entity.has(lamp, "Light") {
+        lamp.Light.intensity = 2.0 + sin(time.elapsed());
+        lamp.Transform.position.x = self.Transform.position.x;
+    }
+}
+```
+
+Using a component that the entity does not have is an error of the script; `entity.has` asks first.

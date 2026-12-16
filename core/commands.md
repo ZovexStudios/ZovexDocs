@@ -27,7 +27,7 @@ Everything the engine can do from outside is a **command**: a name, a JSON schem
 
 The editor and the CLI are trusted callers. MCP callers get only the permissions the project grants ([Permissions and safety](../mcp/permissions.md)).
 
-**Dangerous** commands write outside the project or load code. MCP callers cannot run them unless the project allows it.
+**Dangerous** commands write outside the project, delete files or load code. MCP callers cannot run them unless the project allows it.
 
 ## Entity ids
 
@@ -77,7 +77,7 @@ The table is generated from the engine's command registry (`zovex commands`).
 | `log_tail` | read |  | Recent engine log lines. |
 | `asset_list` | read |  | Project files by kind (texture, mesh, scene, script, shader, ...). |
 | `asset_read_text` | read |  | Reads a text file inside the project (max 1 MiB). |
-| `asset_write_text` | project.write |  | Writes a text file inside the project. Allowed extensions: zescript, hlsl, hlsli, zxscene, zxmat, json, md, txt, obj. |
+| `asset_write_text` | project.write |  | Writes a text file inside the project. Allowed extensions: zescript, hlsl, hlsli, zxscene, zxprefab, zxmat, json, md, txt, obj. |
 | `asset_delete` | project.write | yes | Deletes a file inside the project. |
 | `folder_create` | project.write |  | Creates a folder inside the project. |
 | `plugin_list` | read |  | Loaded plugins and plugins discovered in the project's plugins folder. |
@@ -85,6 +85,19 @@ The table is generated from the engine's command registry (`zovex commands`).
 | `plugin_unload` | project.write |  | Unloads a plugin and removes its commands. |
 | `resources_info` | read |  | Adaptive Resource Manager: active profile, budgets derived from the measured hardware, current usage (heap, working set, GPU memory). Unmeasurable values are reported as unavailable. |
 | `resources_set_profile` | project.write |  | Sets the resource profile (minimum, balanced, quality, maximum, battery_saver, server, custom, adaptive), applies it now and saves it in the project. |
+| `prefab_create` | project.write |  | Saves an entity with everything below it as a prefab file and makes the entity its first instance. The place of the entity does not go into the prefab. Undo takes the link back, not the file. |
+| `prefab_instantiate` | scene.write |  | Places a prefab in the scene. The instance follows its file: when the prefab changes, everything changes that was not changed in the instance. |
+| `prefab_info` | read |  | An instance (`id`): its prefab, what it changes and which entities were added below it. Or a prefab file (`path`): its entities and its instances in the scene. Place, rotation, parent and name of an instance are always its own and are no changes. |
+| `prefab_apply` | project.write |  | Writes the changes of an instance, with the entities added below it, into its prefab file. The other instances in the scene follow and keep their own changes. Undo puts the scene back, not the file. |
+| `prefab_revert` | scene.write |  | Puts changes of an instance back to what the prefab has. Entities added below it stay. |
+| `prefab_unpack` | scene.write |  | Makes an instance ordinary entities that no longer follow the prefab. |
+| `play_scene` | editor |  | Goes on in another scene from the next frame, as scene.load does in scripts (play mode only). Leaving play mode brings the edited scene back. |
+| `message_send` | editor |  | Sends a message to the gameplay code of one entity or of all (play mode only). It arrives in on_message(name, value, from) in the next frame, with an invalid sender. |
+| `input_actions` | read |  | The input actions of the project with their controls, and their values in play mode. Scripts read them with input.action(name). |
+| `input_action_set` | project.write |  | Adds an input action or replaces its controls. A control is a key (W, Space, Left, F1), Mouse:Left\|Right\|Middle, a gamepad button (Pad:A, B, X, Y, LeftShoulder, RightShoulder, Back, Start, LeftStick, RightStick, DPadUp, DPadDown, DPadLeft, DPadRight) or axis (Pad:LeftX, LeftY, RightX, RightY, LeftTrigger, RightTrigger); a - in front turns it around. |
+| `input_action_remove` | project.write |  | Removes an input action from the project. |
+| `save_list` | read |  | The saved games of this project (slots that save.write wrote) and, in play mode, the values the game keeps now. |
+| `save_delete` | project.write | yes | Deletes a saved game of this project (cannot be undone, so it is a dangerous command). |
 | `screenshot` | read |  | Renders the scene camera's view offscreen (or with the attached renderer) and returns it as a PNG image; optionally saves it under .zovex/screenshots. |
 | `render_info` | read |  | GPU, backend, driver, queried features (ray tracing, mesh shaders, ...), memory and last-frame statistics. |
 | `shader_compile` | build |  | Compiles an HLSL file in the project with the official DXC compiler to DXIL and/or SPIR-V. |

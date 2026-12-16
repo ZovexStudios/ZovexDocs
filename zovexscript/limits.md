@@ -6,7 +6,7 @@
 |---|---|
 | Instruction budget | Every call into a script has a budget. The [resource profile](../resources/profiles.md) sets it, from 1 million (`minimum`) to 50 million (`maximum`) instructions. An endless loop stops with an `instruction limit` error instead of freezing the game. |
 | Recursion depth | Deep recursion stops with an error. |
-| No system access | Scripts cannot read or write files, use the network or start processes. |
+| No system access | Scripts cannot use the network, start processes or open files. They can only ask the engine for scenes and prefabs of the project, and for the [saved games](../gameplay/saved-games.md) of their own game, which are in a folder the engine chooses. |
 | Project-confined imports | `import` paths are resolved inside the project. |
 | Script plugins | Run with only `log` available; see [Script plugins](../plugins/script.md). |
 
