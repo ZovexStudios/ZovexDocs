@@ -27,6 +27,7 @@
 ## Rendering
 
 * [Rendering overview](rendering/overview.md)
+* [Materials, textures and models](rendering/materials-and-models.md)
 * [Shaders](rendering/shaders.md)
 
 ## Physics
@@ -102,6 +103,7 @@
 ## Releases
 
 * [Releases](releases/README.md)
+* [0.1.7 — Content and Rendering](releases/v0.1.7.md)
 * [0.1.6 — Physics](releases/v0.1.6.md)
 * [0.1.5 — Gameplay Foundation](releases/v0.1.5.md)
 * [0.1.4 — Studio Experience](releases/v0.1.4.md)

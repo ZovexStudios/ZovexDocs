@@ -1,6 +1,6 @@
 # Rust native code
 
-> **Available since:** 0.1.2 · **Platforms:** Windows x64 · game module ABI 1.3 · Rust SDK 0.1.6
+> **Available since:** 0.1.2 · **Platforms:** Windows x64 · game module ABI 1.3 · Rust SDK 0.1.7
 
 Rust and mixed projects contain a Rust crate in `native\`. It is built into a DLL (a *native module*) that the engine loads, after you trust it. Its gameplay code is written as **behaviours**: Rust types attached to entities with a `NativeBehaviour` component.
 
@@ -54,14 +54,14 @@ The SDK copy belongs to the project. **Project → Native** shows the engine's S
 
 ## Versions
 
-| Version | In 0.1.6 | Meaning |
+| Version | In 0.1.7 | Meaning |
 |---|---|---|
-| Engine | 0.1.6 | The Zovex Engine release |
-| Rust SDK | 0.1.6 | The engine release the SDK came with |
+| Engine | 0.1.7 | The Zovex Engine release |
+| Rust SDK | 0.1.7 | The engine release the SDK came with |
 | Game module ABI | 1.3 | The binary interface between the engine and a native module. It changes only when that interface changes, not with every engine release. |
 
-- **Loading:** whether a built module loads depends only on the ABI version. The major versions must match, and the module's minor version must not be newer than the engine's. Engine 0.1.6 (ABI 1.3) loads modules built for ABI 1.0 to 1.3. Engines 0.1.2 to 0.1.4 refuse modules built for ABI 1.2, and engines 0.1.2 to 0.1.5 refuse those built for ABI 1.3.
-- **Projects:** a project keeps the SDK copy it was created with. The engine does not update it. To move a project to a newer SDK, replace `native\sdk\` with the `sdk\` folder of the release and build again. What 0.1.5 added needs its SDK or a newer one: component fields, scenes, prefabs, messages, input actions, gamepads and saved games. What 0.1.6 added needs its SDK: collision callbacks, rays, overlaps and the character controller.
+- **Loading:** whether a built module loads depends only on the ABI version. The major versions must match, and the module's minor version must not be newer than the engine's. Engines 0.1.6 and 0.1.7 (ABI 1.3) load modules built for ABI 1.0 to 1.3. Engines 0.1.2 to 0.1.4 refuse modules built for ABI 1.2, and engines 0.1.2 to 0.1.5 refuse those built for ABI 1.3.
+- **Projects:** a project keeps the SDK copy it was created with. The engine does not update it. To move a project to a newer SDK, replace `native\sdk\` with the `sdk\` folder of the release and build again. What 0.1.5 added needs its SDK or a newer one: component fields, scenes, prefabs, messages, input actions, gamepads and saved games. What 0.1.6 added needs its SDK or a newer one: collision callbacks, rays, overlaps and the character controller. The SDK of 0.1.7 adds no functions; materials are component fields ([Component fields](#component-fields)).
 - **Checking:** `zovex native compat` compares the project's SDK copy with the engine:
 
 ```powershell
@@ -70,14 +70,14 @@ zovex native compat --project C:\Games\MyRustGame
 
 ```json
 {
-  "engine": "0.1.6",
-  "engine_sdk": "0.1.6",
+  "engine": "0.1.7",
+  "engine_sdk": "0.1.7",
   "engine_abi": "1.3",
   "project_sdk": "0.1.2",
   "project_abi": "1.0",
   "verdict": "compatible_older_sdk",
   "loads": true,
-  "note": "SDK 0.1.2 is older than this engine's 0.1.6: modules load; newer SDK API needs an updated copy"
+  "note": "SDK 0.1.2 is older than this engine's 0.1.7: modules load; newer SDK API needs an updated copy"
 }
 ```
 

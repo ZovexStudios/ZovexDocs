@@ -6,11 +6,12 @@
 
 A build packs what the game needs, not the whole project folder. It starts at the project's startup scene (`main_scene`) and follows:
 
-- `MeshRenderer.mesh` and `MeshRenderer.texture`;
+- `MeshRenderer.mesh`, `MeshRenderer.material` and `MeshRenderer.texture`;
 - `SpriteRenderer.texture`;
+- the textures of material files, and the buffer files of `.gltf` models (since 0.1.7);
 - `Script.path`, with every file the script imports;
 - prefabs, with everything their entities use (since 0.1.5);
-- scenes, prefabs, textures and meshes that a script names by their whole path, as in `scene.load("scenes/level2.zxscene")` (since 0.1.5);
+- scenes, prefabs, textures and meshes that a script names by their whole path, as in `scene.load("scenes/level2.zxscene")` (since 0.1.5), and models and material files (since 0.1.7);
 - the native module that `NativeBehaviour` components use.
 
 Files reached this way, plus what the project's `build.include` adds ([Building a game](game-builds.md#project-settings-for-builds)), go into the package. Every other project file is listed as unused and not packed. A file a scene names that does not exist stops the build, with the scene that names it.
@@ -26,12 +27,15 @@ zovex build plan --project C:\Games\MyGame   # packed files by kind, unused file
 Every asset is checked before it is packed:
 
 - scenes and prefabs load into a world with the engine's components;
-- PNG textures decode;
-- OBJ meshes parse;
+- PNG and JPEG images decode;
+- OBJ meshes parse, and glTF models load with their meshes and materials;
+- material files parse;
 - the project file parses;
 - scripts compile to verified bytecode ([Packages and build.json](packages.md#script-bytecode)).
 
-A file that fails a check stops the build, and the message names the file. Files are packed unchanged: there is no format conversion. Importing FBX and glTF, texture compression, audio and animation are planned for later versions.
+A file that fails a check stops the build, and the message names the file.
+
+Since 0.1.7 textures are packed in the form the GPU reads, not as their images: one file for each use of an image (`color`, `data` for metallic-roughness and occlusion maps, `normal`, or `exact` for sprites), with mipmaps and, when the size allows, block compression ([Textures](../rendering/materials-and-models.md#textures)). It is packed as `<image>.<use>.zxtex`, for example `textures/bark.png.color.zxtex`, and the game reads it where a scene names `textures/bark.png`. Textures that only scripts or `build.include` name are converted as `color` and as `exact`, because their use is not known. The other files are packed unchanged. Audio and animation are planned for later versions.
 
 ## The build cache
 
@@ -46,7 +50,7 @@ An entry is found by a SHA-256 over:
 
 File dates play no part. The configuration and the backend are not part of the key either, because no packed file depends on them: switching between Debug and Shipping, or Direct3D 12 and Vulkan, reuses the cache.
 
-When an entry is read, its recorded hash is checked, and cached bytecode is verified again before use. A damaged entry is rebuilt. Executables and native libraries never come from the cache. The cache lives in the project, so it is as trustworthy as the project folder itself.
+When an entry is read, its recorded hash is checked, and cached bytecode is verified again before use. A damaged entry is rebuilt. Since 0.1.7 the cooker converts textures, so the entries of earlier versions are made again. Executables and native libraries never come from the cache. The cache lives in the project, so it is as trustworthy as the project folder itself.
 
 ```powershell
 zovex cache info --project C:\Games\MyGame       # entries and size
@@ -65,8 +69,8 @@ The cache has no size limit; `cache info` shows its size and `cache clear` empti
 | Nothing | Every asset comes from the cache |
 | One script | That script |
 | A script that others import | It and every script that imports it |
-| One texture, mesh or prefab | That file |
-| A material or a component value | The scene that holds it |
+| One image, mesh, model, material file or prefab | That file (an image: each of its uses) |
+| A component value | The scene that holds it |
 | A scene that references a new file | The scene and the new file |
 | Rust code in `native/` | cargo rebuilds the module; no packed file changes |
 | Configuration or backend | Nothing: the cache is reused |

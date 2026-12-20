@@ -28,6 +28,7 @@ The table is generated from the engine (`component_types`). Types:
 |  | `active` | bool |  |
 |  | `clear_color` | color |  |
 | **MeshRenderer** | `mesh` | asset |  |
+|  | `material` | asset |  |
 |  | `texture` | asset |  |
 |  | `color` | color |  |
 |  | `metallic` | float |  |
@@ -42,11 +43,13 @@ The table is generated from the engine (`component_types`). Types:
 |  | `layer` | int |  |
 |  | `pixel_art` | bool |  |
 |  | `visible` | bool |  |
-| **Light** | `kind` | enum | `Directional`, `Point` |
+| **Light** | `kind` | enum | `Directional`, `Point`, `Spot` |
 |  | `color` | color |  |
 |  | `intensity` | float |  |
 |  | `range` | float |  |
 |  | `shadows` | bool |  |
+|  | `angle` | float |  |
+|  | `inner_angle` | float |  |
 | **Script** | `path` | asset |  |
 |  | `enabled` | bool |  |
 |  | `properties` | string |  |
@@ -83,6 +86,19 @@ The table is generated from the engine (`component_types`). Types:
 |  | `ambient_ground` | color |  |
 |  | `ambient_intensity` | float |  |
 |  | `exposure` | float |  |
+|  | `sky` | bool |  |
+|  | `sky_zenith` | color |  |
+|  | `sky_horizon` | color |  |
+|  | `sky_ground` | color |  |
+|  | `fog` | bool |  |
+|  | `fog_color` | color |  |
+|  | `fog_density` | float |  |
+|  | `fog_start` | float |  |
+|  | `fog_height_falloff` | float |  |
+|  | `fog_height` | float |  |
+|  | `bloom` | bool |  |
+|  | `bloom_intensity` | float |  |
+|  | `bloom_threshold` | float |  |
 | **PrefabInstance** | `prefab` | asset |  |
 |  | `saved_changes` | string |  |
 | **PrefabPart** | `root` | entity |  |
@@ -91,7 +107,8 @@ The table is generated from the engine (`component_types`). Types:
 
 ## Notes
 
-- **MeshRenderer** meshes: the built-in `builtin:cube`, `builtin:sphere`, `builtin:plane` and `builtin:cylinder`, or an OBJ file in the project. Textures are PNG files.
+- **MeshRenderer** meshes: the built-in `builtin:cube`, `builtin:sphere`, `builtin:plane` and `builtin:cylinder`, an OBJ file or a glTF model in the project. `material` names a material file; textures are PNG or JPEG files ([Materials, textures and models](../rendering/materials-and-models.md)).
+- **Light** `kind` is `Directional`, `Point` or `Spot`; **Environment** also sets the sky, fog and bloom ([Rendering overview](../rendering/overview.md#lights)).
 - **Collider** shapes follow the entity's position, rotation and scale; `layer` and `mask` choose what collides ([Layers](../physics/overview.md#layers)). **CharacterController** is moved by gameplay code ([Character controller](../physics/overview.md#character-controller)). See [Physics](../physics/overview.md).
 - **PrefabInstance** and **PrefabPart** link entities to their [prefab](../gameplay/prefabs.md). The editor and the commands write them; do not edit them by hand.
 - **Script** `properties` is a JSON object, as text, that overrides the script's `component` fields for this entity. See [ZovexScript](../zovexscript/overview.md).

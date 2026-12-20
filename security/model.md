@@ -6,7 +6,7 @@
 |---|---|
 | Commands | Every change goes through the command layer: permission check, schema validation, undo record, audit log entry |
 | MCP | Only the permissions the project grants; dangerous commands refused by default; every call audited ([Permissions and safety](../mcp/permissions.md)) |
-| Files | Paths stay inside the project; the project file and `.zovex\` cannot be written or deleted through asset commands, and `.zovex\` (audit log, bridge token) cannot be read through them, whatever the spelling or case of the path. Paths on other computers (`\\server\share\…`) are refused before Windows is asked for them (since 0.1.5) |
+| Files | Paths stay inside the project; the project file and hidden files and folders (`.zovex\`, `.git\`, `.mcp.json` and the like, since 0.1.7) cannot be written, deleted or moved through asset commands, and `.zovex\` (audit log, bridge token) cannot be read through them, whatever the spelling or case of the path. Paths on other computers (`\\server\share\…`) are refused before Windows is asked for them (since 0.1.5) |
 | Live editor bridge | Local connections only, random per-session token, at most 4 clients ([Live editor bridge](../mcp/live-editor.md)) |
 | ZovexScript | No network or process access, and no file access besides the [saved games](../gameplay/saved-games.md) of the game itself; instruction budget per call ([Limits and safety](../zovexscript/limits.md)) |
 | Script plugins | Sandboxed: only `log`, 1M instructions per call, `read` permission |

@@ -9,6 +9,9 @@ No license terms or prices have been published.
 **Which platforms are supported?**
 Windows x64. See [System requirements](../getting-started/system-requirements.md).
 
+**Which files can I bring in?**
+PNG and JPEG images, OBJ meshes and glTF 2.0 models (`.gltf`, `.glb`). FBX is not read. See [Materials, textures and models](../rendering/materials-and-models.md).
+
 **Does it support DLSS, FSR or XeSS?**
 Not yet. They are reported as unavailable until the official SDKs are integrated.
 

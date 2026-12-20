@@ -98,6 +98,11 @@ The table is generated from the engine's command registry (`zovex commands`).
 | `input_action_remove` | project.write |  | Removes an input action from the project. |
 | `save_list` | read |  | The saved games of this project (slots that save.write wrote) and, in play mode, the values the game keeps now. |
 | `save_delete` | project.write | yes | Deletes a saved game of this project (cannot be undone, so it is a dangerous command). |
+| `model_import` | project.write |  | Imports a glTF model (.gltf or .glb) of the project: a material file (.zxmat) per material, the images inside the model as files, and a prefab of its node tree next to the model whose meshes point into it (model.glb#mesh.primitive). Refuses to replace files unless `overwrite` is set. |
+| `material_create` | project.write |  | Writes a new material file (.zxmat), with `values` for the fields to set (see material_get). |
+| `material_get` | read |  | The fields of a material file, with the kind of each: color [r, g, b, a] in sRGB, a number with its range, a texture path (PNG or JPEG of the project, or "") with its role, true/false, or the alpha mode (opaque, mask, blend). |
+| `material_set` | project.write |  | Changes fields of a material file. Meshes using it change at once. |
+| `asset_move` | project.write |  | Moves or renames a file or folder of the project, and updates what refers to it: scenes, prefabs, materials, the open scene, the startup scene, and script strings that are exactly the path. Patterns of build.include and build.exclude are not changed. Undo does not move it back. |
 | `screenshot` | read |  | Renders the scene camera's view offscreen (or with the attached renderer) and returns it as a PNG image; optionally saves it under .zovex/screenshots. |
 | `render_info` | read |  | GPU, backend, driver, queried features (ray tracing, mesh shaders, ...), memory and last-frame statistics. |
 | `shader_compile` | build |  | Compiles an HLSL file in the project with the official DXC compiler to DXIL and/or SPIR-V. |

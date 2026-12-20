@@ -27,7 +27,7 @@ The **Scene view** shows the scene through the editor's camera ([Viewport naviga
 - **Tools:** Select (Q), Move (W), Rotate (E) and Scale (R). Every tool selects; the last three show handles at the selection. Handles follow the axes of the world (**Global**) or of the entity (**Local**).
 - **Snapping** uses the step chosen in the toolbar for movements, 15° for rotations and 0.25 for sizes.
 - The selection has an outline. Cameras and lights have icons that can be clicked.
-- **Buttons over the view:** 3D or 2D camera, markers of cameras and lights, hidden entities, **Lit** or **Unlit**, grid, handles, and the axes as the camera sees them. A click on an end of the axes looks along that axis.
+- **Buttons over the view:** 3D or 2D camera, markers of cameras and lights (with the cone of spot lights), hidden entities, **Lit** or **Unlit**, grid, handles, and the axes as the camera sees them. A click on an end of the axes looks along that axis.
 
 The **Game view** shows what the scene's active camera shows, as in a built game, in the free size or as 16:9, 16:10, 21:9, 4:3, 1:1 or 9:16. **Play** opens it ([Play mode](play-mode.md)).
 
@@ -63,9 +63,12 @@ The **Game view** shows what the scene's active camera shows, as in a built game
 ## Assets
 
 - **Select** a file to see its preview, kind and size; double-click opens scenes, text files and folders. The search goes over every folder.
-- The **+** and the **Assets** menu create a script, a scene file or a folder. An existing file is never replaced.
+- The **+** and the **Assets** menu create a script, a scene file, a material (since 0.1.7) or a folder. An existing file is never replaced.
+- **Rename or move…** (since 0.1.7) moves a file or a folder, and so does dragging a file onto a folder. Scenes, prefabs, material files, the scripts that name it by its path and the project's main scene follow. A file keeps its extension; the project file, hidden files and folders, `native\` and `plugins\` are not moved.
+- **Material files** (since 0.1.7) show their fields when selected: colors, numbers, maps (pick an image or drag one onto them), the alpha mode and the switches. Each change is saved to the file ([Material files](../rendering/materials-and-models.md#material-files)).
+- **glTF models** (since 0.1.7) are placed by dragging them into the Scene view. The first time, the model is imported: its materials, images and a prefab are written next to it ([Importing a model](../rendering/materials-and-models.md#importing-a-model)). Its details have **Place in the scene** and **Import again**.
 - **Drag** an image or a mesh onto an asset field of the inspector, a mesh into the Scene view (a new entity on the ground), or a script onto an entity in the hierarchy. A [prefab](../gameplay/prefabs.md) goes into the Scene view or the hierarchy, and an entity dragged from the hierarchy onto the Assets panel becomes one.
-- Previews exist for PNG images and OBJ meshes.
+- Previews exist for PNG and JPEG images, OBJ meshes, glTF models and material files (their base color).
 
 ## Game builds
 
@@ -110,7 +113,7 @@ Every change made in the editor is an engine command, just like a CLI or MCP cal
 
 - The Scene view and the Game view are tabs; they are not shown side by side.
 - Panels stay in the main window; they cannot float.
-- Files cannot be moved or renamed in the Assets panel.
+- Moving a file and changing a material file are not undo steps.
 - The settings over the Scene view, the tool and the hidden entities are not kept when the editor closes.
 - The script editor has no text selection and no search.
 - There is no support for screen readers.

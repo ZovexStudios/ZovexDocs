@@ -32,6 +32,8 @@ Set the profile in the project (`"resources": {"profile": "balanced"}`), from th
 
 One logical CPU is always left for the main loop.
 
+The quality step also sets the shadow map, the shadow cascades, bloom and FXAA ([Quality](../rendering/overview.md#quality)). `resources_info` reports them.
+
 ## Custom profile
 
 `custom` starts from `balanced` and overrides the fields you give. Values are clamped to safe ranges.

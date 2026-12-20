@@ -6,7 +6,7 @@ Zovex Engine is a modular game engine written from scratch in Rust by ZOVEX Stud
 **Zovex Engine is in private development and is not publicly available.** There is no public download, and no license terms are published. This documentation describes the engine as it exists in the internal builds. Pages say when a feature is not available.
 {% endhint %}
 
-These pages document **Zovex Engine 0.1.6**. Every page states the version a feature first appeared in ("Available since"), the supported platforms, and the known limitations.
+These pages document **Zovex Engine 0.1.7**. Every page states the version a feature first appeared in ("Available since"), the supported platforms, and the known limitations.
 
 ## Where to start
 
@@ -16,6 +16,7 @@ These pages document **Zovex Engine 0.1.6**. Every page states the version a fea
 | Create a project and press Play | [Your first project](getting-started/first-project.md) |
 | Learn the editor | [Editor overview](editor/overview.md) |
 | Write gameplay code | [Choosing a language](programming/overview.md): [ZovexScript](zovexscript/overview.md) or [Rust](programming/rust.md) |
+| Bring in models and make materials | [Materials, textures and models](rendering/materials-and-models.md) |
 | Use several scenes, prefabs, messages, gamepads and saved games | [Gameplay overview](gameplay/overview.md) |
 | Connect Claude Code or another MCP client | [MCP overview](mcp/overview.md) |
 | Ship a standalone game | [Build & Distribution overview](building/overview.md) |
@@ -26,7 +27,8 @@ These pages document **Zovex Engine 0.1.6**. Every page states the version a fea
 | Area | Status |
 |---|---|
 | Platform | Windows x64 (tested on Windows 11) |
-| Graphics | Direct3D 12 and Vulkan 1.3 |
+| Graphics | Direct3D 12 and Vulkan 1.3; metallic-roughness materials, cascaded shadows, point and spot lights, sky, fog, bloom, FXAA |
+| Content | glTF 2.0 models, OBJ meshes, PNG and JPEG images, material files; textures compressed for the GPU |
 | Projects | 2D and 3D |
 | Gameplay code | ZovexScript (statically typed, sandboxed); Rust native code (not sandboxed, loads only after you trust it) |
 | Gameplay | Several scenes, prefabs, messages between entities, input actions, gamepads, saved games; the same from both languages |

@@ -11,15 +11,67 @@
 
 `auto` picks a backend for you. Choose one per project (`render.backend`) or per run (`--backend dx12|vulkan`). Both backends render the same scenes, and the engine's tests compare their output on real hardware.
 
+## A frame
+
+Since 0.1.7 a frame is drawn in these steps:
+
+1. **Shadows:** the sun's shadow cascades.
+2. **Scene:** opaque meshes, the sky, see-through meshes from back to front, debug lines, then sprites, in high dynamic range.
+3. **Bloom:** a glow around the brightest light, when the scene and the quality step turn it on.
+4. **Tone mapping** with the exposure (ACES, Reinhard or none), then **FXAA** anti-aliasing when the quality step turns it on, the editor's overlay and the interface.
+
+Passes whose output nothing uses are left out, and transient resources share memory.
+
 ## Features
 
-- **Render graph:** passes are ordered automatically, unused passes are culled, and transient resources are aliased.
-- **Meshes:** the built-in cube, sphere, plane and cylinder, and OBJ files. Metallic/roughness parameters, emissive color, unlit mode and PNG textures.
-- **Sprites:** layers, pivot, tint and pixel-art filtering.
-- **Lights:** directional and point lights, a directional shadow map, and hemispheric ambient light from the scene's `Environment`.
-- **Post-processing:** tonemapping with exposure.
+- **Meshes:** the built-in cube, sphere, plane and cylinder, OBJ files and glTF 2.0 models ([Materials, textures and models](materials-and-models.md)).
+- **Surfaces:** metallic-roughness shading with base color, normal, metallic-roughness, occlusion and emissive maps; opaque, cut-out and see-through surfaces; double-sided and unlit surfaces. A [material file](materials-and-models.md#material-files) holds them, or the fields of `MeshRenderer` do.
+- **Textures:** PNG and JPEG images, with mipmaps, block compression and 8× anisotropic filtering, loaded in the background ([Textures](materials-and-models.md#textures)).
+- **Sprites:** layers, pivot, tint and pixel-art filtering. Sprite textures are not compressed.
+- **Lights:** the sun with cascaded shadows, point lights and spot lights ([Lights](#lights)).
+- **Environment:** ambient light, a sky, fog and bloom ([Environment](#environment)).
 - **Overlays:** debug lines and the editor UI.
 - **Tools:** screenshots (`screenshot` returns a PNG), per-pass GPU timings, draw-call and triangle counters.
+
+## Lights
+
+`Light` has a `kind`:
+
+| Kind | Light |
+|---|---|
+| `Directional` | The sun, shining along the entity's -Z. The first directional light of a scene is used; the others are not. With `shadows` on, it casts shadows in up to 4 cascades. |
+| `Point` | Light in every direction, up to `range`. |
+| `Spot` (since 0.1.7) | A cone along the entity's -Z, up to `range`. `angle` is the full angle of the cone in degrees, `inner_angle` the part that is fully lit; the light fades between them. |
+
+Point and spot lights fade with distance and reach zero at `range`. Up to 16 of them are drawn in a frame: those whose reach comes nearest to the camera. They cast no shadows. The editor shows the cone of a spot light in the Scene view.
+
+## Environment
+
+The first entity of a scene with an `Environment` component sets:
+
+| Fields | Meaning |
+|---|---|
+| `ambient_sky`, `ambient_ground`, `ambient_intensity` | Ambient light, from the sky color above to the ground color below |
+| `exposure` | Multiplies the light before tone mapping |
+| `sky`, `sky_zenith`, `sky_horizon`, `sky_ground` | A gradient sky with the sun's disc, in place of the camera's clear color (since 0.1.7) |
+| `fog`, `fog_color`, `fog_density`, `fog_start` | Fog that thickens with distance from `fog_start` (since 0.1.7) |
+| `fog_height_falloff`, `fog_height` | Above 0, the fog thins out with height above `fog_height` (since 0.1.7) |
+| `bloom`, `bloom_intensity`, `bloom_threshold` | A glow around light brighter than the threshold (since 0.1.7) |
+
+New 3D projects have an Environment with the sky on.
+
+## Quality
+
+The quality step of the [resource profile](../resources/profiles.md) sets the renderer:
+
+| Step | Shadows | Shadow map | Shadow distance | Cascades | Bloom | FXAA |
+|---|---|---|---|---|---|---|
+| 0 | off | 512 | 20 | 1 | off | off |
+| 1 | on | 1024 | 30 | 2 | off | on |
+| 2 | on | 2048 | 60 | 3 | on | on |
+| 3 | on | 4096 | 90 | 4 | on | on |
+
+Bloom is drawn only where the scene's Environment turns it on too. `resources_info` reports the settings in use.
 
 ## Cameras
 
@@ -39,6 +91,7 @@ The scene's active `Camera` is used in play mode and in games. The editor has it
 
 ## Limitations
 
-- No ray-traced rendering, global illumination, skinned meshes or particles.
-- Only the first directional light in a scene is used; point lights do not cast shadows.
-- Only PNG textures and OBJ meshes can be imported.
+- No ray-traced rendering, global illumination, image-based lighting, reflection probes, skinned meshes or particles.
+- No TAA or MSAA; FXAA is the only anti-aliasing.
+- Only the first directional light in a scene is used. Point and spot lights cast no shadows, and at most 16 of them are drawn at once.
+- glTF animation, skins and morph targets are not read ([Materials, textures and models](materials-and-models.md#limitations)).

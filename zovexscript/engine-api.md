@@ -78,15 +78,15 @@ Components, reached through `self.<Component>.<field>` and in the same way throu
 | `Transform` | `position: vec3`, `rotation: vec4`, `scale: vec3` |
 | `Parent` | `entity: entity` |
 | `Camera` | `projection: string`, `fov: float`, `ortho_height: float`, `near: float`, `far: float`, `active: bool`, `clear_color: vec4` |
-| `MeshRenderer` | `mesh: string`, `texture: string`, `color: vec4`, `metallic: float`, `roughness: float`, `emissive: vec4`, `unlit: bool`, `visible: bool` |
+| `MeshRenderer` | `mesh: string`, `material: string`, `texture: string`, `color: vec4`, `metallic: float`, `roughness: float`, `emissive: vec4`, `unlit: bool`, `visible: bool` |
 | `SpriteRenderer` | `texture: string`, `color: vec4`, `size: vec2`, `pivot: vec2`, `layer: int`, `pixel_art: bool`, `visible: bool` |
-| `Light` | `kind: string`, `color: vec4`, `intensity: float`, `range: float`, `shadows: bool` |
+| `Light` | `kind: string`, `color: vec4`, `intensity: float`, `range: float`, `shadows: bool`, `angle: float`, `inner_angle: float` |
 | `Script` | `path: string`, `enabled: bool`, `properties: string` |
 | `NativeBehaviour` | `module: string`, `behaviour: string`, `enabled: bool`, `properties: string` |
 | `RigidBody` | `body: string`, `mass: float`, `velocity: vec3`, `angular_velocity: vec3`, `gravity_scale: float`, `restitution: float`, `friction: float`, `linear_damping: float`, `angular_damping: float`, `lock_z: bool`, `lock_rotation: bool` |
 | `Collider` | `shape: string`, `half_extents: vec3`, `radius: float`, `height: float`, `trigger: bool`, `layer: int`, `mask: int` |
 | `CharacterController` | `height: float`, `radius: float`, `step_height: float`, `max_slope: float`, `layer: int`, `mask: int`, `grounded: bool` |
-| `Environment` | `ambient_sky: vec4`, `ambient_ground: vec4`, `ambient_intensity: float`, `exposure: float` |
+| `Environment` | `ambient_sky: vec4`, `ambient_ground: vec4`, `ambient_intensity: float`, `exposure: float`, `sky: bool`, `sky_zenith: vec4`, `sky_horizon: vec4`, `sky_ground: vec4`, `fog: bool`, `fog_color: vec4`, `fog_density: float`, `fog_start: float`, `fog_height_falloff: float`, `fog_height: float`, `bloom: bool`, `bloom_intensity: float`, `bloom_threshold: float` |
 | `PrefabInstance` | `prefab: string`, `saved_changes: string` |
 | `PrefabPart` | `root: entity`, `part: int` |
 <!-- generated:script-api:end -->

@@ -14,7 +14,7 @@ Or start `zovex_editor.exe` without arguments. The [Hub start screen](../editor/
 
 | Template | What you get |
 |---|---|
-| `3d` | A camera, a sun light, a ground plane, a spinning cube (ZovexScript), a bouncing ball (physics) and a point light |
+| `3d` | A camera, a sun light, a ground plane, a spinning cube (ZovexScript), a bouncing ball (physics), a point light and, since 0.1.7, an environment with a sky |
 | `2d` | An orthographic camera, ground tiles and a player sprite that moves with the arrow keys, WASD or a gamepad in play mode (and patrols without input) |
 | `empty` | A camera and a light |
 

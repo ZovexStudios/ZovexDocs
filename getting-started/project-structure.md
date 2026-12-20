@@ -9,11 +9,12 @@ MyGame\
   prefabs\*.zxprefab    prefabs (JSON, since 0.1.5)
   scripts\*.zescript    ZovexScript files
   native\               Rust crate of a Rust or mixed project (see Rust native code)
-  assets\               textures (PNG) and meshes (OBJ)
+  assets\               textures (PNG, JPEG), meshes (OBJ) and models (glTF)
+  materials\*.zxmat     material files (JSON, since 0.1.7)
   plugins\<id>\         plugins (see Plugins)
   tests\*.zxtest        game tests (see Test specs)
   .zovex\               engine-managed: audit log, live-editor bridge file, verified native libraries,
-                        saved games while the game runs from the project
+                        saved games while the game runs from the project, converted textures
 ```
 
 ## `project.zxproject`
