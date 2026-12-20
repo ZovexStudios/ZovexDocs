@@ -26,7 +26,7 @@ While a game runs, each frame goes through these steps:
 2. The input actions are read from the keyboard, the mouse and the gamepads.
 3. ZovexScript `on_update`, then Rust `on_update`.
 4. The messages sent until now: ZovexScript `on_message`, then Rust `on_message`.
-5. For each fixed step: ZovexScript `on_fixed_update`, Rust `on_fixed_update`, then physics.
+5. For each fixed step: ZovexScript `on_fixed_update`, Rust `on_fixed_update`, then physics and the [collision events](../physics/overview.md#collision-events) of that step, ZovexScript first.
 6. The game ends here when gameplay code asked for it.
 
 Both languages work on the same entities, so a value that one of them writes is what the other reads in its next callback.

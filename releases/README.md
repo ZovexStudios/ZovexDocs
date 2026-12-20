@@ -2,6 +2,7 @@
 
 | Version | Name | Date | Status |
 |---|---|---|---|
+| [0.1.6](v0.1.6.md) | Physics | 2026-12 | Internal pre-release |
 | [0.1.5](v0.1.5.md) | Gameplay Foundation | 2026-12 | Internal pre-release |
 | [0.1.4](v0.1.4.md) | Studio Experience | 2026-12 | Internal pre-release |
 | [0.1.3](v0.1.3.md) | Build & Distribution Foundation | 2026-12 | Internal pre-release |

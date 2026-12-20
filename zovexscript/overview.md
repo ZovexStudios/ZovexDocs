@@ -36,6 +36,8 @@ Attach it to an entity with a `Script` component: `path` = `scripts/rotator.zesc
 | `on_update(dt: float)` | Every frame while playing |
 | `on_message(name: string, value: float, from: entity)` | For every [message](../gameplay/messages.md) sent to the entity, after the updates of the frame (since 0.1.5) |
 | `on_fixed_update(dt: float)` | Every fixed physics step |
+| `on_collision_enter(other: entity, normal: vec3, speed: float)`, `on_collision_exit(other: entity)` | After the physics step in which a solid body began or stopped touching the entity (since 0.1.6, [Physics](../physics/overview.md#collision-events)) |
+| `on_trigger_enter(other: entity)`, `on_trigger_exit(other: entity)` | After the physics step in which the entity and a trigger began or stopped overlapping (since 0.1.6) |
 | `on_stop()` | When play mode stops, when the game goes on in another scene, or when the script is switched off or taken off the entity. Not when the entity itself is destroyed |
 
 ## Tools

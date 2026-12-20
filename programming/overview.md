@@ -50,7 +50,7 @@ ZovexScript and Rust work on the same entities in the same frame. While playing,
 
 1. ZovexScript `on_update`, then Rust `on_update`;
 2. the [messages](../gameplay/messages.md) sent until then: ZovexScript first, then Rust;
-3. for each fixed step: ZovexScript `on_fixed_update`, Rust `on_fixed_update`, then physics.
+3. for each fixed step: ZovexScript `on_fixed_update`, Rust `on_fixed_update`, then physics and its [collision events](../physics/overview.md#collision-events), ZovexScript first.
 
 Within each language, entities run in a fixed order. Both languages read and write the same components, so a value one of them writes is what the other reads in its next callback.
 

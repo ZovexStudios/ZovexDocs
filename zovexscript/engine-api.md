@@ -44,6 +44,14 @@ The list below is generated from the engine (`zovex call script_api`, or the `sc
 | `entity.send(entity, string, float) -> ()` | Sends a message: the scripts and behaviours of the entity get it in on_message(name, value, from). |
 | `physics.colliding(entity) -> bool` | True if the entity touched anything in the last physics step. |
 | `physics.apply_impulse(entity, vec3) -> ()` | Adds impulse / mass to a RigidBody's velocity. |
+| `physics.raycast(vec3, vec3, float, int) -> entity` | The first collider a ray hits (origin, direction, max distance, layer mask; -1 for all), or an invalid entity. Triggers and colliders the ray starts in are not hit. |
+| `physics.hit_point() -> vec3` | Where the last physics.raycast hit. |
+| `physics.hit_normal() -> vec3` | The surface normal where the last physics.raycast hit. |
+| `physics.hit_distance() -> float` | How far the last physics.raycast went; -1 when it hit nothing. |
+| `physics.overlap_sphere(vec3, float, int) -> [entity]` | Entities whose colliders (not triggers) overlap a sphere: center, radius, layer mask. |
+| `physics.overlap_box(vec3, vec3, int) -> [entity]` | Entities whose colliders (not triggers) overlap a box along the world axes: center, half extents, layer mask. |
+| `physics.move_character(entity, vec3) -> bool` | Moves an entity with a CharacterController (sliding along walls, climbing steps and slopes); true when it stands on the ground. |
+| `physics.layer(int) -> int` | The mask bit of a collision layer (0 to 31); add them up for a mask. |
 | `random.float() -> float` | Uniform random number in [0, 1). |
 | `random.range(float, float) -> float` | Uniform random number in [a, b). |
 | `save.set_bool(string, bool) -> ()` | Keeps a value for the saved game. |
@@ -75,8 +83,9 @@ Components, reached through `self.<Component>.<field>` and in the same way throu
 | `Light` | `kind: string`, `color: vec4`, `intensity: float`, `range: float`, `shadows: bool` |
 | `Script` | `path: string`, `enabled: bool`, `properties: string` |
 | `NativeBehaviour` | `module: string`, `behaviour: string`, `enabled: bool`, `properties: string` |
-| `RigidBody` | `body: string`, `mass: float`, `velocity: vec3`, `gravity_scale: float`, `restitution: float`, `friction: float`, `lock_z: bool` |
-| `Collider` | `shape: string`, `half_extents: vec3`, `radius: float`, `trigger: bool` |
+| `RigidBody` | `body: string`, `mass: float`, `velocity: vec3`, `angular_velocity: vec3`, `gravity_scale: float`, `restitution: float`, `friction: float`, `linear_damping: float`, `angular_damping: float`, `lock_z: bool`, `lock_rotation: bool` |
+| `Collider` | `shape: string`, `half_extents: vec3`, `radius: float`, `height: float`, `trigger: bool`, `layer: int`, `mask: int` |
+| `CharacterController` | `height: float`, `radius: float`, `step_height: float`, `max_slope: float`, `layer: int`, `mask: int`, `grounded: bool` |
 | `Environment` | `ambient_sky: vec4`, `ambient_ground: vec4`, `ambient_intensity: float`, `exposure: float` |
 | `PrefabInstance` | `prefab: string`, `saved_changes: string` |
 | `PrefabPart` | `root: entity`, `part: int` |

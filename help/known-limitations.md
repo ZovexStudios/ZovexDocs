@@ -1,6 +1,6 @@
 # Known limitations
 
-As of Zovex Engine 0.1.5:
+As of Zovex Engine 0.1.6:
 
 | Area | Limitation |
 |---|---|
@@ -8,7 +8,7 @@ As of Zovex Engine 0.1.5:
 | Platforms | Windows x64 only; tested on one GPU model (RTX 4060 Laptop) |
 | Rendering | No ray-traced passes, global illumination, skinned meshes or particles; one directional light; no point-light shadows |
 | Upscalers | NVIDIA DLSS, AMD FSR and Intel XeSS unavailable (SDKs not integrated) |
-| Physics | Axis-aligned boxes and spheres only; no continuous collision detection, joints or mesh colliders |
+| Physics | No continuous collision detection, joints, mesh or convex colliders, or sleeping; the character controller does not ride moving platforms ([Physics](../physics/overview.md#limitations)) |
 | Systems | No audio, animation or networking |
 | Assets | PNG textures and OBJ meshes only |
 | Gameplay | Prefabs do not contain other prefabs; a message carries a name and one number; a scene loads in one go; gamepads through XInput only; saved games are neither encrypted nor signed ([Gameplay overview](../gameplay/overview.md)) |

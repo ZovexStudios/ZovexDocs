@@ -102,6 +102,7 @@
 ## Releases
 
 * [Releases](releases/README.md)
+* [0.1.6 — Physics](releases/v0.1.6.md)
 * [0.1.5 — Gameplay Foundation](releases/v0.1.5.md)
 * [0.1.4 — Studio Experience](releases/v0.1.4.md)
 * [0.1.3 — Build & Distribution Foundation](releases/v0.1.3.md)

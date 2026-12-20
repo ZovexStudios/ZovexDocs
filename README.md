@@ -6,7 +6,7 @@ Zovex Engine is a modular game engine written from scratch in Rust by ZOVEX Stud
 **Zovex Engine is in private development and is not publicly available.** There is no public download, and no license terms are published. This documentation describes the engine as it exists in the internal builds. Pages say when a feature is not available.
 {% endhint %}
 
-These pages document **Zovex Engine 0.1.5**. Every page states the version a feature first appeared in ("Available since"), the supported platforms, and the known limitations.
+These pages document **Zovex Engine 0.1.6**. Every page states the version a feature first appeared in ("Available since"), the supported platforms, and the known limitations.
 
 ## Where to start
 

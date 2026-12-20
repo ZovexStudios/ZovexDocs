@@ -57,14 +57,28 @@ The table is generated from the engine (`component_types`). Types:
 | **RigidBody** | `body` | enum | `Dynamic`, `Static`, `Kinematic` |
 |  | `mass` | float |  |
 |  | `velocity` | vec3 |  |
+|  | `angular_velocity` | vec3 |  |
 |  | `gravity_scale` | float |  |
 |  | `restitution` | float |  |
 |  | `friction` | float |  |
+|  | `linear_damping` | float |  |
+|  | `angular_damping` | float |  |
 |  | `lock_z` | bool |  |
-| **Collider** | `shape` | enum | `Box`, `Sphere` |
+|  | `lock_rotation` | bool |  |
+| **Collider** | `shape` | enum | `Box`, `Sphere`, `Capsule` |
 |  | `half_extents` | vec3 |  |
 |  | `radius` | float |  |
+|  | `height` | float |  |
 |  | `trigger` | bool |  |
+|  | `layer` | int |  |
+|  | `mask` | int |  |
+| **CharacterController** | `height` | float |  |
+|  | `radius` | float |  |
+|  | `step_height` | float |  |
+|  | `max_slope` | float |  |
+|  | `layer` | int |  |
+|  | `mask` | int |  |
+|  | `grounded` | bool |  |
 | **Environment** | `ambient_sky` | color |  |
 |  | `ambient_ground` | color |  |
 |  | `ambient_intensity` | float |  |
@@ -78,6 +92,6 @@ The table is generated from the engine (`component_types`). Types:
 ## Notes
 
 - **MeshRenderer** meshes: the built-in `builtin:cube`, `builtin:sphere`, `builtin:plane` and `builtin:cylinder`, or an OBJ file in the project. Textures are PNG files.
-- **Collider** box shapes ignore rotation (axis-aligned). See [Physics](../physics/overview.md).
+- **Collider** shapes follow the entity's position, rotation and scale; `layer` and `mask` choose what collides ([Layers](../physics/overview.md#layers)). **CharacterController** is moved by gameplay code ([Character controller](../physics/overview.md#character-controller)). See [Physics](../physics/overview.md).
 - **PrefabInstance** and **PrefabPart** link entities to their [prefab](../gameplay/prefabs.md). The editor and the commands write them; do not edit them by hand.
 - **Script** `properties` is a JSON object, as text, that overrides the script's `component` fields for this entity. See [ZovexScript](../zovexscript/overview.md).

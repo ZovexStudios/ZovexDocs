@@ -107,6 +107,8 @@ The table is generated from the engine's command registry (`zovex commands`).
 | `script_errors` | read |  | Recent script compile and runtime errors (with locations). |
 | `script_api` | read |  | Host functions and components available to scripts. |
 | `physics_info` | read |  | Gravity, step count and the contacts of the last physics step. |
+| `physics_raycast` | read |  | The first collider (not a trigger) that a ray hits: entity, point, normal and distance. A ray does not hit a collider it starts in. |
+| `physics_overlap` | read |  | Entities whose colliders (not triggers) overlap a sphere (radius) or a box along the world axes (half_extents). |
 | `physics_set_gravity` | editor |  | Sets the gravity vector. |
 | `native_status` | read |  | Native Rust code: language, SDK and ABI versions, toolchain, module state (loaded, not_built, untrusted, no_native_code), artifact hash and trust, behaviours and their fields, instances, errors and callback timings. Native code is not sandboxed. |
 | `native_reload` | project.write | yes | Loads the project's built native module again (edit mode only). The library must be trusted on this machine; it loads code, so it is a dangerous command. On failure the loaded module stays. |

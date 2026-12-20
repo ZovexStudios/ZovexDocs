@@ -52,7 +52,7 @@ A Rust or mixed game records its module like this:
 
 ```json
 "native": { "module": "mygame_native", "path": "native/mygame_native.dll", "size": 146944,
-            "sha256": "…", "abi": "1.2", "sdk_version": "0.1.5", "signed": false }
+            "sha256": "…", "abi": "1.3", "sdk_version": "0.1.6", "signed": false }
 ```
 
 At start the game compares the package manifest with the hash in `build.json`, loads only native libraries listed there with a matching SHA-256, and does not start if anything is missing or different. A Shipping game shows the reason in a message box.

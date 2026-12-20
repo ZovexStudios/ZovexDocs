@@ -1,6 +1,6 @@
 # Rust native code
 
-> **Available since:** 0.1.2 · **Platforms:** Windows x64 · game module ABI 1.2 · Rust SDK 0.1.5
+> **Available since:** 0.1.2 · **Platforms:** Windows x64 · game module ABI 1.3 · Rust SDK 0.1.6
 
 Rust and mixed projects contain a Rust crate in `native\`. It is built into a DLL (a *native module*) that the engine loads, after you trust it. Its gameplay code is written as **behaviours**: Rust types attached to entities with a `NativeBehaviour` component.
 
@@ -54,14 +54,14 @@ The SDK copy belongs to the project. **Project → Native** shows the engine's S
 
 ## Versions
 
-| Version | In 0.1.5 | Meaning |
+| Version | In 0.1.6 | Meaning |
 |---|---|---|
-| Engine | 0.1.5 | The Zovex Engine release |
-| Rust SDK | 0.1.5 | The engine release the SDK came with |
-| Game module ABI | 1.2 | The binary interface between the engine and a native module. It changes only when that interface changes, not with every engine release. |
+| Engine | 0.1.6 | The Zovex Engine release |
+| Rust SDK | 0.1.6 | The engine release the SDK came with |
+| Game module ABI | 1.3 | The binary interface between the engine and a native module. It changes only when that interface changes, not with every engine release. |
 
-- **Loading:** whether a built module loads depends only on the ABI version. The major versions must match, and the module's minor version must not be newer than the engine's. Engine 0.1.5 (ABI 1.2) loads modules built for ABI 1.0, 1.1 and 1.2. Engines 0.1.2 to 0.1.4 refuse modules built for ABI 1.2.
-- **Projects:** a project keeps the SDK copy it was created with. The engine does not update it. To move a project to a newer SDK, replace `native\sdk\` with the `sdk\` folder of the release and build again. What 0.1.5 added needs its SDK: component fields, scenes, prefabs, messages, input actions, gamepads and saved games.
+- **Loading:** whether a built module loads depends only on the ABI version. The major versions must match, and the module's minor version must not be newer than the engine's. Engine 0.1.6 (ABI 1.3) loads modules built for ABI 1.0 to 1.3. Engines 0.1.2 to 0.1.4 refuse modules built for ABI 1.2, and engines 0.1.2 to 0.1.5 refuse those built for ABI 1.3.
+- **Projects:** a project keeps the SDK copy it was created with. The engine does not update it. To move a project to a newer SDK, replace `native\sdk\` with the `sdk\` folder of the release and build again. What 0.1.5 added needs its SDK or a newer one: component fields, scenes, prefabs, messages, input actions, gamepads and saved games. What 0.1.6 added needs its SDK: collision callbacks, rays, overlaps and the character controller.
 - **Checking:** `zovex native compat` compares the project's SDK copy with the engine:
 
 ```powershell
@@ -70,14 +70,14 @@ zovex native compat --project C:\Games\MyRustGame
 
 ```json
 {
-  "engine": "0.1.5",
-  "engine_sdk": "0.1.5",
-  "engine_abi": "1.2",
+  "engine": "0.1.6",
+  "engine_sdk": "0.1.6",
+  "engine_abi": "1.3",
   "project_sdk": "0.1.2",
   "project_abi": "1.0",
   "verdict": "compatible_older_sdk",
   "loads": true,
-  "note": "SDK 0.1.2 is older than this engine's 0.1.5: modules load; newer SDK API needs an updated copy"
+  "note": "SDK 0.1.2 is older than this engine's 0.1.6: modules load; newer SDK API needs an updated copy"
 }
 ```
 
@@ -142,11 +142,14 @@ Unknown keys and values of the wrong type are reported, and the default is used.
 | `on_update(ctx, entity, dt)` | Every frame while playing |
 | `on_message(ctx, entity, message)` | For every [message](../gameplay/messages.md) sent to the entity, after the updates of the frame (since 0.1.5) |
 | `on_fixed_update(ctx, entity, dt)` | Every fixed step while playing (before physics) |
+| `on_collision_enter(ctx, entity, collision)` | After the physics step in which a solid body began to touch the entity. `Collision` has `other`, `normal` and `speed` (since 0.1.6, [Physics](../physics/overview.md#collision-events)) |
+| `on_collision_exit(ctx, entity, other)` | When that touch ended, or the other entity was destroyed (since 0.1.6) |
+| `on_trigger_enter(ctx, entity, other)`, `on_trigger_exit(ctx, entity, other)` | When the entity and a trigger began or stopped overlapping (since 0.1.6) |
 | `on_stop(ctx, entity)` | Once, when play stops, the game goes on in another scene, or the component is disabled, removed or changed. Not called when the entity itself was destroyed. |
 
 The instance is dropped after `on_stop`. Pause stops all callbacks. Stop restores the scene as it was before Play, as for ZovexScript.
 
-Only `create` must be written. Since SDK 0.1.3 (ABI 1.1), a callback you leave out answers "not implemented", and the engine stops calling it for that behaviour, so unused callbacks cost nothing. Modules built with an older SDK (ABI 1.0) get every callback, as before.
+Only `create` must be written. Since SDK 0.1.3 (ABI 1.1), a callback you leave out answers "not implemented", and the engine stops calling it for that behaviour, so unused callbacks cost nothing. Modules built with an older SDK (ABI 1.0) get every callback, as before. Modules built for ABI 1.2 or older get no collision callbacks.
 
 ## Errors and panics
 
@@ -176,7 +179,7 @@ Every callback receives a `Context`. It is valid only during that callback; the 
 | [Scenes](../gameplay/scenes.md) and [prefabs](../gameplay/prefabs.md) (since 0.1.5) | `load_scene`, `current_scene`, `quit`, `spawn_prefab` |
 | [Messages](../gameplay/messages.md) (since 0.1.5) | `send`, `send_all` |
 | [Saved games](../gameplay/saved-games.md) (since 0.1.5) | `save_set`, `save_get`, `save_has`, `save_remove`, `save_clear`, `save_write`, `save_read`, `save_exists`, `save_delete` |
-| Physics (with the physics module) | `velocity`, `set_velocity`, `apply_impulse`, `is_colliding`, `gravity`, `set_gravity` |
+| Physics (with the physics module) | `velocity`, `set_velocity`, `apply_impulse`, `is_colliding`, `gravity`, `set_gravity`; since 0.1.6 `raycast`, `overlap_sphere`, `overlap_box` and `move_character` ([Physics](../physics/overview.md#queries)) |
 
 Entities are handles that can go stale: once an entity is destroyed, calls with its handle return `NotFound`, never another entity's data. Positions, rotations and scales must be finite numbers.
 

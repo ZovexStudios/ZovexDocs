@@ -11,5 +11,7 @@
 | A gamepad does nothing | It needs XInput ([Gamepads](../gameplay/input.md#gamepads)), and in the editor the Game view has to be in front. **Project → Input** shows how many gamepads are connected and the values of the actions. |
 | `the project has no input action '…'` | Add the action in **Project → Input**, or use one of the names in the message. Projects from before 0.1.5 have none. |
 | A script with its own function `on_message` no longer compiles since 0.1.5 | The name belongs to a callback now and needs the parameters of [messages](../gameplay/messages.md). Rename your own function. |
+| A script with its own function `on_collision_enter`, `on_collision_exit`, `on_trigger_enter` or `on_trigger_exit` no longer compiles since 0.1.6 | These names belong to the [collision events](../physics/overview.md#collision-events) now. Rename your own function. |
+| Bodies roll or tumble since 0.1.6 | Dynamic bodies turn now. Set `lock_rotation` on the `RigidBody` of bodies that must stay upright ([Physics](../physics/overview.md#components)). |
 | Editor preferences were reset | The file was invalid and was kept as `editor_preferences.json.corrupt`. See [Preferences](../editor/preferences.md). |
 | The camera keeps moving or the cursor is hidden | Release the right mouse button, or switch to another window and back; focus loss always stops the camera. |
