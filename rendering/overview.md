@@ -91,7 +91,7 @@ The scene's active `Camera` is used in play mode and in games. The editor has it
 
 ## Limitations
 
-- No ray-traced rendering, global illumination, image-based lighting, reflection probes, skinned meshes or particles.
+- No ray-traced rendering, global illumination, image-based lighting or reflection probes.
 - No TAA or MSAA; FXAA is the only anti-aliasing.
 - Only the first directional light in a scene is used. Point and spot lights cast no shadows, and at most 16 of them are drawn at once.
-- glTF animation, skins and morph targets are not read ([Materials, textures and models](materials-and-models.md#limitations)).
+- The morph targets, cameras and lights of glTF files are not read ([Materials, textures and models](materials-and-models.md#limitations)).

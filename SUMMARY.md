@@ -57,6 +57,8 @@
 * [Saved games](gameplay/saved-games.md)
 * [Audio](gameplay/audio.md)
 * [Game UI](gameplay/game-ui.md)
+* [Animation](gameplay/animation.md)
+* [Sprite sheets, tile maps and particles](gameplay/2d.md)
 
 ## Resources
 
@@ -105,6 +107,7 @@
 ## Releases
 
 * [Releases](releases/README.md)
+* [0.1.9 — Animation and 2D](releases/v0.1.9.md)
 * [0.1.8 — Audio and Game UI](releases/v0.1.8.md)
 * [0.1.7 — Content and Rendering](releases/v0.1.7.md)
 * [0.1.6 — Physics](releases/v0.1.6.md)

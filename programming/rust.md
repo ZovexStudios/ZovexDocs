@@ -1,6 +1,6 @@
 # Rust native code
 
-> **Available since:** 0.1.2 · **Platforms:** Windows x64 · game module ABI 1.4 · Rust SDK 0.1.8
+> **Available since:** 0.1.2 · **Platforms:** Windows x64 · game module ABI 1.5 · Rust SDK 0.1.9
 
 Rust and mixed projects contain a Rust crate in `native\`. It is built into a DLL (a *native module*) that the engine loads, after you trust it. Its gameplay code is written as **behaviours**: Rust types attached to entities with a `NativeBehaviour` component.
 
@@ -54,14 +54,14 @@ The SDK copy belongs to the project. **Project → Native** shows the engine's S
 
 ## Versions
 
-| Version | In 0.1.8 | Meaning |
+| Version | In 0.1.9 | Meaning |
 |---|---|---|
-| Engine | 0.1.8 | The Zovex Engine release |
-| Rust SDK | 0.1.8 | The engine release the SDK came with |
-| Game module ABI | 1.4 | The binary interface between the engine and a native module. It changes only when that interface changes, not with every engine release. |
+| Engine | 0.1.9 | The Zovex Engine release |
+| Rust SDK | 0.1.9 | The engine release the SDK came with |
+| Game module ABI | 1.5 | The binary interface between the engine and a native module. It changes only when that interface changes, not with every engine release. |
 
-- **Loading:** whether a built module loads depends only on the ABI version. The major versions must match, and the module's minor version must not be newer than the engine's. Engine 0.1.8 (ABI 1.4) loads modules built for ABI 1.0 to 1.4. Older engines refuse newer modules: 0.1.6 and 0.1.7 load up to ABI 1.3, 0.1.5 up to 1.2, 0.1.3 and 0.1.4 up to 1.1.
-- **Projects:** a project keeps the SDK copy it was created with. The engine does not update it. To move a project to a newer SDK, replace `native\sdk\` with the `sdk\` folder of the release and build again. What 0.1.5 added needs its SDK or a newer one: component fields, scenes, prefabs, messages, input actions, gamepads and saved games. What 0.1.6 added needs its SDK or a newer one: collision callbacks, rays, overlaps and the character controller. What 0.1.8 added needs its SDK: [sound](../gameplay/audio.md) and the buttons of the [game UI](../gameplay/game-ui.md). Everything else about materials, sounds and the interface are component fields ([Component fields](#component-fields)).
+- **Loading:** whether a built module loads depends only on the ABI version. The major versions must match, and the module's minor version must not be newer than the engine's. Engine 0.1.9 (ABI 1.5) loads modules built for ABI 1.0 to 1.5. Older engines refuse newer modules: 0.1.8 loads up to ABI 1.4, 0.1.6 and 0.1.7 load up to ABI 1.3, 0.1.5 up to 1.2, 0.1.3 and 0.1.4 up to 1.1.
+- **Projects:** a project keeps the SDK copy it was created with. The engine does not update it. To move a project to a newer SDK, replace `native\sdk\` with the `sdk\` folder of the release and build again. What 0.1.5 added needs its SDK or a newer one: component fields, scenes, prefabs, messages, input actions, gamepads and saved games. What 0.1.6 added needs its SDK or a newer one: collision callbacks, rays, overlaps and the character controller. What 0.1.8 added needs its SDK or a newer one: [sound](../gameplay/audio.md) and the buttons of the [game UI](../gameplay/game-ui.md). What 0.1.9 added needs its SDK: [animators](../gameplay/animation.md), and [tile maps and particles](../gameplay/2d.md). Everything else about materials, sounds and the interface are component fields ([Component fields](#component-fields)).
 - **Checking:** `zovex native compat` compares the project's SDK copy with the engine:
 
 ```powershell
@@ -70,14 +70,14 @@ zovex native compat --project C:\Games\MyRustGame
 
 ```json
 {
-  "engine": "0.1.8",
-  "engine_sdk": "0.1.8",
-  "engine_abi": "1.4",
+  "engine": "0.1.9",
+  "engine_sdk": "0.1.9",
+  "engine_abi": "1.5",
   "project_sdk": "0.1.2",
   "project_abi": "1.0",
   "verdict": "compatible_older_sdk",
   "loads": true,
-  "note": "SDK 0.1.2 is older than this engine's 0.1.8: modules load; newer SDK API needs an updated copy"
+  "note": "SDK 0.1.2 is older than this engine's 0.1.9: modules load; newer SDK API needs an updated copy"
 }
 ```
 
@@ -181,6 +181,8 @@ Every callback receives a `Context`. It is valid only during that callback; the 
 | [Saved games](../gameplay/saved-games.md) (since 0.1.5) | `save_set`, `save_get`, `save_has`, `save_remove`, `save_clear`, `save_write`, `save_read`, `save_exists`, `save_delete` |
 | [Sound](../gameplay/audio.md) (since 0.1.8, with the audio module) | `play_audio`, `stop_audio`, `audio_playing`, `play_sound`, `play_sound_at`, `bus_volume`, `set_bus_volume` |
 | [Buttons of the interface](../gameplay/game-ui.md) (since 0.1.8, with the ui module) | `focus_button`, `focused_button`, `hovered_button` |
+| [Animators](../gameplay/animation.md) (since 0.1.9) | `play_animation`, `stop_animation`, `animation`, `set_animation_float`, `set_animation_bool`, `trigger_animation`, `animation_value` |
+| [Tile maps and particles](../gameplay/2d.md) (since 0.1.9) | `tile`, `set_tile`, `tile_at`, `tile_center`, `emit_particles`, `clear_particles`, `particle_count` |
 | Physics (with the physics module) | `velocity`, `set_velocity`, `apply_impulse`, `is_colliding`, `gravity`, `set_gravity`; since 0.1.6 `raycast`, `overlap_sphere`, `overlap_box` and `move_character` ([Physics](../physics/overview.md#queries)) |
 
 Entities are handles that can go stale: once an entity is destroyed, calls with its handle return `NotFound`, never another entity's data. Positions, rotations and scales must be finite numbers.

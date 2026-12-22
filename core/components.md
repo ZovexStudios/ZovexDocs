@@ -43,6 +43,39 @@ The table is generated from the engine (`component_types`). Types:
 |  | `layer` | int |  |
 |  | `pixel_art` | bool |  |
 |  | `visible` | bool |  |
+| **Tilemap** | `sheet` | asset |  |
+|  | `cell_size` | vec2 |  |
+|  | `tiles` | string |  |
+|  | `color` | color |  |
+|  | `layer` | int |  |
+|  | `pixel_art` | bool |  |
+|  | `visible` | bool |  |
+|  | `collision` | bool |  |
+|  | `collision_layer` | int |  |
+| **ParticleEmitter** | `texture` | asset |  |
+|  | `emitting` | bool |  |
+|  | `rate` | float |  |
+|  | `burst` | int |  |
+|  | `looping` | bool |  |
+|  | `duration` | float |  |
+|  | `max` | int |  |
+|  | `lifetime` | vec2 |  |
+|  | `speed` | vec2 |  |
+|  | `spread` | float |  |
+|  | `area` | vec3 |  |
+|  | `gravity` | vec3 |  |
+|  | `drag` | float |  |
+|  | `size` | vec2 |  |
+|  | `end_size` | float |  |
+|  | `color` | color |  |
+|  | `end_color` | color |  |
+|  | `angle` | vec2 |  |
+|  | `spin` | vec2 |  |
+|  | `additive` | bool |  |
+|  | `local` | bool |  |
+|  | `flat` | bool |  |
+|  | `layer` | int |  |
+|  | `visible` | bool |  |
 | **Light** | `kind` | enum | `Directional`, `Point`, `Spot` |
 |  | `color` | color |  |
 |  | `intensity` | float |  |
@@ -82,6 +115,11 @@ The table is generated from the engine (`component_types`). Types:
 |  | `layer` | int |  |
 |  | `mask` | int |  |
 |  | `grounded` | bool |  |
+| **Animator** | `controller` | asset |  |
+|  | `clip` | asset |  |
+|  | `speed` | float |  |
+|  | `looping` | bool |  |
+|  | `play_on_start` | bool |  |
 | **AudioSource** | `clip` | asset |  |
 |  | `bus` | string |  |
 |  | `volume` | float |  |
@@ -157,5 +195,7 @@ The table is generated from the engine (`component_types`). Types:
 - **Collider** shapes follow the entity's position, rotation and scale; `layer` and `mask` choose what collides ([Layers](../physics/overview.md#layers)). **CharacterController** is moved by gameplay code ([Character controller](../physics/overview.md#character-controller)). See [Physics](../physics/overview.md).
 - **AudioSource** plays a sound and **AudioListener** hears the ones with a place in the world ([Audio](../gameplay/audio.md)).
 - **UiCanvas**, **UiElement**, **UiLayout**, **UiText**, **UiImage** and **UiButton** make the interface of the game ([Game UI](../gameplay/game-ui.md)).
+- **Animator** plays clips and state machines ([Animation](../gameplay/animation.md)).
+- **Tilemap** and **ParticleEmitter** draw tiles and particles ([Sprite sheets, tile maps and particles](../gameplay/2d.md)).
 - **PrefabInstance** and **PrefabPart** link entities to their [prefab](../gameplay/prefabs.md). The editor and the commands write them; do not edit them by hand.
 - **Script** `properties` is a JSON object, as text, that overrides the script's `component` fields for this entity. See [ZovexScript](../zovexscript/overview.md).

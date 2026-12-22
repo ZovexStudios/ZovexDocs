@@ -71,7 +71,7 @@ How an image is used decides how it is stored for the GPU:
 | Color | `MeshRenderer.texture`, base color and emissive maps | BC7, sRGB |
 | Data | metallic-roughness and occlusion maps | BC7, linear |
 | Normal | normal maps | BC5 |
-| Exact | `SpriteRenderer.texture` | uncompressed RGBA8, sRGB |
+| Exact | sprites, sprite sheets, particles and pictures of the game UI | uncompressed RGBA8, sRGB |
 
 - Every texture has mipmaps. Block compression needs a width and a height that are multiples of 4; other images stay uncompressed. A compressed texture is close to its image, but not identical to it.
 - PNG and JPEG (baseline and progressive) images are read.
@@ -84,7 +84,7 @@ How an image is used decides how it is stored for the GPU:
 `.gltf` and `.glb` files (glTF 2.0) are read by the engine's own reader.
 
 - `mesh` names one part of a model, as `models/robot.glb#2.0` (primitive 0 of mesh 2), or the whole model, as `models/robot.glb`: every mesh of its default scene, placed by its nodes and merged into one mesh.
-- **Read:** positions, normals, texture coordinates, tangents (made when missing), the node tree, materials (with `KHR_materials_emissive_strength` and `KHR_materials_unlit`) and images (PNG or JPEG, in files or embedded).
+- **Read:** positions, normals, texture coordinates, tangents (made when missing), the node tree, skeletons and animations (since 0.1.9, [Animation](../gameplay/animation.md)), materials (with `KHR_materials_emissive_strength` and `KHR_materials_unlit`) and images (PNG or JPEG, in files or embedded).
 - **Buffers** come from the `.glb` file, from `data:` URIs or from files next to the model in the project. Web addresses are refused.
 - **Refused with a message:** files that need an extension (Draco compression, for example), sparse accessors, primitives other than triangles, and data that runs past its buffers.
 - **Warnings:** a second set of texture coordinates and `KHR_texture_transform` are not used.
@@ -94,7 +94,7 @@ How an image is used decides how it is stored for the GPU:
 `model_import` turns a model into files of the project:
 
 - a material file for each of its materials, and its embedded images as image files, in a folder named after the model;
-- a prefab next to the model with its node tree: every node with a mesh gets a `MeshRenderer` with its part of the model and its material.
+- a prefab next to the model with its node tree: every node with a mesh gets a `MeshRenderer` with its part of the model and its material. A model with a skeleton or animations also gets an `Animator` with its first clip (since 0.1.9).
 
 ```powershell
 zovex call model_import '{"path": "models/robot.glb"}' --project C:\Games\MyGame
@@ -108,7 +108,7 @@ A build packs the material files that scenes, prefabs and scripts name, with the
 
 ## Limitations
 
-- glTF: no animation, skins, morph targets, cameras or lights; one set of texture coordinates; `KHR_texture_transform` is not applied; no Draco, meshopt or KTX2 compression.
+- glTF: no morph targets, cameras or lights; one set of texture coordinates; `KHR_texture_transform` is not applied; no Draco, meshopt or KTX2 compression.
 - FBX files are not read.
 - Images whose width or height is not a multiple of 4 are not compressed.
 - In the editor, moving a file and changing a material file are not undo steps.

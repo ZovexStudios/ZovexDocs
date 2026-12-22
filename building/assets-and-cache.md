@@ -9,10 +9,12 @@ A build packs what the game needs, not the whole project folder. It starts at th
 - `MeshRenderer.mesh`, `MeshRenderer.material` and `MeshRenderer.texture`;
 - `SpriteRenderer.texture`;
 - `AudioSource.clip`, `UiImage.texture` and `UiText.font` (since 0.1.8);
+- `Animator.controller`, `Animator.clip`, `Tilemap.sheet` and `ParticleEmitter.texture` (since 0.1.9);
+- the models, clips and sheets of state machines, and the images of sprite sheets (since 0.1.9);
 - the textures of material files, and the buffer files of `.gltf` models (since 0.1.7);
 - `Script.path`, with every file the script imports;
 - prefabs, with everything their entities use (since 0.1.5);
-- scenes, prefabs, textures and meshes that a script names by their whole path, as in `scene.load("scenes/level2.zxscene")` (since 0.1.5), models and material files (since 0.1.7), and sounds and fonts (since 0.1.8);
+- scenes, prefabs, textures and meshes that a script names by their whole path, as in `scene.load("scenes/level2.zxscene")` (since 0.1.5), models and material files (since 0.1.7), sounds and fonts (since 0.1.8), and state machines and sprite sheets (since 0.1.9);
 - the native module that `NativeBehaviour` components use.
 
 Files reached this way, plus what the project's `build.include` adds ([Building a game](game-builds.md#project-settings-for-builds)), go into the package. Every other project file is listed as unused and not packed. A file a scene names that does not exist stops the build, with the scene that names it.
@@ -32,12 +34,13 @@ Every asset is checked before it is packed:
 - OBJ meshes parse, and glTF models load with their meshes and materials;
 - material files parse;
 - WAV sounds and font files can be read (since 0.1.8);
+- state machines and sprite sheets can be read and fit together (since 0.1.9);
 - the project file parses;
 - scripts compile to verified bytecode ([Packages and build.json](packages.md#script-bytecode)).
 
 A file that fails a check stops the build, and the message names the file.
 
-Since 0.1.7 textures are packed in the form the GPU reads, not as their images: one file for each use of an image (`color`, `data` for metallic-roughness and occlusion maps, `normal`, or `exact` for sprites and the pictures of the [game UI](../gameplay/game-ui.md)), with mipmaps and, when the size allows, block compression ([Textures](../rendering/materials-and-models.md#textures)). It is packed as `<image>.<use>.zxtex`, for example `textures/bark.png.color.zxtex`, and the game reads it where a scene names `textures/bark.png`. Textures that only scripts or `build.include` name are converted as `color` and as `exact`, because their use is not known. The other files, sounds and fonts among them, are packed unchanged. Animation is planned for a later version.
+Since 0.1.7 textures are packed in the form the GPU reads, not as their images: one file for each use of an image (`color`, `data` for metallic-roughness and occlusion maps, `normal`, or `exact` for sprites, sprite sheets, particles and the pictures of the [game UI](../gameplay/game-ui.md)), with mipmaps and, when the size allows, block compression ([Textures](../rendering/materials-and-models.md#textures)). It is packed as `<image>.<use>.zxtex`, for example `textures/bark.png.color.zxtex`, and the game reads it where a scene names `textures/bark.png`. Textures that only scripts or `build.include` name are converted as `color` and as `exact`, because their use is not known. The other files, sounds and fonts among them, are packed unchanged.
 
 ## The build cache
 
@@ -71,7 +74,7 @@ The cache has no size limit; `cache info` shows its size and `cache clear` empti
 | Nothing | Every asset comes from the cache |
 | One script | That script |
 | A script that others import | It and every script that imports it |
-| One image, mesh, model, material file, sound, font or prefab | That file (an image: each of its uses) |
+| One image, mesh, model, material file, sound, font, state machine, sprite sheet or prefab | That file (an image: each of its uses) |
 | A component value | The scene that holds it |
 | A scene that references a new file | The scene and the new file |
 | Rust code in `native/` | cargo rebuilds the module; no packed file changes |

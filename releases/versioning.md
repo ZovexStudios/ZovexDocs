@@ -19,8 +19,10 @@ Every page carries an **Available since** line: the first version that has the f
 | Prefab (`.zxprefab`) | 1 (since 0.1.5) |
 | Saved game (`.zxsave`) | 1 (since 0.1.5) |
 | Material file (`.zxmat`) | 1 (since 0.1.7) |
+| State machine (`.zxanim`) | 1 (since 0.1.9) |
+| Sprite sheet (`.zxsheet`) | 1 (since 0.1.9) |
 | Native plugin ABI | 1 |
-| Game module ABI (Rust native code) | 1.4 (since 0.1.8); modules of 1.3 (0.1.6, 0.1.7), 1.2 (0.1.5), 1.1 (0.1.3, 0.1.4) and 1.0 (0.1.2) still load |
+| Game module ABI (Rust native code) | 1.5 (since 0.1.9); modules of 1.4 (0.1.8), 1.3 (0.1.6, 0.1.7), 1.2 (0.1.5), 1.1 (0.1.3, 0.1.4) and 1.0 (0.1.2) still load |
 | Package (`.zxpkg`) | 1 |
 | Build manifest (`build.json`) | 2 (since 0.1.3; 0.1.2 wrote 1) |
 | Game package (`game.zxpak`) | 2 (since 0.1.3) |

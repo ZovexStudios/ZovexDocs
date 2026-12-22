@@ -2,6 +2,7 @@
 
 | Version | Name | Date | Status |
 |---|---|---|---|
+| [0.1.9](v0.1.9.md) | Animation and 2D | 2026-12 | Internal pre-release |
 | [0.1.8](v0.1.8.md) | Audio and Game UI | 2026-12 | Internal pre-release |
 | [0.1.7](v0.1.7.md) | Content and Rendering | 2026-12 | Internal pre-release |
 | [0.1.6](v0.1.6.md) | Physics | 2026-12 | Internal pre-release |

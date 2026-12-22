@@ -62,6 +62,23 @@ The list below is generated from the engine (`zovex call script_api`, or the `sc
 | `ui.focus(entity) -> ()` | Chooses a button of the game's interface for the keyboard and gamepads. |
 | `ui.focused() -> entity` | The button that Enter, Space or the A button would press, or an invalid entity. |
 | `ui.hovered() -> entity` | The enabled button under the mouse pointer, or an invalid entity. |
+| `anim.play(entity, string, float) -> ()` | Goes to a state of an Animator's controller, or plays a clip (its name in the file of the Animator's clip, or a path like models/hero.glb#Run), fading over in so many seconds. |
+| `anim.stop(entity) -> ()` | Stops an Animator. The pose stays as it is. |
+| `anim.playing(entity) -> bool` | False when nothing plays or a clip that does not loop is over. |
+| `anim.state(entity) -> string` | Name of the state or clip that plays; empty for none. |
+| `anim.time(entity) -> float` | Seconds from the start of the clip that plays. |
+| `anim.set(entity, string, float) -> ()` | Sets a float parameter of an Animator's controller. |
+| `anim.set_bool(entity, string, bool) -> ()` | Sets a bool parameter. |
+| `anim.trigger(entity, string) -> ()` | Sets a trigger: it is on for one frame. |
+| `anim.get(entity, string) -> float` | Value of a parameter; 1 is true. |
+| `tilemap.get(entity, int, int) -> string` | Name of the tile in a cell (x, y) of a Tilemap; empty for none. |
+| `tilemap.set(entity, int, int, string) -> ()` | Puts a slice of the map's sprite sheet into a cell; an empty name clears it. |
+| `tilemap.cell_x(entity, vec3) -> int` | Column of the cell at a point of the world. |
+| `tilemap.cell_y(entity, vec3) -> int` | Row of the cell at a point of the world. |
+| `tilemap.center(entity, int, int) -> vec3` | Middle of a cell in the world. |
+| `particles.emit(entity, int) -> ()` | Sends so many particles out at once, also when the ParticleEmitter is not emitting. |
+| `particles.clear(entity) -> ()` | Takes the particles of an emitter away. |
+| `particles.count(entity) -> int` | How many particles an emitter has now. |
 | `random.float() -> float` | Uniform random number in [0, 1). |
 | `random.range(float, float) -> float` | Uniform random number in [a, b). |
 | `save.set_bool(string, bool) -> ()` | Keeps a value for the saved game. |
@@ -90,12 +107,15 @@ Components, reached through `self.<Component>.<field>` and in the same way throu
 | `Camera` | `projection: string`, `fov: float`, `ortho_height: float`, `near: float`, `far: float`, `active: bool`, `clear_color: vec4` |
 | `MeshRenderer` | `mesh: string`, `material: string`, `texture: string`, `color: vec4`, `metallic: float`, `roughness: float`, `emissive: vec4`, `unlit: bool`, `visible: bool` |
 | `SpriteRenderer` | `texture: string`, `color: vec4`, `size: vec2`, `pivot: vec2`, `layer: int`, `pixel_art: bool`, `visible: bool` |
+| `Tilemap` | `sheet: string`, `cell_size: vec2`, `tiles: string`, `color: vec4`, `layer: int`, `pixel_art: bool`, `visible: bool`, `collision: bool`, `collision_layer: int` |
+| `ParticleEmitter` | `texture: string`, `emitting: bool`, `rate: float`, `burst: int`, `looping: bool`, `duration: float`, `max: int`, `lifetime: vec2`, `speed: vec2`, `spread: float`, `area: vec3`, `gravity: vec3`, `drag: float`, `size: vec2`, `end_size: float`, `color: vec4`, `end_color: vec4`, `angle: vec2`, `spin: vec2`, `additive: bool`, `local: bool`, `flat: bool`, `layer: int`, `visible: bool` |
 | `Light` | `kind: string`, `color: vec4`, `intensity: float`, `range: float`, `shadows: bool`, `angle: float`, `inner_angle: float` |
 | `Script` | `path: string`, `enabled: bool`, `properties: string` |
 | `NativeBehaviour` | `module: string`, `behaviour: string`, `enabled: bool`, `properties: string` |
 | `RigidBody` | `body: string`, `mass: float`, `velocity: vec3`, `angular_velocity: vec3`, `gravity_scale: float`, `restitution: float`, `friction: float`, `linear_damping: float`, `angular_damping: float`, `lock_z: bool`, `lock_rotation: bool` |
 | `Collider` | `shape: string`, `half_extents: vec3`, `radius: float`, `height: float`, `trigger: bool`, `layer: int`, `mask: int` |
 | `CharacterController` | `height: float`, `radius: float`, `step_height: float`, `max_slope: float`, `layer: int`, `mask: int`, `grounded: bool` |
+| `Animator` | `controller: string`, `clip: string`, `speed: float`, `looping: bool`, `play_on_start: bool` |
 | `AudioSource` | `clip: string`, `bus: string`, `volume: float`, `pitch: float`, `looping: bool`, `play_on_start: bool`, `paused: bool`, `spatial: bool`, `pan: float`, `min_distance: float`, `max_distance: float` |
 | `AudioListener` |  |
 | `UiCanvas` | `reference_size: vec2`, `order: int`, `visible: bool`, `navigation: bool` |
@@ -111,7 +131,7 @@ Components, reached through `self.<Component>.<field>` and in the same way throu
 
 In the editor, the mouse position counts from the corner of the Game view (since 0.1.4; [Play mode](../editor/play-mode.md#where-the-game-plays)).
 
-Scenes, prefabs, messages, input actions, gamepads, saved games, sound and the interface of the game have pages of their own, with examples: [Gameplay overview](../gameplay/overview.md).
+Scenes, prefabs, messages, input actions, gamepads, saved games, sound, the interface of the game, animation, tile maps and particles have pages of their own, with examples: [Gameplay overview](../gameplay/overview.md).
 
 ## Built-in functions
 

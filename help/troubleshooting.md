@@ -19,6 +19,8 @@
 | `the audio module is off in this project` or `the ui module is off in this project` | The project was made before 0.1.8. Turn the module on under **Project → Modules**. |
 | An interface element does not appear | It needs a `UiElement` below a `UiCanvas`, and the module `zovex.ui`. `ui_layout` lists the visible elements with their places ([Game UI](../gameplay/game-ui.md)). |
 | 0.1.7 reports `unknown module 'zovex.audio'` | The project uses 0.1.8. Open it with 0.1.8. |
+| A model does not move | It was imported before 0.1.9: press **Import again** in its details. Otherwise check that its root has an `Animator` with a `clip` or a `controller`, and that nobody renamed the entities of its joints ([Animation](../gameplay/animation.md)). |
+| Bodies fall through a tile map | Its tiles are walls only when their slice is **Solid** and `collision` is on, and only with the physics module ([Tile maps](../gameplay/2d.md#tile-maps)). |
 | Bodies roll or tumble since 0.1.6 | Dynamic bodies turn now. Set `lock_rotation` on the `RigidBody` of bodies that must stay upright ([Physics](../physics/overview.md#components)). |
 | Editor preferences were reset | The file was invalid and was kept as `editor_preferences.json.corrupt`. See [Preferences](../editor/preferences.md). |
 | The camera keeps moving or the cursor is hidden | Release the right mouse button, or switch to another window and back; focus loss always stops the camera. |

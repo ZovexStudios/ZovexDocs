@@ -12,6 +12,8 @@ MyGame\
   assets\               textures (PNG, JPEG), meshes (OBJ) and models (glTF)
   materials\*.zxmat     material files (JSON, since 0.1.7)
   sounds\*.wav          sounds (since 0.1.8); fonts (.ttf, .otf) can be in any folder too
+  animations\*.zxanim   state machines (JSON, since 0.1.9)
+  sprites\*.zxsheet     sprite sheets (JSON, since 0.1.9)
   plugins\<id>\         plugins (see Plugins)
   tests\*.zxtest        game tests (see Test specs)
   .zovex\               engine-managed: audit log, live-editor bridge file, verified native libraries,

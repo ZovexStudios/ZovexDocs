@@ -6,7 +6,7 @@
 
 | Data | Source |
 |---|---|
-| CPU scopes | Nested engine scopes with call counts. Since 0.1.2, native code adds `native`, `native.fixed` and one `native:<Behaviour>` entry per behaviour. Since 0.1.8 there are `audio`, `ui` (the buttons of the [game UI](../gameplay/game-ui.md)) and `ui.draw` (the making of its picture) |
+| CPU scopes | Nested engine scopes with call counts. Since 0.1.2, native code adds `native`, `native.fixed` and one `native:<Behaviour>` entry per behaviour. Since 0.1.8 there are `audio`, `ui` (the buttons of the [game UI](../gameplay/game-ui.md)) and `ui.draw` (the making of its picture). Since 0.1.9 there are `particles` (moving them) and `render.scene` (what is collected from the world for a picture) |
 | GPU time per pass | Timestamp queries on Direct3D 12 and Vulkan |
 | Counters | Entities, draw calls, triangles and more |
 | History | 600 frames, with average, minimum, maximum, p95, p99 and FPS |

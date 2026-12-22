@@ -26,7 +26,7 @@ The **Scene view** shows the scene through the editor's camera ([Viewport naviga
 
 - **Tools:** Select (Q), Move (W), Rotate (E) and Scale (R). Every tool selects; the last three show handles at the selection. Handles follow the axes of the world (**Global**) or of the entity (**Local**).
 - **Snapping** uses the step chosen in the toolbar for movements, 15° for rotations and 0.25 for sizes.
-- The selection has an outline. Cameras, lights and sounds have icons that can be clicked. Selected sounds with a place in the world show their distances (since 0.1.8).
+- The selection has an outline. Cameras, lights and sounds have icons that can be clicked. Selected sounds with a place in the world show their distances (since 0.1.8). A selected tile map shows its walls, and a selected particle emitter runs (since 0.1.9).
 - **Buttons over the view:** 3D or 2D camera, markers of cameras, lights (with the cone of spot lights) and sounds, hidden entities, **Lit** or **Unlit**, grid, handles, and the axes as the camera sees them. A click on an end of the axes looks along that axis.
 
 The **Game view** shows what the scene's active camera shows, as in a built game, in the free size or as 16:9, 16:10, 21:9, 4:3, 1:1 or 9:16. **Play** opens it ([Play mode](play-mode.md)). While nothing runs, the interface of the game is made there: a click selects an element, dragging moves it, and handles resize it (since 0.1.8, [Game UI](../gameplay/game-ui.md#making-it-in-the-editor)).
@@ -42,6 +42,8 @@ The **Game view** shows what the scene's active camera shows, as in a built game
 | Assets | The folders as a tree and the files as previews or as a list ([Assets](#assets)) |
 | Console | Engine log with a level filter, and a command line that runs any engine command, e.g. `entity_find {"name": "Player"}` |
 | Script | ZovexScript editor with a tab for each open file. It checks the code while you type, and has undo and redo of its own |
+| Animation | The clips of the selected `Animator` on a timeline, seen in the Scene view without changing the scene, and [state machines](../gameplay/animation.md#state-machines) as a graph (since 0.1.9) |
+| Sprites | A [sprite sheet](../gameplay/2d.md#sprite-sheets) with its slices and animations, and the brushes for [tile maps](../gameplay/2d.md#tile-maps) (since 0.1.9) |
 | Profiler | Frame-time graph, GPU time, draw calls, GPU and upscaler status, resource report |
 | MCP | Live bridge port, connected clients, MCP permissions and the latest audit records |
 | Project | Settings, Input ([Input actions](../gameplay/input.md#setting-up-actions)), Audio (the buses with their volumes and levels, since 0.1.8, [Audio](../gameplay/audio.md#buses)), Modules, Plugins, Native ([Rust native code](../programming/rust.md)), Shaders and Build ([Game builds](#game-builds)) |
@@ -68,7 +70,8 @@ The **Game view** shows what the scene's active camera shows, as in a built game
 - **Material files** (since 0.1.7) show their fields when selected: colors, numbers, maps (pick an image or drag one onto them), the alpha mode and the switches. Each change is saved to the file ([Material files](../rendering/materials-and-models.md#material-files)).
 - **glTF models** (since 0.1.7) are placed by dragging them into the Scene view. The first time, the model is imported: its materials, images and a prefab are written next to it ([Importing a model](../rendering/materials-and-models.md#importing-a-model)). Its details have **Place in the scene** and **Import again**.
 - **Sounds** (since 0.1.8) show their length, sample rate and channels, with **Play** and **Stop**.
-- **Drag** an image, a mesh, a sound or a font onto an asset field of the inspector, a mesh into the Scene view (a new entity on the ground), a sound there (an entity that plays it from that place), or a script onto an entity in the hierarchy. A [prefab](../gameplay/prefabs.md) goes into the Scene view or the hierarchy, and an entity dragged from the hierarchy onto the Assets panel becomes one.
+- **Images** have **Make a sprite sheet** in their details (since 0.1.9).
+- **Drag** an image, a mesh, a sound or a font onto an asset field of the inspector, a mesh into the Scene view (a new entity on the ground), a sound there (an entity that plays it from that place), an image or a sprite sheet there (a sprite, since 0.1.9), or a script onto an entity in the hierarchy. A [prefab](../gameplay/prefabs.md) goes into the Scene view or the hierarchy, and an entity dragged from the hierarchy onto the Assets panel becomes one.
 - Previews exist for PNG and JPEG images, OBJ meshes, glTF models, material files (their base color), WAV sounds and fonts.
 
 ## Game builds
