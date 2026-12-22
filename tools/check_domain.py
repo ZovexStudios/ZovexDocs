@@ -50,6 +50,7 @@ def main():
     check("DNS resolves", bool(addrs), ", ".join(addrs))
 
     ctx = ssl.create_default_context()  # verifies the chain and the host name
+    ctx.minimum_version = ssl.TLSVersion.TLSv1_3
     with socket.create_connection((DOCS, 443), timeout=30) as sock, ctx.wrap_socket(sock, server_hostname=DOCS) as tls:
         cert = tls.getpeercert()
         names = [v for k, v in cert.get("subjectAltName", ()) if k == "DNS"]
