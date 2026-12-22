@@ -8,7 +8,7 @@ The interface of a game: text, pictures, buttons and layouts, for mouse, keyboar
 
 The interface is made of entities. A **canvas** covers the whole screen, and **elements** below it are placed inside their parents:
 
-```text
+```
 Menu            UiCanvas, Script "scripts/menu.zescript"
   Title         UiElement, UiText
   Buttons       UiElement, UiLayout

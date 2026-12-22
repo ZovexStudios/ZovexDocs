@@ -8,6 +8,7 @@ Checks:
     SUMMARY.md title equals its page's first heading, and each group's id (the URL segment of its
     pages) is the folder of its pages;
   - links: relative links and #anchors point at existing files and headings;
+  - fences: no ```text, which GitBook changes;
   - versions: VERSION matches README.md, has a release page, and no page claims
     "Available since" a version newer than VERSION; reference pages carry that line;
   - sensitive content: local paths, keys, tokens, private e-mail addresses, internal
@@ -146,6 +147,12 @@ def main():
                 errors.append(f"{p}: broken link '{target}'")
             elif frag and dest.endswith(".md") and slug(frag) not in anchors(texts.get(dest, "")):
                 errors.append(f"{p}: missing anchor '{target}'")
+
+    # GitBook stores a ```text fence as a plain one: the published page would differ from its source.
+    for p, text in texts.items():
+        for m in re.finditer(r"^ *```text *$", text, re.M):
+            line = text[: m.start()].count("\n") + 1
+            errors.append(f"{p}:{line}: a listing takes a fence without 'text'")
 
     # Versions.
     version = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
