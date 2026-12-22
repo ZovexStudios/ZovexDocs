@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Checks that docs.zovexstudios.com redirects to the published GitBook site (standard library only).
+"""Checks that docs.zovexstudios.com redirects to the docs on the studio website (standard library only).
 
-docs.zovexstudios.com is a Cloudflare Redirect Rule (HTTP 302), not a GitBook custom domain: visitors
-end up on the GitBook URL. This script checks, with real requests:
+docs.zovexstudios.com is a Cloudflare Redirect Rule (HTTP 302) to https://zovexstudios.com/docs/, where
+the website builds these pages at every deployment. This script checks, with real requests:
   - the name resolves (Cloudflare proxy) and HTTPS works with a valid certificate for the name;
-  - http:// and https:// answer with a redirect, https:// with 302 to the GitBook site;
-  - page paths and query strings are kept, no double slash, the target stays on the GitBook host;
-  - the redirect target loads with HTTP 200;
+  - http:// and https:// answer with a redirect, https:// with 302 to the website's docs;
+  - page paths and query strings are kept, no double slash, the target stays on the website;
+  - the redirect targets load with HTTP 200 (after the website adds the trailing slash);
   - the main website (apex) still answers 200 and www still redirects to the apex.
 
     python3 tools/check_domain.py            # exit code 0 when every check passes
@@ -19,7 +19,7 @@ import sys
 import urllib.parse
 
 DOCS = "docs.zovexstudios.com"
-TARGET = "https://zovex-studios.gitbook.io/zovex-studios-docs"
+TARGET = "https://zovexstudios.com/docs"
 APEX = "zovexstudios.com"
 
 
@@ -62,10 +62,10 @@ def main():
     check("HTTP answers with a redirect", status in (301, 302, 307, 308) and loc is not None, f"{status} -> {loc}")
 
     cases = [
-        ("/", "", TARGET),
+        ("/", "", TARGET + "/"),
         ("/programming/rust", "", TARGET + "/programming/rust"),
         ("/getting-started/installation", "?a=1&b=two", TARGET + "/getting-started/installation?a=1&b=two"),
-        ("/", "?ref=x", TARGET + "?ref=x"),
+        ("/", "?ref=x", TARGET + "/?ref=x"),
     ]
     for path, query, want in cases:
         status, loc = request("https", DOCS, path + query)
@@ -73,9 +73,13 @@ def main():
 
     status, loc = request("https", DOCS, "//example.com/x")
     host = urllib.parse.urlsplit(loc or "").hostname
-    check("no open redirect (//host path)", status == 302 and host == "zovex-studios.gitbook.io", f"{status} -> {loc}")
+    check("no open redirect (//host path)", status == 302 and host == APEX, f"{status} -> {loc}")
 
-    for path in ("", "/programming/rust"):
+    # The rule keeps the path as it is; the website then adds the trailing slash of its page addresses.
+    u = urllib.parse.urlsplit(TARGET + "/programming/rust")
+    status, loc = request("https", u.hostname, u.path, method="GET")
+    check("website adds the trailing slash", status in (301, 308) and (loc or "").endswith("/docs/programming/rust/"), f"{status} -> {loc}")
+    for path in ("/", "/programming/rust/"):
         u = urllib.parse.urlsplit(TARGET + path)
         status, loc = request("https", u.hostname, u.path, method="GET")
         check(f"target loads {TARGET + path}", status == 200, str(status))
