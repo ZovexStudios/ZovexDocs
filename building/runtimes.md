@@ -47,7 +47,7 @@ The editor shows the same information: the Hub start screen lists the runtimes o
 
 ## Modules in a runtime
 
-Every precompiled runtime contains all engine modules: rendering with both Direct3D 12 and Vulkan, ZovexScript, physics and the native code host. The project's `modules` list decides which of them run.
+Every precompiled runtime contains all engine modules: rendering with both Direct3D 12 and Vulkan, ZovexScript, physics, audio, the game UI and the native code host. The project's `modules` list decides which of them run.
 
 | | What it means |
 |---|---|

@@ -52,6 +52,16 @@ The list below is generated from the engine (`zovex call script_api`, or the `sc
 | `physics.overlap_box(vec3, vec3, int) -> [entity]` | Entities whose colliders (not triggers) overlap a box along the world axes: center, half extents, layer mask. |
 | `physics.move_character(entity, vec3) -> bool` | Moves an entity with a CharacterController (sliding along walls, climbing steps and slopes); true when it stands on the ground. |
 | `physics.layer(int) -> int` | The mask bit of a collision layer (0 to 31); add them up for a mask. |
+| `audio.play(entity) -> ()` | Plays the AudioSource of an entity from the start. |
+| `audio.stop(entity) -> ()` | Ends the sound of an entity. |
+| `audio.playing(entity) -> bool` | True while the AudioSource of an entity plays (also while it is paused). |
+| `audio.play_sound(string, string, float) -> ()` | Plays a .wav file once on a bus of the project (Project > Audio): file, bus, volume. |
+| `audio.play_sound_at(string, vec3, string, float) -> ()` | Plays a .wav file once at a place in the world: file, position, bus, volume. |
+| `audio.bus_volume(string) -> float` | Volume of a bus now. |
+| `audio.set_bus_volume(string, float) -> ()` | Sets the volume of a bus until play mode ends (0 to 4, 1 leaves its sounds as they are). |
+| `ui.focus(entity) -> ()` | Chooses a button of the game's interface for the keyboard and gamepads. |
+| `ui.focused() -> entity` | The button that Enter, Space or the A button would press, or an invalid entity. |
+| `ui.hovered() -> entity` | The enabled button under the mouse pointer, or an invalid entity. |
 | `random.float() -> float` | Uniform random number in [0, 1). |
 | `random.range(float, float) -> float` | Uniform random number in [a, b). |
 | `save.set_bool(string, bool) -> ()` | Keeps a value for the saved game. |
@@ -86,6 +96,14 @@ Components, reached through `self.<Component>.<field>` and in the same way throu
 | `RigidBody` | `body: string`, `mass: float`, `velocity: vec3`, `angular_velocity: vec3`, `gravity_scale: float`, `restitution: float`, `friction: float`, `linear_damping: float`, `angular_damping: float`, `lock_z: bool`, `lock_rotation: bool` |
 | `Collider` | `shape: string`, `half_extents: vec3`, `radius: float`, `height: float`, `trigger: bool`, `layer: int`, `mask: int` |
 | `CharacterController` | `height: float`, `radius: float`, `step_height: float`, `max_slope: float`, `layer: int`, `mask: int`, `grounded: bool` |
+| `AudioSource` | `clip: string`, `bus: string`, `volume: float`, `pitch: float`, `looping: bool`, `play_on_start: bool`, `paused: bool`, `spatial: bool`, `pan: float`, `min_distance: float`, `max_distance: float` |
+| `AudioListener` |  |
+| `UiCanvas` | `reference_size: vec2`, `order: int`, `visible: bool`, `navigation: bool` |
+| `UiElement` | `anchor: vec2`, `pivot: vec2`, `position: vec2`, `size: vec2`, `relative_size: vec2`, `order: int`, `visible: bool` |
+| `UiLayout` | `direction: string`, `spacing: float`, `padding: float`, `justify: string`, `align: string` |
+| `UiText` | `text: string`, `font: string`, `size: float`, `bold: bool`, `color: vec4`, `align: string`, `vertical_align: string`, `wrap: bool` |
+| `UiImage` | `texture: string`, `color: vec4`, `corner_radius: float` |
+| `UiButton` | `message: string`, `value: float`, `target: entity`, `enabled: bool`, `hover_color: vec4`, `pressed_color: vec4`, `disabled_color: vec4` |
 | `Environment` | `ambient_sky: vec4`, `ambient_ground: vec4`, `ambient_intensity: float`, `exposure: float`, `sky: bool`, `sky_zenith: vec4`, `sky_horizon: vec4`, `sky_ground: vec4`, `fog: bool`, `fog_color: vec4`, `fog_density: float`, `fog_start: float`, `fog_height_falloff: float`, `fog_height: float`, `bloom: bool`, `bloom_intensity: float`, `bloom_threshold: float` |
 | `PrefabInstance` | `prefab: string`, `saved_changes: string` |
 | `PrefabPart` | `root: entity`, `part: int` |
@@ -93,7 +111,7 @@ Components, reached through `self.<Component>.<field>` and in the same way throu
 
 In the editor, the mouse position counts from the corner of the Game view (since 0.1.4; [Play mode](../editor/play-mode.md#where-the-game-plays)).
 
-Scenes, prefabs, messages, input actions, gamepads and saved games have pages of their own, with examples: [Gameplay overview](../gameplay/overview.md).
+Scenes, prefabs, messages, input actions, gamepads, saved games, sound and the interface of the game have pages of their own, with examples: [Gameplay overview](../gameplay/overview.md).
 
 ## Built-in functions
 

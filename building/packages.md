@@ -15,7 +15,7 @@ The build compiles every ZovexScript file the game uses to bytecode, then decode
 
 ## game.zxpak
 
-`game.zxpak` holds the game's content: the project settings, scenes, prefabs, script bytecode, textures (converted for the GPU since 0.1.7), meshes, models and material files. Its manifest lists every file with its path, kind, position, size and SHA-256.
+`game.zxpak` holds the game's content: the project settings, scenes, prefabs, script bytecode, textures (converted for the GPU since 0.1.7), meshes, models, material files, sounds and fonts. Its manifest lists every file with its path, kind, position, size and SHA-256.
 
 - The game checks each file's SHA-256 every time it reads it.
 - Before reading anything, it checks the whole table: positions inside the file, no overlapping files, no duplicate names, no absolute paths or `..`, and size limits. A package that fails a check is refused.
@@ -52,7 +52,7 @@ A Rust or mixed game records its module like this:
 
 ```json
 "native": { "module": "mygame_native", "path": "native/mygame_native.dll", "size": 146944,
-            "sha256": "…", "abi": "1.3", "sdk_version": "0.1.7", "signed": false }
+            "sha256": "…", "abi": "1.4", "sdk_version": "0.1.8", "signed": false }
 ```
 
 At start the game compares the package manifest with the hash in `build.json`, loads only native libraries listed there with a matching SHA-256, and does not start if anything is missing or different. A Shipping game shows the reason in a message box.

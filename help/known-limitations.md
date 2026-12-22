@@ -1,6 +1,6 @@
 # Known limitations
 
-As of Zovex Engine 0.1.7:
+As of Zovex Engine 0.1.8:
 
 | Area | Limitation |
 |---|---|
@@ -9,9 +9,11 @@ As of Zovex Engine 0.1.7:
 | Rendering | No ray-traced passes, global illumination, image-based lighting, skinned meshes or particles; one directional light; point and spot lights cast no shadows, at most 16 at once; FXAA only, no TAA or MSAA ([Rendering overview](../rendering/overview.md#limitations)) |
 | Upscalers | NVIDIA DLSS, AMD FSR and Intel XeSS unavailable (SDKs not integrated) |
 | Physics | No continuous collision detection, joints, mesh or convex colliders, or sleeping; the character controller does not ride moving platforms ([Physics](../physics/overview.md#limitations)) |
-| Systems | No audio, animation or networking |
+| Systems | No animation or networking |
+| Audio | WAV files only, kept in memory; no effects on buses, reverb, Doppler effect or HRTF ([Audio](../gameplay/audio.md#limitations)) |
+| Game UI | No text input, sliders, scroll views or clipping; no interface in the world; no kerning, joined letters or right-to-left text ([Game UI](../gameplay/game-ui.md#limitations)) |
 | Assets | PNG and JPEG images, OBJ meshes and glTF 2.0 models; no FBX; no glTF animation, skins or morph targets; images whose size is not a multiple of 4 are not compressed ([Materials, textures and models](../rendering/materials-and-models.md#limitations)) |
-| Gameplay | Prefabs do not contain other prefabs; a message carries a name and one number; a scene loads in one go; gamepads through XInput only; saved games are neither encrypted nor signed ([Gameplay overview](../gameplay/overview.md)) |
+| Gameplay | Prefabs do not contain other prefabs; a message carries a name and one number; a scene loads in one go; gamepads through XInput only; gameplay code cannot pause the game; saved games are neither encrypted nor signed ([Gameplay overview](../gameplay/overview.md)) |
 | Editor | One view at a time (Scene or Game); panels stay in the main window; moving a file and changing a material file are not undo steps; no text selection or search in the script editor; fixed camera bindings; no screen reader support |
 | Builds | Windows x64 only; precompiled runtimes contain every module (switching one off does not shrink the executable); only textures are converted; no package compression or encryption; no executable icon or version resource; output not code-signed ([Build troubleshooting](../building/troubleshooting.md#current-limitations)) |
 | Hub | No distribution server, updates, accounts or marketplace; local repositories only; other engine versions are started without verification |

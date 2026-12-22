@@ -43,6 +43,8 @@ fn on_update(dt: float) {
 
 `scene.send_all(name, value)` sends a message to every entity.
 
+A pressed button of the game's interface sends a message too, with the button as `from` (since 0.1.8, [Game UI](game-ui.md)).
+
 A function named `on_message` must take exactly the parameters `(name: string, value: float, from: entity)`.
 
 ## From Rust

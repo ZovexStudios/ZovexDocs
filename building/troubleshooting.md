@@ -27,7 +27,7 @@
 - **No signing.** Executables, runtimes and native modules are not code-signed; `build.json` hashes are not signatures.
 - **One executable per configuration.** Precompiled runtimes contain every module and both graphics backends; switching a module off does not make the executable smaller. Only `--from-source` (engine source needed) leaves modules out.
 - **No icon or version resource** in the game executable.
-- **Little asset conversion.** Textures are converted for the GPU (since 0.1.7); meshes, models and the other files are packed as they are. The package is not compressed or encrypted.
+- **Little asset conversion.** Textures are converted for the GPU (since 0.1.7); meshes, models, sounds and the other files are packed as they are. The package is not compressed or encrypted.
 - **No custom shaders** in games.
 - **No installer, distribution server or store connection.**
 - **The build cache has no size limit.** Empty it with `zovex cache clear`.

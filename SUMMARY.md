@@ -55,6 +55,8 @@
 * [Messages](gameplay/messages.md)
 * [Input actions and gamepads](gameplay/input.md)
 * [Saved games](gameplay/saved-games.md)
+* [Audio](gameplay/audio.md)
+* [Game UI](gameplay/game-ui.md)
 
 ## Resources
 
@@ -103,6 +105,7 @@
 ## Releases
 
 * [Releases](releases/README.md)
+* [0.1.8 — Audio and Game UI](releases/v0.1.8.md)
 * [0.1.7 — Content and Rendering](releases/v0.1.7.md)
 * [0.1.6 — Physics](releases/v0.1.6.md)
 * [0.1.5 — Gameplay Foundation](releases/v0.1.5.md)

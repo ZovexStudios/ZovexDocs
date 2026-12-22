@@ -18,7 +18,7 @@ Since 0.1.7 a frame is drawn in these steps:
 1. **Shadows:** the sun's shadow cascades.
 2. **Scene:** opaque meshes, the sky, see-through meshes from back to front, debug lines, then sprites, in high dynamic range.
 3. **Bloom:** a glow around the brightest light, when the scene and the quality step turn it on.
-4. **Tone mapping** with the exposure (ACES, Reinhard or none), then **FXAA** anti-aliasing when the quality step turns it on, the editor's overlay and the interface.
+4. **Tone mapping** with the exposure (ACES, Reinhard or none), then **FXAA** anti-aliasing when the quality step turns it on, the editor's overlay and the interface of the [game](../gameplay/game-ui.md) or the editor.
 
 Passes whose output nothing uses are left out, and transient resources share memory.
 

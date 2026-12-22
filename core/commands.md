@@ -52,7 +52,7 @@ The table is generated from the engine's command registry (`zovex commands`).
 | `scene_new` | scene.write |  | Replaces the open scene with an empty one. |
 | `scene_load` | scene.write |  | Opens a scene file from the project. |
 | `scene_save` | project.write |  | Saves the open scene (to its current path or the given one). |
-| `entity_create` | scene.write |  | Creates an entity with a Name and Transform, optionally parented, positioned and with extra components. |
+| `entity_create` | scene.write |  | Creates an entity with a Name and Transform, optionally parented, positioned and with extra components. Canvases and elements of the game's interface (UiCanvas, UiElement) get no Transform. |
 | `entity_delete` | scene.write |  | Deletes an entity and its children. |
 | `entity_get` | read |  | All components (with field values) of an entity, plus its running script state. |
 | `entity_find` | read |  | Entities whose name contains the text (case-insensitive). |
@@ -103,7 +103,7 @@ The table is generated from the engine's command registry (`zovex commands`).
 | `material_get` | read |  | The fields of a material file, with the kind of each: color [r, g, b, a] in sRGB, a number with its range, a texture path (PNG or JPEG of the project, or "") with its role, true/false, or the alpha mode (opaque, mask, blend). |
 | `material_set` | project.write |  | Changes fields of a material file. Meshes using it change at once. |
 | `asset_move` | project.write |  | Moves or renames a file or folder of the project, and updates what refers to it: scenes, prefabs, materials, the open scene, the startup scene, and script strings that are exactly the path. Patterns of build.include and build.exclude are not changed. Undo does not move it back. |
-| `screenshot` | read |  | Renders the scene camera's view offscreen (or with the attached renderer) and returns it as a PNG image; optionally saves it under .zovex/screenshots. |
+| `screenshot` | read |  | Renders the scene camera's view with the game's interface, offscreen (or with the attached renderer), and returns it as a PNG image; optionally saves it under .zovex/screenshots. |
 | `render_info` | read |  | GPU, backend, driver, queried features (ray tracing, mesh shaders, ...), memory and last-frame statistics. |
 | `shader_compile` | build |  | Compiles an HLSL file in the project with the official DXC compiler to DXIL and/or SPIR-V. |
 | `script_create` | project.write |  | Creates a .zescript file (from `source`, or a commented template with a component and on_update). |
@@ -115,6 +115,12 @@ The table is generated from the engine's command registry (`zovex commands`).
 | `physics_raycast` | read |  | The first collider (not a trigger) that a ray hits: entity, point, normal and distance. A ray does not hit a collider it starts in. |
 | `physics_overlap` | read |  | Entities whose colliders (not triggers) overlap a sphere (radius) or a box along the world axes (half_extents). |
 | `physics_set_gravity` | editor |  | Sets the gravity vector. |
+| `audio_info` | read |  | The buses of the project with their volumes (volume_now is what gameplay code made of it) and their highest level since the last call (above 1 is turned down), the number of sounds playing, the entities whose AudioSource plays, and why nothing is heard, if so. |
+| `audio_bus_set` | project.write |  | Adds a bus to the project or sets its volume. Sounds on a bus share its volume, and all buses go through Master. |
+| `audio_bus_remove` | project.write |  | Removes a bus from the project (not Master). An AudioSource that names it plays on Master. |
+| `audio_preview` | editor |  | Plays a .wav file of the project through the speakers, outside the game and in place of the one before. Without a path it only ends that one. Only the editor plays sound: elsewhere 'problem' says so. |
+| `ui_layout` | read |  | Where the visible elements of the game's interface are: [x, y, width, height] in pixels from the top left corner, in the order they are drawn in. Without width and height for the picture that was drawn last (before one: the window of the project). |
+| `ui_press` | editor |  | Presses a button of the game's interface as the player does (play mode only): its message arrives in the next frame. |
 | `native_status` | read |  | Native Rust code: language, SDK and ABI versions, toolchain, module state (loaded, not_built, untrusted, no_native_code), artifact hash and trust, behaviours and their fields, instances, errors and callback timings. Native code is not sandboxed. |
 | `native_reload` | project.write | yes | Loads the project's built native module again (edit mode only). The library must be trusted on this machine; it loads code, so it is a dangerous command. On failure the loaded module stays. |
 | `native_build` | build | yes | Builds native/ with cargo (release) and, in edit mode, loads the result. Only for projects whose builds the user trusts on this machine (editor or `zovex native trust --builds`; MCP cannot grant it). Building runs the project's code, so it is a dangerous command. A failed build keeps the loaded module. |

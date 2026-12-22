@@ -15,7 +15,7 @@ Each configuration has its own precompiled runtime: four separate compilations o
 | Console window and log | yes | yes | yes | no: errors appear in a message box |
 | Automation options (`--frames`, `--screenshot`, `--backend`) | yes | yes | yes | no |
 | ZovexScript compiler inside the runtime | yes | yes | yes | no: runs the packed bytecode only |
-| Runtime size (0.1.3) | about 3.1 MB | about 3.0 MB | about 2.8 MB | about 2.5 MB |
+| Runtime size (0.1.8) | about 4.6 MB | about 4.5 MB | about 4.3 MB | about 3.9 MB |
 
 In every configuration:
 

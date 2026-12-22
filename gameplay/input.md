@@ -50,6 +50,8 @@ An action that the project does not have is an error that names the ones it has.
 
 A `-` in front turns a control around: `-A` is −1 while A is held.
 
+The buttons of the game's interface need no actions: arrow keys, Enter, Space and gamepads choose and press them on their own ([Game UI](game-ui.md#mouse-keyboard-and-gamepads)).
+
 New projects start with `move_x`, `move_y`, `jump` and `fire`. Projects from before 0.1.5 have no actions until you add some; `input.key_down` and the other functions work as before.
 
 ## Gamepads
