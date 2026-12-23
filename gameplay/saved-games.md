@@ -75,7 +75,8 @@ export_module!(behaviours = [Purse]);
 | The game runs from | Folder |
 |---|---|
 | A [game build](../building/game-builds.md) | `%LOCALAPPDATA%\ZovexGames\<game>\saves\` |
-| Its project (editor, `zovex run`, tests) | `.zovex\saves\` in the project |
+| Its project (editor, `zovex run`) | `.zovex\saves\` in the project |
+| `zovex test` (since 0.2.0) | `.zovex\test-saves\` in the project, empty at the start of every test |
 
 `<game>` is the `name` of the project. Two games with the same name share the folder, and renaming a project leaves the old saved games behind.
 

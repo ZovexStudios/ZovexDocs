@@ -6,7 +6,7 @@
 |---|---|
 | Operating system | Windows 11 x64 (tested). Windows 10 x64 is expected to work but is untested. |
 | GPU | Direct3D 12, or Vulkan 1.3 with dynamic rendering and synchronization2 |
-| Tested hardware | NVIDIA GeForce RTX 4060 Laptop GPU, Intel Core i7-13650HX, 16 GB RAM |
+| Tested hardware | NVIDIA GeForce RTX 4060 Laptop GPU and Intel UHD Graphics (since 0.2.0), Intel Core i7-13650HX, 16 GB RAM |
 
 ## Extra tools for some commands
 
@@ -28,4 +28,4 @@ A game built with Zovex Engine needs Windows 10 or 11 (x64) and a graphics drive
 
 - macOS, Linux, mobile and consoles.
 - GPUs without Direct3D 12 or Vulkan 1.3.
-- Only one GPU model has been tested so far. Results on other hardware are unknown.
+- Two graphics units of one computer have been tested so far. Results on other hardware, such as cards of AMD, are unknown.

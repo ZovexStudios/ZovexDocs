@@ -54,6 +54,43 @@ The buttons of the game's interface need no actions: arrow keys, Enter, Space an
 
 New projects start with `move_x`, `move_y`, `jump` and `fire`. Projects from before 0.1.5 have no actions until you add some; `input.key_down` and the other functions work as before.
 
+## The mouse of a camera
+
+> **Available since:** 0.2.0
+
+A camera that turns with the mouse needs its movement, and no pointer that stops at the edge of the screen. `input.capture_mouse(true)` hides the pointer and keeps it in the window; the mouse then moves without an end.
+
+```zescript
+component Look {
+    yaw: float,
+    speed: float = 0.15,
+}
+
+fn on_start() {
+    input.capture_mouse(true);
+}
+
+fn on_update(dt: float) {
+    self.yaw -= input.mouse_dx() * self.speed;
+    self.Transform.rotation = quat_euler(0.0, self.yaw, 0.0);
+    if input.key_pressed("Escape") {
+        input.capture_mouse(!input.mouse_captured());
+    }
+}
+```
+
+| What | ZovexScript | Rust (`Context`) |
+|---|---|---|
+| How far the mouse moved in this frame, in pixels | `input.mouse_dx()`, `input.mouse_dy()` | `mouse_delta()` |
+| Its wheel, in notches; above 0 away from the player | `input.mouse_wheel()` | `mouse_wheel()` |
+| Take the mouse, give it back | `input.capture_mouse(true)`, `input.capture_mouse(false)` | `capture_mouse(true)`, `capture_mouse(false)` |
+| Whether the game has it | `input.mouse_captured()` | `mouse_captured()` |
+
+- The movement is the way of the whole frame: do not multiply it by `dt`. The speed and the acceleration that are set for the pointer in Windows are in it.
+- While the mouse is captured, the [interface](game-ui.md) has no pointer; keys and gamepads still choose its buttons. Give the mouse back for a menu. The pointer appears where it was.
+- Every scene starts with the pointer. A window that is not in front never has the mouse; when the player comes back to the game, it is captured again.
+- In the editor, **Escape** gives the mouse back while the game goes on, and a click into the Game view gives it to the game again. The game gets the Escape key, too.
+
 ## Gamepads
 
 Up to four gamepads are read through XInput, the gamepad interface of Windows.
@@ -87,7 +124,7 @@ fn on_update(dt: float) {
 
 - **Numbers:** gamepads are numbered 0 to 3.
 - **Dead zones are taken out:** a stick that is not touched is exactly 0.
-- **Rumble:** the two numbers are the low and the high motor, from 0 to 1. They run until they are set to 0. They also stop when the game pauses in the editor, when play mode ends and when the program closes.
+- **Rumble:** the two numbers are the low and the high motor, from 0 to 1. They run until they are set to 0. They also stop while the game is [paused](time.md), when play mode ends and when the program closes.
 - **Plugging in while the game runs** works: the gamepad is found within about four seconds.
 
 A window without the focus gets no input from gamepads. In the editor, the game gets it only while the Game view is in front, as it does keys and the mouse ([Play mode](../editor/play-mode.md#where-the-game-plays)).

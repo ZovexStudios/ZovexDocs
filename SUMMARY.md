@@ -8,6 +8,7 @@
 * [Installation](getting-started/installation.md)
 * [Your first project](getting-started/first-project.md)
 * [Project structure](getting-started/project-structure.md)
+* [Projects of an older engine](getting-started/upgrading.md)
 
 ## Editor
 
@@ -53,6 +54,7 @@
 * [Changing scenes](gameplay/scenes.md)
 * [Prefabs](gameplay/prefabs.md)
 * [Messages](gameplay/messages.md)
+* [Pause and speed](gameplay/time.md)
 * [Input actions and gamepads](gameplay/input.md)
 * [Saved games](gameplay/saved-games.md)
 * [Audio](gameplay/audio.md)
@@ -64,6 +66,7 @@
 
 * [Resource profiles](resources/profiles.md)
 * [Profiler and benchmarks](resources/profiler.md)
+* [Crash reports](resources/crash-reports.md)
 
 ## MCP
 
@@ -107,6 +110,7 @@
 ## Releases
 
 * [Releases](releases/README.md)
+* [0.2.0 — Game Development Foundation](releases/v0.2.0.md)
 * [0.1.9 — Animation and 2D](releases/v0.1.9.md)
 * [0.1.8 — Audio and Game UI](releases/v0.1.8.md)
 * [0.1.7 — Content and Rendering](releases/v0.1.7.md)

@@ -16,7 +16,7 @@ Without a project, the editor opens the [Hub start screen](start-screen.md). The
 | Toolbar | New, open and save scene; undo and redo; the tools; the axes (**Global** or **Local**); snapping and its step; **Play**, **Pause** and **Stop**; the game's graphics backend; the [resource profile](../resources/profiles.md); the frame rate |
 | [Scene view and Game view](#scene-view-and-game-view) | Two tabs in the middle: the scene through the editor's camera, and the game through its own |
 | [Panels](#panels) | Hierarchy, Inspector, Assets, Console, Script, Profiler, MCP and Project, as tabs around the view |
-| Status bar | Edit or play mode and the last message; entities, assets, video memory, memory and MCP clients |
+| Status bar | Edit or play mode, whether the running game [paused itself or changed its speed](../gameplay/time.md) (since 0.2.0), and the last message; entities, assets, video memory, memory and MCP clients |
 
 Menu items and tooltips show their shortcuts. On a screen that is too small for 1600 × 900, the window starts maximized.
 
@@ -44,7 +44,7 @@ The **Game view** shows what the scene's active camera shows, as in a built game
 | Script | ZovexScript editor with a tab for each open file. It checks the code while you type, and has undo and redo of its own |
 | Animation | The clips of the selected `Animator` on a timeline, seen in the Scene view without changing the scene, and [state machines](../gameplay/animation.md#state-machines) as a graph (since 0.1.9) |
 | Sprites | A [sprite sheet](../gameplay/2d.md#sprite-sheets) with its slices and animations, and the brushes for [tile maps](../gameplay/2d.md#tile-maps) (since 0.1.9) |
-| Profiler | Frame-time graph, GPU time, draw calls, GPU and upscaler status, resource report |
+| Profiler | A bar for each of the last frames, GPU time, draw calls, GPU and upscaler status, memory by what it is for, resource report. **Record** keeps frames with a timeline of every thread and of the graphics card, and compares two recordings (since 0.2.0, [Recordings](../resources/profiler.md#recordings)) |
 | MCP | Live bridge port, connected clients, MCP permissions and the latest audit records |
 | Project | Settings, Input ([Input actions](../gameplay/input.md#setting-up-actions)), Audio (the buses with their volumes and levels, since 0.1.8, [Audio](../gameplay/audio.md#buses)), Modules, Plugins, Native ([Rust native code](../programming/rust.md)), Shaders and Build ([Game builds](#game-builds)) |
 

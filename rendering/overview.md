@@ -15,7 +15,7 @@
 
 Since 0.1.7 a frame is drawn in these steps:
 
-1. **Shadows:** the sun's shadow cascades.
+1. **Shadows:** the sun's shadow cascades. Since 0.2.0 see-through meshes cast none.
 2. **Scene:** opaque meshes, the sky, see-through meshes from back to front, debug lines, then sprites, in high dynamic range.
 3. **Bloom:** a glow around the brightest light, when the scene and the quality step turn it on.
 4. **Tone mapping** with the exposure (ACES, Reinhard or none), then **FXAA** anti-aliasing when the quality step turns it on, the editor's overlay and the interface of the [game](../gameplay/game-ui.md) or the editor.
@@ -80,6 +80,16 @@ Bloom is drawn only where the scene's Environment turns it on too. `resources_in
 
 The scene's active `Camera` is used in play mode and in games. The editor has its own camera ([Viewport navigation](../editor/viewport-navigation.md)).
 
+## A lost graphics device
+
+> **Available since:** 0.2.0
+
+A graphics driver can take its device away while a game or the editor runs: the driver is updated, Windows resets it because the card did not answer, or the card is gone.
+
+- **Games, the editor and the Hub go on** with a new device in the same window. The world, the scripts, physics, sounds and the interface stay as they are; textures, meshes and fonts are read again.
+- **A driver that restarts** needs a moment, so a new device is tried for about 5 seconds. The device of Windows that draws on the processor is taken only when nothing else came back by then.
+- **The program ends with a message** when no device comes back, or when it is lost 4 times within 10 seconds. A game calls `on_stop` before that, so it can still save. The editor writes unsaved scenes and scripts to `.zovex\recovered\`.
+
 ## Honest status reporting
 
 `render_info` reports what the GPU supports and what the engine actually uses:
@@ -94,4 +104,5 @@ The scene's active `Camera` is used in play mode and in games. The editor has it
 - No ray-traced rendering, global illumination, image-based lighting or reflection probes.
 - No TAA or MSAA; FXAA is the only anti-aliasing.
 - Only the first directional light in a scene is used. Point and spot lights cast no shadows, and at most 16 of them are drawn at once.
-- The morph targets, cameras and lights of glTF files are not read ([Materials, textures and models](materials-and-models.md#limitations)).
+- A cut-out surface (`mask`) casts the shadow of its whole mesh, without the holes.
+- The morph targets, colors of vertices, cameras and lights of glTF files are not read ([Materials, textures and models](materials-and-models.md#limitations)).

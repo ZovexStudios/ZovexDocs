@@ -27,7 +27,7 @@ MyGame\
   "format": "zovex.project",
   "version": 1,
   "name": "MyGame",
-  "engine": "^0.1.0",
+  "engine": "^0.2.0",
   "language": "zovexscript",
   "main_scene": "scenes/main.zxscene",
   "modules": ["zovex.render", "zovex.script", "zovex.physics", "zovex.audio", "zovex.ui"],
@@ -40,7 +40,7 @@ MyGame\
 | Key | Meaning |
 |---|---|
 | `format`, `version` | File format marker; version 1 since 0.1.0 |
-| `engine` | Engine version requirement, e.g. `^0.1.0` |
+| `engine` | The engine the project was made for, e.g. `^0.2.0`. An older one is [taken over](upgrading.md) (since 0.2.0) |
 | `language` | Since 0.1.2: `zovexscript` (default when missing), `rust` or `mixed` ([Choosing a language](../programming/overview.md)) |
 | `modules` | Optional engine modules: `zovex.render`, `zovex.script`, `zovex.physics`, `zovex.native` (Rust code, since 0.1.2), `zovex.audio` and `zovex.ui` (sound and the interface of the game, since 0.1.8). A game runs only these; the precompiled runtime contains all of them ([Precompiled runtimes](../building/runtimes.md#modules-in-a-runtime)). Unknown ids are reported by `zovex validate`. |
 | `render.backend` | `auto`, `dx12` or `vulkan` |
@@ -58,5 +58,6 @@ Change settings in the editor's **Project** tab or with the `project_set` comman
 - `.zovex\editor.json` exists while the editor is open (see [Live editor bridge](../mcp/live-editor.md)).
 - `.zovex\native\` holds the verified copies of trusted native libraries, and `.zovex\native_build.log` the output of the last native build ([Native code trust](../programming/native-trust.md)).
 - `.zovex\saves\` holds the [saved games](../gameplay/saved-games.md) of a game that runs from its project.
+- `.zovex\profiles\` holds [recordings](../resources/profiler.md#recordings), `.zovex\crashes\` [crash reports](../resources/crash-reports.md), and `.zovex\backup\` the old files of a project that was [taken over](upgrading.md) (since 0.2.0).
 
 Asset commands cannot write or delete anything in `.zovex\` or the project file.

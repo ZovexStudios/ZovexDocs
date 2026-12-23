@@ -6,6 +6,11 @@
 | `no suitable GPU` or a backend error at start | Try the other backend: `--backend dx12` or `--backend vulkan`. Update the GPU driver. |
 | `SPIR-V compiler not found` / `DXIL compiler not found` | Install the Vulkan SDK or Windows SDK, or set `ZOVEX_DXC_SPIRV` / `ZOVEX_DXC_DXIL`. Only needed for `zovex shader`. |
 | A `zovex build` error | Since 0.1.3 game builds need no engine source. The messages and their fixes are in [Build troubleshooting](../building/troubleshooting.md). |
+| `project requires engine ^0.1.9 but this is 0.2.0` | Take the project over: the editor asks, or run `zovex upgrade` ([Projects of an older engine](../getting-started/upgrading.md)). |
+| A command fails with an argument that it does not know | Since 0.2.0 commands refuse unknown arguments; before, they passed over them. The message names the ones that the command has. |
+| `zovex test` fails since 0.2.0, although every assertion holds | A script or Rust code of the game stopped with an error, or the Rust code is not built or not trusted. The output names it. |
+| The game or the editor crashed | A [crash report](../resources/crash-reports.md) names the place in the code. The message says where the file is. |
+| `the graphics device was lost; drawing goes on with …` in the log | The driver was updated or reset. Nothing needs to be done ([A lost graphics device](../rendering/overview.md#a-lost-graphics-device)). |
 | An MCP call fails with `[permission_denied]` | The project does not grant that permission, or the command is dangerous. See [Permissions and safety](../mcp/permissions.md). |
 | A script stopped working in play mode | It hit a run-time error and was disabled. Check the Console or `script_errors`, fix the script, and save. |
 | A gamepad does nothing | It needs XInput ([Gamepads](../gameplay/input.md#gamepads)), and in the editor the Game view has to be in front. **Project → Input** shows how many gamepads are connected and the values of the actions. |
@@ -21,6 +26,7 @@
 | 0.1.7 reports `unknown module 'zovex.audio'` | The project uses 0.1.8. Open it with 0.1.8. |
 | A model does not move | It was imported before 0.1.9: press **Import again** in its details. Otherwise check that its root has an `Animator` with a `clip` or a `controller`, and that nobody renamed the entities of its joints ([Animation](../gameplay/animation.md)). |
 | Bodies fall through a tile map | Its tiles are walls only when their slice is **Solid** and `collision` is on, and only with the physics module ([Tile maps](../gameplay/2d.md#tile-maps)). |
+| A script no longer writes to a vector, rotation or color since 0.2.0 | The value is infinity or "not a number", from a division by zero for example. The message names the field. Before, the object was gone without a word. |
 | Bodies roll or tumble since 0.1.6 | Dynamic bodies turn now. Set `lock_rotation` on the `RigidBody` of bodies that must stay upright ([Physics](../physics/overview.md#components)). |
 | Editor preferences were reset | The file was invalid and was kept as `editor_preferences.json.corrupt`. See [Preferences](../editor/preferences.md). |
 | The camera keeps moving or the cursor is hidden | Release the right mouse button, or switch to another window and back; focus loss always stops the camera. |

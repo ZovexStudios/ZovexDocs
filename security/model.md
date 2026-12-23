@@ -10,6 +10,7 @@
 | Live editor bridge | Local connections only, random per-session token, at most 4 clients ([Live editor bridge](../mcp/live-editor.md)) |
 | ZovexScript | No network or process access, and no file access besides the [saved games](../gameplay/saved-games.md) of the game itself; instruction budget per call ([Limits and safety](../zovexscript/limits.md)) |
 | Script plugins | Sandboxed: only `log`, 1M instructions per call, `read` permission |
+| Crash reports and recordings | Stay on the computer; the engine sends nothing ([Crash reports](../resources/crash-reports.md)) |
 | Native plugins | **Not sandboxed.** Full rights of the engine process. Since 0.1.2 loaded only after you trust the exact DLL ([Native plugins](../plugins/native.md)) |
 | Rust native code | **Not sandboxed.** Built and loaded only after your decision per project and per file (SHA-256), stored in your user profile, never in the project; MCP cannot grant it ([Native code trust](../programming/native-trust.md)) |
 | Game builds | Use a precompiled runtime only after checking its hashes, engine version, architecture and imports; build Rust code and pack native plugins only after your trust decision; replace an output folder only when it holds a previous build ([Building a game](../building/game-builds.md#the-output-folder)) |

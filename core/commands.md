@@ -45,6 +45,8 @@ The table is generated from the engine's command registry (`zovex commands`).
 | `project_create` | project.write | yes | Creates a new project directory from a template (writes outside the open project, so it is a dangerous command). |
 | `project_validate` | read |  | Checks the project file, main scene and scripts; returns problems. |
 | `project_set` | project.write |  | Changes a project setting: name, main_scene, backend (auto\|dx12\|vulkan), vsync, window_title, window_width, window_height, language (zovexscript\|rust\|mixed; also enables the modules it needs, takes effect when the project is reopened). |
+| `project_upgrade` | project.write |  | Takes a project of an older engine over to this one: the engine it asks for, and the SDK copy of its Rust code (which then has to be built again). The files that change are copied to .zovex/backup/ first, and one that cannot be written leaves everything as it was. A project that this engine takes as it is stays untouched; one of a newer engine is refused. |
+| `native_sdk_update` | project.write |  | Replaces the SDK copy of the project's Rust code (native/sdk/) with the one of this engine. The old files are kept in .zovex/backup/, and files that were changed by hand are named. It builds nothing: build the Rust code again afterwards. A copy of a newer engine stays. |
 | `native_add` | project.write |  | Adds native Rust code to the open project: creates native/ (Cargo project, an example behaviour, the SDK copy), sets the language to mixed (ZovexScript projects) and enables zovex.native. Scenes and scripts are kept; an existing native/ folder is never overwritten. Nothing is built or loaded: building needs the user's trust decision, and native code is not sandboxed. |
 | `module_list` | read |  | All registered modules with state, dependencies and whether the project enables them. |
 | `module_set_enabled` | project.write |  | Enables or disables an optional module in the project (takes effect when the project is reopened). |
@@ -70,9 +72,8 @@ The table is generated from the engine's command registry (`zovex commands`).
 | `selection_get` | read |  | The editor selection. |
 | `play_start` | editor |  | Enters play mode (scripts and physics run; the scene is restored on stop). |
 | `play_pause` | editor |  | Pauses or resumes play mode. |
+| `game_time` | editor |  | Pause and speed of the running game, as its own code sets them (`time.pause`, `time.set_speed`). Scripts, behaviours and sounds with `when_paused` go on in a pause, and the interface works. |
 | `play_stop` | editor |  | Leaves play mode and restores the edited scene. |
-| `play_step` | editor |  | Simulates frames (works without a window): enters play mode if needed, runs `frames` updates of `dt` seconds. |
-| `game_test` | editor |  | Runs the scene in play mode for N frames, evaluates assertions on component fields, then restores the scene. Assertion: {"entity": "Name", "component": "Transform", "field": "position", "op": "changed\|eq\|gt\|lt", "value": ...}. |
 | `profiler_get` | read |  | Frame timing summary (avg/min/max/p95/p99 ms, FPS, GPU ms) and the latest frame's CPU scopes, counters and GPU passes. Unmeasured values are null. |
 | `log_tail` | read |  | Recent engine log lines. |
 | `asset_list` | read |  | Project files by kind (texture, mesh, scene, script, shader, ...). |
@@ -111,12 +112,19 @@ The table is generated from the engine's command registry (`zovex commands`).
 | `tilemap_get` | read |  | The tiles of a Tilemap: how many, their bounds [first column, first row, last column, last row], and those in `rect` (default: all) as [x, y, name], at most 65536. |
 | `tilemap_paint` | scene.write |  | Puts a slice of the map's sprite sheet into cells; an empty tile clears them. The cells are a list, a rectangle, or the area of equal tiles around a cell; at most 65536 in one call. |
 | `particles_emit` | editor |  | Play mode only: a ParticleEmitter sends out particles at once (0 only counts). Returns how many it has. |
+| `profile_record` | project.write |  | Records when each part of the next frames runs, on every thread and on the graphics card, into .zovex/profiles/<name>.zxprofile. It ends by itself after `frames` frames; with `stop` it ends now. With `over_ms` only frames that took longer are kept (and counted for `frames`), to catch rare slow ones. |
+| `profile_list` | read |  | The recordings of this project (profile_record). |
+| `profile_show` | read |  | What a recording says: the average frame, and the slowest frames with what each did longer than the average one. `ms` of a part is its own time, without the parts inside it; those of the main thread add up to the frame. |
+| `profile_compare` | read |  | What an average frame needs in two recordings, what changed most first: milliseconds and calls per frame in [a, b]. |
+| `profile_delete` | project.write | yes | Deletes a recording of this project (cannot be undone, so it is a dangerous command). |
+| `play_step` | editor |  | Simulates frames (works without a window): enters play mode if needed, runs `frames` updates of `dt` seconds while the player does what `input` says. What is down stays down in later calls, until it goes up or play mode ends. |
+| `game_test` | editor |  | Runs the scene in play mode for N frames while the player does what `input` says, evaluates assertions, then restores the scene. It starts without saved games and leaves those of the project alone. Assertions: {"entity": "Name", "component": "Transform", "field": "position", "op": "changed\|eq\|gt\|lt", "value": ...} for a field, {"saved": "key", "op": ..., "value": ...} for a value that the game keeps, {"scene": "scenes/two.zxscene"} for the scene that runs at the end. |
 | `model_import` | project.write |  | Imports a glTF model (.gltf or .glb) of the project: a material file (.zxmat) per material, the images inside the model as files, and a prefab of its node tree next to the model whose meshes point into it (model.glb#mesh.primitive). A model with a skeleton or animations gets an Animator with its first clip (model.glb#Walk). Refuses to replace files unless `overwrite` is set. |
 | `material_create` | project.write |  | Writes a new material file (.zxmat), with `values` for the fields to set (see material_get). |
 | `material_get` | read |  | The fields of a material file, with the kind of each: color [r, g, b, a] in sRGB, a number with its range, a texture path (PNG or JPEG of the project, or "") with its role, true/false, or the alpha mode (opaque, mask, blend). |
 | `material_set` | project.write |  | Changes fields of a material file. Meshes using it change at once. |
 | `asset_move` | project.write |  | Moves or renames a file or folder of the project, and updates what refers to it: scenes, prefabs, materials, sprite sheets, state machines, the open scene, the startup scene, and script strings that are exactly the path. Patterns of build.include and build.exclude are not changed. Undo does not move it back. |
-| `screenshot` | read |  | Renders the scene camera's view with the game's interface, offscreen (or with the attached renderer), and returns it as a PNG image; optionally saves it under .zovex/screenshots. |
+| `screenshot` | read |  | Renders the scene camera's view with the game's interface, offscreen (or with the attached renderer), and returns it as a PNG image; optionally saves it under .zovex/screenshots. `warnings` names what could not be drawn. |
 | `render_info` | read |  | GPU, backend, driver, queried features (ray tracing, mesh shaders, ...), memory and last-frame statistics. |
 | `shader_compile` | build |  | Compiles an HLSL file in the project with the official DXC compiler to DXIL and/or SPIR-V. |
 | `script_create` | project.write |  | Creates a .zescript file (from `source`, or a commented template with a component and on_update). |

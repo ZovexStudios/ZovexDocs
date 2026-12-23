@@ -1,6 +1,6 @@
 # Rust native code
 
-> **Available since:** 0.1.2 · **Platforms:** Windows x64 · game module ABI 1.5 · Rust SDK 0.1.9
+> **Available since:** 0.1.2 · **Platforms:** Windows x64 · game module ABI 1.6 · Rust SDK 0.2.0
 
 Rust and mixed projects contain a Rust crate in `native\`. It is built into a DLL (a *native module*) that the engine loads, after you trust it. Its gameplay code is written as **behaviours**: Rust types attached to entities with a `NativeBehaviour` component.
 
@@ -54,14 +54,14 @@ The SDK copy belongs to the project. **Project → Native** shows the engine's S
 
 ## Versions
 
-| Version | In 0.1.9 | Meaning |
+| Version | In 0.2.0 | Meaning |
 |---|---|---|
-| Engine | 0.1.9 | The Zovex Engine release |
-| Rust SDK | 0.1.9 | The engine release the SDK came with |
-| Game module ABI | 1.5 | The binary interface between the engine and a native module. It changes only when that interface changes, not with every engine release. |
+| Engine | 0.2.0 | The Zovex Engine release |
+| Rust SDK | 0.2.0 | The engine release the SDK came with |
+| Game module ABI | 1.6 | The binary interface between the engine and a native module. It changes only when that interface changes, not with every engine release. |
 
-- **Loading:** whether a built module loads depends only on the ABI version. The major versions must match, and the module's minor version must not be newer than the engine's. Engine 0.1.9 (ABI 1.5) loads modules built for ABI 1.0 to 1.5. Older engines refuse newer modules: 0.1.8 loads up to ABI 1.4, 0.1.6 and 0.1.7 load up to ABI 1.3, 0.1.5 up to 1.2, 0.1.3 and 0.1.4 up to 1.1.
-- **Projects:** a project keeps the SDK copy it was created with. The engine does not update it. To move a project to a newer SDK, replace `native\sdk\` with the `sdk\` folder of the release and build again. What 0.1.5 added needs its SDK or a newer one: component fields, scenes, prefabs, messages, input actions, gamepads and saved games. What 0.1.6 added needs its SDK or a newer one: collision callbacks, rays, overlaps and the character controller. What 0.1.8 added needs its SDK or a newer one: [sound](../gameplay/audio.md) and the buttons of the [game UI](../gameplay/game-ui.md). What 0.1.9 added needs its SDK: [animators](../gameplay/animation.md), and [tile maps and particles](../gameplay/2d.md). Everything else about materials, sounds and the interface are component fields ([Component fields](#component-fields)).
+- **Loading:** whether a built module loads depends only on the ABI version. The major versions must match, and the module's minor version must not be newer than the engine's. Engine 0.2.0 (ABI 1.6) loads modules built for ABI 1.0 to 1.6. Older engines refuse newer modules: 0.1.9 loads up to ABI 1.5, 0.1.8 up to 1.4, 0.1.6 and 0.1.7 load up to ABI 1.3, 0.1.5 up to 1.2, 0.1.3 and 0.1.4 up to 1.1.
+- **Projects:** a project keeps the SDK copy it was created with, until you [take it over](../getting-started/upgrading.md) to a newer engine or replace the copy alone with `zovex native update-sdk` (since 0.2.0). Build the code again afterwards. What 0.1.5 added needs its SDK or a newer one: component fields, scenes, prefabs, messages, input actions, gamepads and saved games. What 0.1.6 added needs its SDK or a newer one: collision callbacks, rays, overlaps and the character controller. What 0.1.8 added needs its SDK or a newer one: [sound](../gameplay/audio.md) and the buttons of the [game UI](../gameplay/game-ui.md). What 0.1.9 added needs its SDK or a newer one: [animators](../gameplay/animation.md), and [tile maps and particles](../gameplay/2d.md). What 0.2.0 added needs its SDK: [pause and speed](../gameplay/time.md), random numbers and [the mouse of a camera](../gameplay/input.md#the-mouse-of-a-camera). Everything else about materials, sounds and the interface are component fields ([Component fields](#component-fields)).
 - **Checking:** `zovex native compat` compares the project's SDK copy with the engine:
 
 ```powershell
@@ -70,14 +70,14 @@ zovex native compat --project C:\Games\MyRustGame
 
 ```json
 {
-  "engine": "0.1.9",
-  "engine_sdk": "0.1.9",
-  "engine_abi": "1.5",
-  "project_sdk": "0.1.2",
-  "project_abi": "1.0",
+  "engine": "0.2.0",
+  "engine_sdk": "0.2.0",
+  "engine_abi": "1.6",
+  "project_sdk": "0.1.9",
+  "project_abi": "1.5",
   "verdict": "compatible_older_sdk",
   "loads": true,
-  "note": "SDK 0.1.2 is older than this engine's 0.1.9: modules load; newer SDK API needs an updated copy"
+  "note": "SDK 0.1.9 is older than this engine's 0.2.0: modules load; newer SDK API needs an updated copy"
 }
 ```
 
@@ -147,7 +147,7 @@ Unknown keys and values of the wrong type are reported, and the default is used.
 | `on_trigger_enter(ctx, entity, other)`, `on_trigger_exit(ctx, entity, other)` | When the entity and a trigger began or stopped overlapping (since 0.1.6) |
 | `on_stop(ctx, entity)` | Once, when play stops, the game goes on in another scene, or the component is disabled, removed or changed. Not called when the entity itself was destroyed. |
 
-The instance is dropped after `on_stop`. Pause stops all callbacks. Stop restores the scene as it was before Play, as for ZovexScript.
+The instance is dropped after `on_stop`. **Pause** in the editor stops all callbacks. While the game [pauses itself](../gameplay/time.md), only `NativeBehaviour` components with `when_paused` get `on_update`; messages still arrive (since 0.2.0). Stop restores the scene as it was before Play, as for ZovexScript.
 
 Only `create` must be written. Since SDK 0.1.3 (ABI 1.1), a callback you leave out answers "not implemented", and the engine stops calling it for that behaviour, so unused callbacks cost nothing. Modules built with an older SDK (ABI 1.0) get every callback, as before. Modules built for ABI 1.2 or older get no collision callbacks.
 
@@ -169,11 +169,13 @@ Every callback receives a `Context`. It is valid only during that callback; the 
 |---|---|
 | Log | `log`, `warn`, `error_log` |
 | Time and engine | `time` (`delta`, `fixed_delta`, `elapsed`, `frame`), `engine_version`, `abi_version`, `has(capability)` |
+| [Pause and speed](../gameplay/time.md) (since 0.2.0) | `pause`, `is_paused`, `set_speed`, `speed`, `real_delta` |
+| [Random numbers](../gameplay/overview.md#random-numbers) (since 0.2.0) | `random`, `random_range` |
 | Entities | `create_entity`, `find_entity`, `is_alive`, `destroy`, `name`, `entity_count`, `query(component)` |
 | Transform | `transform`, `set_transform`, `position`, `set_position`, `translate`, `rotation`, `set_rotation`, `rotate`, `scale`, `set_scale` |
 | Components (since 0.1.5) | `get`, `set`, `has_component`, `add_component`, `remove_component` ([below](#component-fields)) |
 | Hierarchy (since 0.1.5) | `parent`, `set_parent`, `child` |
-| Input | `key_down`, `key_pressed`, `mouse_down`, `mouse_position` |
+| Input | `key_down`, `key_pressed`, `mouse_down`, `mouse_position`; since 0.2.0 [the mouse of a camera](../gameplay/input.md#the-mouse-of-a-camera): `mouse_delta`, `mouse_wheel`, `capture_mouse`, `mouse_captured` |
 | [Input actions](../gameplay/input.md) (since 0.1.5) | `action`, `action_down`, `action_pressed`, `action_released` |
 | [Gamepads](../gameplay/input.md#gamepads) (since 0.1.5) | `pad_connected`, `pad_down`, `pad_pressed`, `pad_axis`, `pad_rumble` |
 | [Scenes](../gameplay/scenes.md) and [prefabs](../gameplay/prefabs.md) (since 0.1.5) | `load_scene`, `current_scene`, `quit`, `spawn_prefab` |
@@ -323,6 +325,8 @@ Without it, `zovex build` warns that the module imports `VCRUNTIME140.dll`.
 ## Profiling
 
 The profiler shows native time as `native` (frame update) and `native.fixed` (fixed steps), with one entry per behaviour, `native:<Behaviour>`, holding the time and the number of calls. **Project → Native** shows the same per-behaviour times during play. See [Profiler and benchmarks](../resources/profiler.md).
+
+When native code ends the program, a [crash report](../resources/crash-reports.md) names the function and the line (since 0.2.0). A panic that the program survives leaves a report too.
 
 ## Limitations
 

@@ -42,6 +42,7 @@ The table is generated from the engine (`component_types`). Types:
 |  | `pivot` | vec2 |  |
 |  | `layer` | int |  |
 |  | `pixel_art` | bool |  |
+|  | `additive` | bool |  |
 |  | `visible` | bool |  |
 | **Tilemap** | `sheet` | asset |  |
 |  | `cell_size` | vec2 |  |
@@ -86,10 +87,12 @@ The table is generated from the engine (`component_types`). Types:
 | **Script** | `path` | asset |  |
 |  | `enabled` | bool |  |
 |  | `properties` | string |  |
+|  | `when_paused` | bool |  |
 | **NativeBehaviour** | `module` | string |  |
 |  | `behaviour` | string |  |
 |  | `enabled` | bool |  |
 |  | `properties` | string |  |
+|  | `when_paused` | bool |  |
 | **RigidBody** | `body` | enum | `Dynamic`, `Static`, `Kinematic` |
 |  | `mass` | float |  |
 |  | `velocity` | vec3 |  |
@@ -127,6 +130,7 @@ The table is generated from the engine (`component_types`). Types:
 |  | `looping` | bool |  |
 |  | `play_on_start` | bool |  |
 |  | `paused` | bool |  |
+|  | `when_paused` | bool |  |
 |  | `spatial` | bool |  |
 |  | `pan` | float |  |
 |  | `min_distance` | float |  |

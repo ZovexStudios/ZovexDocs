@@ -7,7 +7,7 @@ The engine contains infrastructure to verify signed license files offline. **No 
 What the verifier checks:
 
 - the issuer's ECDSA P-256 signature (Windows CNG);
-- the validity window (`not_before`, `expires`);
+- the time: it was not issued more than a day ahead of the clock, and `expires` has not passed;
 - an optional machine binding (a SHA-256 fingerprint of CPU name, logical CPU count and RAM size).
 
 Possible results: `valid`, `expired`, `not_yet_valid`, `wrong_machine`, `untrusted`, `malformed`.

@@ -6,6 +6,8 @@
 
 | Message | Cause and fix |
 |---|---|
+| The project asks for another engine: `project requires engine ^0.1.9 but this is 0.2.0` | Take the project over with `zovex upgrade` or in the editor ([Projects of an older engine](../getting-started/upgrading.md)). |
+| A warning that the SDK copy is older than the engine | The build goes on. `zovex native update-sdk` replaces the copy ([Only the SDK copy](../getting-started/upgrading.md#only-the-sdk-copy)). |
 | `no shipping runtime found (looked in: …)` | The release's `runtimes\` folder is missing or was moved. Use the complete release archive, pass `--runtimes <dir>`, or set `ZOVEX_RUNTIMES`. |
 | A runtime is refused: `SHA-256 does not match`, `built for engine …` | A runtime file was changed, or it belongs to another engine version. Extract the release again; never edit runtime folders. `zovex runtime list` shows every check. |
 | `… exists and is not a previous Zovex build (…); nothing in it was changed` | The output folder holds files a build did not write. Choose another folder or empty it yourself. |

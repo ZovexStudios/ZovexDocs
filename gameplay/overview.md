@@ -18,6 +18,9 @@ Games of several scenes, prefabs, messages between entities, input actions, game
 | [Animation](animation.md) (since 0.1.9) | `anim.play`, `anim.set`, `anim.trigger`, `anim.state`, … | `play_animation`, `set_animation_float`, `trigger_animation`, `animation`, … |
 | [Tile maps](2d.md#tile-maps) (since 0.1.9) | `tilemap.get`, `tilemap.set`, `tilemap.cell_x`, `tilemap.cell_y`, `tilemap.center` | `tile`, `set_tile`, `tile_at`, `tile_center` |
 | [Particles](2d.md#particles) (since 0.1.9) | `particles.emit`, `particles.clear`, `particles.count` | `emit_particles`, `clear_particles`, `particle_count` |
+| [Pause and speed](time.md) (since 0.2.0) | `time.pause`, `time.paused`, `time.set_speed`, `time.speed` | `pause`, `is_paused`, `set_speed`, `speed` |
+| [The mouse of a camera](input.md#the-mouse-of-a-camera) (since 0.2.0) | `input.capture_mouse`, `input.mouse_dx`, `input.mouse_dy` | `capture_mouse`, `mouse_delta` |
+| [Random numbers](#random-numbers) | `random.float`, `random.range` | `random`, `random_range` (since 0.2.0) |
 | Components of any entity | `target.Light.range`, `entity.has`, `entity.add`, `entity.remove` | `get`, `set`, `has_component`, `add_component`, `remove_component` |
 | Hierarchy | `entity.parent`, `entity.child` | `parent`, `set_parent`, `child` |
 
@@ -35,6 +38,14 @@ While a game runs, each frame goes through these steps:
 6. The game ends here when gameplay code asked for it.
 
 Both languages work on the same entities, so a value that one of them writes is what the other reads in its next callback.
+
+While the game is [paused](time.md), `on_update` runs only for the scripts and behaviours with `when_paused`, and the fixed steps do not run at all.
+
+## Random numbers
+
+`random.float()` gives a number from 0 up to 1, `random.range(from, to)` one between two others. In Rust they are `ctx.random()` and `ctx.random_range(from, to)`. Scripts and Rust code draw from the same row of numbers.
+
+Since 0.2.0 a game gets other ones every time somebody starts it. `zovex test`, `zovex bench` and `play_step` give it the same ones in every run, so that a test which passed once passes again.
 
 ## Limitations
 

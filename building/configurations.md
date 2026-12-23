@@ -13,9 +13,9 @@ Each configuration has its own precompiled runtime: four separate compilations o
 | Optimization | light (fast to compile) | optimized, with debug information | full, with link-time optimization | full, with link-time optimization |
 | Debug assertions and overflow checks | yes | yes | no | no |
 | Console window and log | yes | yes | yes | no: errors appear in a message box |
-| Automation options (`--frames`, `--screenshot`, `--backend`) | yes | yes | yes | no |
+| Automation options (`--frames`, `--screenshot`, `--backend`; since 0.2.0 also `--profile`, `--profile-over`, `--lose-device`, `--crash`) | yes | yes | yes | no |
 | ZovexScript compiler inside the runtime | yes | yes | yes | no: runs the packed bytecode only |
-| Runtime size (0.1.9) | about 5.2 MB | about 5.1 MB | about 4.9 MB | about 4.5 MB |
+| Runtime size (0.2.0) | about 5.8 MB | about 5.6 MB | about 5.3 MB | about 5.0 MB |
 
 In every configuration:
 
@@ -28,7 +28,7 @@ Shipping is the default. Use Debug or Development while you look for a problem, 
 
 The names of 0.1.2 still work: `--profile dev` is Debug, `development` is Development and `release` is Shipping.
 
-Debug symbols of the runtimes are not distributed.
+Debug symbols of the runtimes are not distributed. Since 0.2.0 a game that crashes leaves a [crash report](../resources/crash-reports.md) in every configuration.
 
 ## Graphics backend
 
@@ -55,6 +55,8 @@ C:\Games\MyGame\build\MyGame\MyGame.exe --frames 300 --screenshot 120 shot.png -
 - `--frames N` plays N frames and exits; the console shows `N frames in Xs on dx12` (or `vulkan`).
 - `--screenshot FRAME PATH` saves that frame as a PNG.
 - `--backend B` overrides the build's backend.
+- `--profile FILE` makes a [recording](../resources/profiler.md#recordings) that is written when the game ends, and with `--profile-over MS` only of slow frames (since 0.2.0).
+- `--lose-device N` takes the [graphics device](../rendering/overview.md#a-lost-graphics-device) away before frame N, and `--crash N` ends the program with an error in frame N, to try out both (since 0.2.0).
 
 Every configuration answers `--zovex-build-info` with a JSON description of the executable: engine version, configuration, modules, graphics backends, features and interface versions. A Shipping game has no console, so pipe its answer:
 

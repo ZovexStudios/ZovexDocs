@@ -74,7 +74,7 @@ How an image is used decides how it is stored for the GPU:
 | Exact | sprites, sprite sheets, particles and pictures of the game UI | uncompressed RGBA8, sRGB |
 
 - Every texture has mipmaps. Block compression needs a width and a height that are multiples of 4; other images stay uncompressed. A compressed texture is close to its image, but not identical to it.
-- PNG and JPEG (baseline and progressive) images are read.
+- PNG and JPEG (baseline and progressive) images are read, up to 16384 × 16384 pixels.
 - Textures load in the background: a mesh is drawn without its texture until the texture is ready. Screenshots wait for the textures they show.
 - The editor and the CLI keep the converted textures in `.zovex\textures\` in the project, so an image is converted once. A changed image is converted again. The folder can be deleted; it is made again when needed.
 - Game builds convert every texture once for each use and pack the result in place of the image ([Cooking](../building/assets-and-cache.md#cooking)).
@@ -87,7 +87,9 @@ How an image is used decides how it is stored for the GPU:
 - **Read:** positions, normals, texture coordinates, tangents (made when missing), the node tree, skeletons and animations (since 0.1.9, [Animation](../gameplay/animation.md)), materials (with `KHR_materials_emissive_strength` and `KHR_materials_unlit`) and images (PNG or JPEG, in files or embedded).
 - **Buffers** come from the `.glb` file, from `data:` URIs or from files next to the model in the project. Web addresses are refused.
 - **Refused with a message:** files that need an extension (Draco compression, for example), sparse accessors, primitives other than triangles, and data that runs past its buffers.
-- **Warnings:** a second set of texture coordinates and `KHR_texture_transform` are not used.
+- **Not read, with a warning at the import** (since 0.2.0 for all of them): a second set of texture coordinates, `KHR_texture_transform` and every other extension, morph targets (shape keys), colors of vertices, cameras, lights, and more than four joints for a vertex.
+- **Leaves and fences from Blender:** a material whose alpha comes straight from an image is exported as see-through. See-through meshes are sorted as a whole and cast no shadow, so leaves that cross each other look wrong. With a *Math* node set to *Round* or *Greater Than* between the image and the alpha, the exporter writes a cut-out surface.
+- **Mirrored nodes** (a negative scale, as *Mirror* leaves it in Blender) are drawn and lit as the mirror image (since 0.2.0).
 
 ### Importing a model
 
@@ -108,7 +110,7 @@ A build packs the material files that scenes, prefabs and scripts name, with the
 
 ## Limitations
 
-- glTF: no morph targets, cameras or lights; one set of texture coordinates; `KHR_texture_transform` is not applied; no Draco, meshopt or KTX2 compression.
+- glTF: no morph targets, colors of vertices, cameras or lights; one set of texture coordinates; `KHR_texture_transform` is not applied; no Draco, meshopt or KTX2 compression.
 - FBX files are not read.
 - Images whose width or height is not a multiple of 4 are not compressed.
 - In the editor, moving a file and changing a material file are not undo steps.

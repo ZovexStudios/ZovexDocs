@@ -42,9 +42,10 @@ The Rust and Mixed samples include their built module, compiled from the sample'
 
 ## Uninstalling
 
-Delete the folder. Per-user data lives in two places under `%LOCALAPPDATA%`:
+Delete the folder. Per-user data lives in these places under `%LOCALAPPDATA%`:
 
 - `ZovexHub\`: the lists of recent projects and engine versions, and Hub packages;
-- `ZovexEngine\`: editor preferences and your trust decisions for native code.
+- `ZovexEngine\`: editor preferences, your trust decisions for native code, and [crash reports](../resources/crash-reports.md) of the Hub and the CLI (since 0.2.0);
+- `ZovexGames\`: saved games and crash reports of the games that you built and played.
 
 Delete them too if you want to remove everything.

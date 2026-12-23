@@ -74,6 +74,7 @@ A sound that belongs to an entity, such as music or an engine, is an `AudioSourc
 | `looping` | off | Starts again at its end, without a gap |
 | `play_on_start` | on | Plays when play mode, the scene or the entity starts |
 | `paused` | off | Holds the sound where it is |
+| `when_paused` | off | Goes on while the [game is paused](time.md): music, the sounds of a menu (since 0.2.0) |
 | `spatial` | off | Heard from the place of the entity |
 | `pan` | 0 | −1 left, 1 right; not for spatial sounds |
 | `min_distance` | 1 | Spatial: full volume up to this distance |
@@ -123,7 +124,7 @@ A file is read in the background before its first use. A missing or damaged file
 - **Drag a sound into the Scene view** to make an entity that plays it from there. **Entity → Sound** makes one without a file.
 - Selected spatial sounds show two spheres: full volume inside the small one, silence outside the large one.
 - **Project → Audio** has a slider and a level meter for each bus, the number of sounds playing, and the reason when nothing is heard. The middle of a slider is 100 %, the right end 400 %.
-- **Pause** holds every sound of the game, **Stop** ends them.
+- **Pause** in the toolbar holds every sound of the game, **Stop** ends them.
 
 ## In game builds
 
@@ -132,6 +133,7 @@ A build packs the sounds that scenes, prefabs and whole paths in scripts name, u
 ## Good to know
 
 - **Another scene:** the sounds of the old scene's entities end; those of `play_sound` and `play_sound_at` ring out.
+- **The game pauses itself** ([Pause and speed](time.md), since 0.2.0): an `AudioSource` waits, unless it has `when_paused`. `play_sound` plays, so that the buttons of a menu can click.
 - **128 sounds** play at the same time. One more is not started, with one warning.
 - **Too loud:** when all sounds together go above full scale, Master is turned down for that moment instead of being cut off.
 - **Devices:** the sound follows the default output device of Windows while the game runs. Without a device the game goes on in silence.

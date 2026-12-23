@@ -144,7 +144,8 @@ Sizes and positions are in **units** of the canvas. In all points, 0, 0 is the t
 - **Enter, Space and A** press the chosen button.
 - Keys and gamepads stay in the topmost visible canvas that has an enabled button and `navigation`: with a pause menu on top of the game, only the menu's buttons are chosen.
 - The buttons do not take input away from the game: `input.key_pressed("Space")` is also true in the frame in which Space presses a button.
-- Hiding a canvas does not stop the game behind it, and gameplay code cannot pause the game yet: a pause menu needs a value that the other scripts look at.
+- Showing a canvas does not stop the game behind it: a pause menu calls `time.pause` ([Pause and speed](time.md), since 0.2.0). Its buttons work in the pause.
+- While the game has [captured the mouse](input.md#the-mouse-of-a-camera) there is no pointer. Keys and gamepads still work.
 
 The message arrives in the frame of the press, after `on_update`.
 
@@ -156,7 +157,7 @@ Put a TrueType or OpenType file (`.ttf`, `.otf`) into the project and choose it 
 Whether a font may be shipped with a game is a matter of its license. The engine does not check it.
 {% endhint %}
 
-Letters are drawn at the size in which they are shown, up to 256 pixels high; larger text is stretched from there. A file that cannot be used gives a warning, and Segoe UI takes its place.
+Letters are drawn at the size in which they are shown, up to 256 pixels high; larger text is stretched from there. Since 0.2.0 only the letters that the texts of a size need are made, when such a text is shown for the first time: about 2 ms for each size. A menu with few sizes opens faster. A file that cannot be used gives a warning, and Segoe UI takes its place.
 
 ## Commands
 

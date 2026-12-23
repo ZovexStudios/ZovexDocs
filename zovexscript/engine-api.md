@@ -9,6 +9,11 @@ The list below is generated from the engine (`zovex call script_api`, or the `sc
 |---|---|
 | `log(string) -> ()` | Writes a line to the engine log. |
 | `time.delta() -> float` | Seconds since the previous frame. |
+| `time.real_delta() -> float` | Seconds since the previous frame for the player, whatever the pause and the speed of the game. |
+| `time.pause(bool) -> ()` | The game stands from the next frame on, or goes on. Scripts with `when_paused` still run. |
+| `time.paused() -> bool` | The game is paused. |
+| `time.set_speed(float) -> ()` | Speed of the game from the next frame on, 0 to 10: 1 is usual, 0.5 slow motion. |
+| `time.speed() -> float` | Speed of the game. |
 | `time.elapsed() -> float` | Seconds since play started. |
 | `time.frame() -> int` | Frame counter. |
 | `input.key_down(string) -> bool` | Key held (names: A-Z, 0-9, Left, Right, Up, Down, Space, Enter, Escape, Shift, Ctrl...). |
@@ -16,6 +21,11 @@ The list below is generated from the engine (`zovex call script_api`, or the `sc
 | `input.mouse_down(int) -> bool` | Mouse button held (0 left, 1 right, 2 middle). |
 | `input.mouse_x() -> float` | Cursor x in window pixels. |
 | `input.mouse_y() -> float` | Cursor y in window pixels. |
+| `input.mouse_dx() -> float` | Pixels the mouse moved to the right in this frame. |
+| `input.mouse_dy() -> float` | Pixels the mouse moved down in this frame. |
+| `input.mouse_wheel() -> float` | Notches of the mouse wheel in this frame. |
+| `input.capture_mouse(bool) -> ()` | Hides the pointer and lets the mouse move without an end, for a camera, or gives it back. |
+| `input.mouse_captured() -> bool` | The game has the mouse for itself. |
 | `input.action(string) -> float` | Value of an input action of the project (Project > Input), from -1 to 1. |
 | `input.action_down(string) -> bool` | The action is held (half of its way or more). |
 | `input.action_pressed(string) -> bool` | The action went down this frame. |
@@ -106,17 +116,17 @@ Components, reached through `self.<Component>.<field>` and in the same way throu
 | `Parent` | `entity: entity` |
 | `Camera` | `projection: string`, `fov: float`, `ortho_height: float`, `near: float`, `far: float`, `active: bool`, `clear_color: vec4` |
 | `MeshRenderer` | `mesh: string`, `material: string`, `texture: string`, `color: vec4`, `metallic: float`, `roughness: float`, `emissive: vec4`, `unlit: bool`, `visible: bool` |
-| `SpriteRenderer` | `texture: string`, `color: vec4`, `size: vec2`, `pivot: vec2`, `layer: int`, `pixel_art: bool`, `visible: bool` |
+| `SpriteRenderer` | `texture: string`, `color: vec4`, `size: vec2`, `pivot: vec2`, `layer: int`, `pixel_art: bool`, `additive: bool`, `visible: bool` |
 | `Tilemap` | `sheet: string`, `cell_size: vec2`, `tiles: string`, `color: vec4`, `layer: int`, `pixel_art: bool`, `visible: bool`, `collision: bool`, `collision_layer: int` |
 | `ParticleEmitter` | `texture: string`, `emitting: bool`, `rate: float`, `burst: int`, `looping: bool`, `duration: float`, `max: int`, `lifetime: vec2`, `speed: vec2`, `spread: float`, `area: vec3`, `gravity: vec3`, `drag: float`, `size: vec2`, `end_size: float`, `color: vec4`, `end_color: vec4`, `angle: vec2`, `spin: vec2`, `additive: bool`, `local: bool`, `flat: bool`, `layer: int`, `visible: bool` |
 | `Light` | `kind: string`, `color: vec4`, `intensity: float`, `range: float`, `shadows: bool`, `angle: float`, `inner_angle: float` |
-| `Script` | `path: string`, `enabled: bool`, `properties: string` |
-| `NativeBehaviour` | `module: string`, `behaviour: string`, `enabled: bool`, `properties: string` |
+| `Script` | `path: string`, `enabled: bool`, `properties: string`, `when_paused: bool` |
+| `NativeBehaviour` | `module: string`, `behaviour: string`, `enabled: bool`, `properties: string`, `when_paused: bool` |
 | `RigidBody` | `body: string`, `mass: float`, `velocity: vec3`, `angular_velocity: vec3`, `gravity_scale: float`, `restitution: float`, `friction: float`, `linear_damping: float`, `angular_damping: float`, `lock_z: bool`, `lock_rotation: bool` |
 | `Collider` | `shape: string`, `half_extents: vec3`, `radius: float`, `height: float`, `trigger: bool`, `layer: int`, `mask: int` |
 | `CharacterController` | `height: float`, `radius: float`, `step_height: float`, `max_slope: float`, `layer: int`, `mask: int`, `grounded: bool` |
 | `Animator` | `controller: string`, `clip: string`, `speed: float`, `looping: bool`, `play_on_start: bool` |
-| `AudioSource` | `clip: string`, `bus: string`, `volume: float`, `pitch: float`, `looping: bool`, `play_on_start: bool`, `paused: bool`, `spatial: bool`, `pan: float`, `min_distance: float`, `max_distance: float` |
+| `AudioSource` | `clip: string`, `bus: string`, `volume: float`, `pitch: float`, `looping: bool`, `play_on_start: bool`, `paused: bool`, `when_paused: bool`, `spatial: bool`, `pan: float`, `min_distance: float`, `max_distance: float` |
 | `AudioListener` |  |
 | `UiCanvas` | `reference_size: vec2`, `order: int`, `visible: bool`, `navigation: bool` |
 | `UiElement` | `anchor: vec2`, `pivot: vec2`, `position: vec2`, `size: vec2`, `relative_size: vec2`, `order: int`, `visible: bool` |
