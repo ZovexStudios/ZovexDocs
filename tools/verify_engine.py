@@ -84,7 +84,7 @@ def components_table(data):
 def script_api_table(data):
     out = ["| Function | Description |", "|---|---|"]
     for f in data["functions"]:
-        doc = f["doc"].replace("|", "\\|")
+        doc = f["doc"].replace("|", "\\|").replace("<", "&lt;")
         out.append(f"| `{f['signature']}` | {doc} |")
     out += ["", "Components, reached through `self.<Component>.<field>` and in the same way through any other entity:", "",
             "| Component | Fields |", "|---|---|"]
@@ -102,7 +102,7 @@ def commands_table(text):
             continue
         name, perm, desc = m.groups()
         dangerous = desc.startswith("[dangerous]")
-        desc = desc.removeprefix("[dangerous]").strip().replace("|", "\\|")
+        desc = desc.removeprefix("[dangerous]").strip().replace("|", "\\|").replace("<", "&lt;")  # <name> would be a tag
         names.append(name)
         out.append(f"| `{name}` | {perm} | {'yes' if dangerous else ''} | {desc} |")
     return "\n".join(out), names
