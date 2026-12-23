@@ -7,7 +7,7 @@
 | `SPIR-V compiler not found` / `DXIL compiler not found` | Install the Vulkan SDK or Windows SDK, or set `ZOVEX_DXC_SPIRV` / `ZOVEX_DXC_DXIL`. Only needed for `zovex shader`. |
 | A `zovex build` error | Since 0.1.3 game builds need no engine source. The messages and their fixes are in [Build troubleshooting](../building/troubleshooting.md). |
 | `project requires engine ^0.1.9 but this is 0.2.0` | Take the project over: the editor asks, or run `zovex upgrade` ([Projects of an older engine](../getting-started/upgrading.md)). |
-| A command fails with an argument that it does not know | Since 0.2.0 commands refuse unknown arguments; before, they passed over them. The message names the ones that the command has. |
+| `unknown property '…'` from a command | Since 0.2.0 commands refuse arguments that they do not know; before, they passed over them. [Commands](../core/commands.md) and the schema of the MCP tool say which ones there are. |
 | `zovex test` fails since 0.2.0, although every assertion holds | A script or Rust code of the game stopped with an error, or the Rust code is not built or not trusted. The output names it. |
 | The game or the editor crashed | A [crash report](../resources/crash-reports.md) names the place in the code. The message says where the file is. |
 | `the graphics device was lost; drawing goes on with …` in the log | The driver was updated or reset. Nothing needs to be done ([A lost graphics device](../rendering/overview.md#a-lost-graphics-device)). |
